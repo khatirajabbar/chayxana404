@@ -12,6 +12,8 @@ export function ExampleCard({ example }: { example: Example }) {
   const { locale } = useLocale()
   const [showSteps, setShowSteps] = useState(false)
   const output = outputOf(example)
+  // psql draws a line like ----+---- under the names of the columns.
+  const isTable = output.some((line) => line.includes('-+-'))
   // Code with a compile error never runs, so nothing is printed.
   const hasCompileError = output[0]?.startsWith('error CS')
 
@@ -22,7 +24,7 @@ export function ExampleCard({ example }: { example: Example }) {
         <div className="receipt" aria-live="polite">
           <p>{hasCompileError ? uiText.compilerSays[locale] : uiText.printed[locale]}</p>
           {/* A table keeps its columns and scrolls. Everything else goes on in the next line. */}
-          <pre className={example.language === 'sql' ? undefined : 'receipt-wrap'}>{output.join('\n')}</pre>
+          <pre className={isTable ? undefined : 'receipt-wrap'}>{output.join('\n')}</pre>
         </div>
       )}
       {example.prints === '' && (

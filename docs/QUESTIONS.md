@@ -12,3 +12,4 @@ Each one has the question, what I chose, and why. Newest at the bottom.
 8. **"Meeting" in the title "meeting, email and PC setups":** the lesson has no part about it, because I do not know what you did in class there. The title stays as it is in your list. Tell me what belongs there, or we shorten the title.
 9. **Which word for the net?** "web", like in the course titles, and not "veb".
 10. **Cursor has a new name:** since November 2026 it is called Grok Build (cursor.com says so). The lesson keeps "Cursor" in the title, like your course, and tells the new name in the text. Tell me if you want the title changed.
+11. **"data" or "məlumat"?** Both. "data" where it is part of a term or a title of your course (data tipi, data strukturu), "məlumat" in a normal sentence.

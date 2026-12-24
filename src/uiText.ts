@@ -129,7 +129,7 @@ export const uiText = {
   customer: { az: 'müştəri', en: 'customer' },
   newTea: { az: 'çay soyudu, samo təzəsini süzdü. tələsmə.', en: 'the tea got cold, so samo poured a new one. take your time.' },
   notMyOrder: { az: 'mən bunu istəməmişdim...', en: "that's not what i ordered..." },
-  everyoneServed: { az: 'hamı çayını aldı. sağ ol!', en: 'everyone got their tea. thank you!' },
+  everyoneServed: { az: 'hamı istədiyini aldı. sağ ol!', en: 'everyone got what they wanted. thank you!' },
 
   // kamran
   interrogation: { az: 'kamranın istintaqı', en: "kamran's interrogation" },

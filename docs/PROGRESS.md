@@ -34,8 +34,8 @@ Steps for every lesson: written, checked by somebody else, fixed, checked again,
 | OOP | introduction-to-oop, classes-and-objects, constructors-and-object-lifetime, encapsulation, inheritance, polymorphism, abstraction | | the topic is complete |
 | C# advanced | generics, linq, asynchronous-programming, dependency-injection | | the topic is complete |
 | AI development tools | ai-coding-tools, ai-agents-mcp-and-local-models | | the topic is complete |
-| LLM fundamentals | | how-llms-work, prompt-engineering, limitations-and-responsible-ai, prompt-injection-and-llm-security | |
-| SQL & database design | | | databases-and-types, creating-databases-and-tables, altering-tables, constraints (being written), querying-data, changing-data, joins, aggregating-data |
+| LLM fundamentals | how-llms-work, prompt-engineering, limitations-and-responsible-ai, prompt-injection-and-llm-security | | the topic is complete |
+| SQL & database design | | databases-and-types, creating-databases-and-tables, altering-tables, constraints | querying-data, changing-data, joins, aggregating-data |
 | Entity Framework Core | | | introduction-to-orm, crud-operations, relationships (being written), migrations, queries-and-performance |
 
 After these topics: AI apps with .NET, floor 4 in the order of the list, DevOps, AI capstone, hiring.
@@ -44,7 +44,7 @@ After these topics: AI apps with .NET, floor 4 in the order of the list, DevOps,
 
 A lesson gets its id in `course.ts` only after a checker that did not write it said yes to the last version.
 
-1. LLM fundamentals: with the checker. SQL and Entity Framework Core: being written.
+1. SQL, first four: with the checker, the other four: being written. Entity Framework Core: being written.
 2. Go on with the topics above in that order.
 
 ## Failed or left out

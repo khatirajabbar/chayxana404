@@ -250,7 +250,8 @@ using ModelContextProtocol.Protocol;
 using ModelContextProtocol.Server;
 `
 
-export const mcpServer = `var builder = Host.CreateApplicationBuilder();
+export const mcpServer = `var builder = Host
+    .CreateApplicationBuilder();
 builder.Logging.ClearProviders();
 builder.Services
     .AddMcpServer()

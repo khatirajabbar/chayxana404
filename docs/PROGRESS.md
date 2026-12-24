@@ -28,9 +28,10 @@ Steps for every lesson: written, checked by somebody else, fixed, checked again,
 | topic | live | written, being checked | still to write |
 | --- | --- | --- | --- |
 | C# fundamentals | introduction-to-csharp, csharp-syntax, variables-and-data-types, types-objects-and-instances, operators-and-expressions, control-flow-statements, methods-and-parameters, debugging, arrays-in-csharp | | strings, exception-handling, collections-and-lists, enums |
-| algorithms & data structures | introduction-to-algorithms, flowcharts, variables-and-operations, conditions, loops, functions-and-modular-design, introduction-to-data-structures, arrays-and-operations | | linked-lists, stacks-and-queues, trees |
+| algorithms & data structures | introduction-to-algorithms, flowcharts, variables-and-operations, conditions, loops, functions-and-modular-design, introduction-to-data-structures, arrays-and-operations, linked-lists, stacks-and-queues, trees | | the topic is complete |
+| introduction & daily AI | | | email-and-pc-setup, methodology-and-curriculum, how-ai-works, platforms-and-languages (being written) |
 
-After these two topics: introduction & daily AI, Git & AI-assisted coding, OOP, C# advanced, AI development tools, LLM fundamentals, SQL, EF Core, AI apps with .NET, floor 4 in the order of the list, DevOps, AI capstone, hiring.
+After these topics: Git & AI-assisted coding, OOP, C# advanced, AI development tools, LLM fundamentals, SQL, EF Core, AI apps with .NET, floor 4 in the order of the list, DevOps, AI capstone, hiring.
 
 ## Failed or left out
 

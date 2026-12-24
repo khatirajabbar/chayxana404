@@ -44,9 +44,9 @@ export const floors: Floor[] = [
           { id: 'functions-and-modular-design', title: { az: 'funksiyalar və modullu dizayn', en: 'functions and modular design' } },
           { id: 'introduction-to-data-structures', title: { az: 'data strukturlarına giriş', en: 'introduction to data structures' } },
           { id: 'arrays-and-operations', title: { az: 'array-lər və əsas əməliyyatlar', en: 'arrays and basic operations' } },
-          { title: { az: 'linked list-lər', en: 'linked lists' } },
-          { title: { az: 'stack və queue', en: 'stacks and queues' } },
-          { title: { az: 'ağaclar (trees)', en: 'trees' } },
+          { id: 'linked-lists', title: { az: 'linked list-lər', en: 'linked lists' } },
+          { id: 'stacks-and-queues', title: { az: 'stack və queue', en: 'stacks and queues' } },
+          { id: 'trees', title: { az: 'ağaclar (trees)', en: 'trees' } },
         ],
       },
       {

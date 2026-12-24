@@ -72,8 +72,8 @@ export const floors: Floor[] = [
         id: 'ai-development-tools',
         title: { az: 'AI proqramlaşdırma alətləri', en: 'AI development tools' },
         lessons: [
-          { title: { az: 'AI kod alətləri: Claude Code, Copilot, Cursor və Antigravity', en: 'AI coding tools: Claude Code, Copilot, Cursor and Antigravity' } },
-          { title: { az: 'AI agentlər, MCP və lokal modellər', en: 'AI agents, MCP and local models' } },
+          { id: 'ai-coding-tools', title: { az: 'AI kod alətləri: Claude Code, Copilot, Cursor və Antigravity', en: 'AI coding tools: Claude Code, Copilot, Cursor and Antigravity' } },
+          { id: 'ai-agents-mcp-and-local-models', title: { az: 'AI agentlər, MCP və lokal modellər', en: 'AI agents, MCP and local models' } },
         ],
       },
       {

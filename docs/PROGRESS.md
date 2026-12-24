@@ -33,7 +33,7 @@ Steps for every lesson: written, checked by somebody else, fixed, checked again,
 | Git & AI-assisted coding | introduction-to-git, branching-and-merging, ai-pair-programming | | the topic is complete |
 | OOP | introduction-to-oop, classes-and-objects, constructors-and-object-lifetime, encapsulation, inheritance, polymorphism, abstraction | | the topic is complete |
 | C# advanced | generics, linq, asynchronous-programming, dependency-injection | | the topic is complete |
-| AI development tools | | ai-coding-tools, ai-agents-mcp-and-local-models | |
+| AI development tools | ai-coding-tools, ai-agents-mcp-and-local-models | | the topic is complete |
 | LLM fundamentals | | | how-llms-work, prompt-engineering, limitations-and-responsible-ai, prompt-injection-and-llm-security (being written) |
 | SQL & database design | | | databases-and-types, creating-databases-and-tables, altering-tables, constraints (being written), querying-data, changing-data, joins, aggregating-data |
 
@@ -43,7 +43,7 @@ After these topics: EF Core, AI apps with .NET, floor 4 in the order of the list
 
 A lesson gets its id in `course.ts` only after a checker that did not write it said yes to the last version.
 
-1. AI development tools: with the checker. LLM fundamentals and SQL: being written.
+1. LLM fundamentals and SQL: being written.
 2. Go on with the topics above in that order.
 
 ## Failed or left out

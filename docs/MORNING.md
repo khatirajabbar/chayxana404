@@ -9,26 +9,27 @@ Everything marked ready on the site is committed and pushed. The usage limit sto
 ## What is ready
 
 - Stages 1 to 5: the seven characters, the fun system, three endings and the gallery.
-- 42 of the 129 lessons, in six complete topics:
+- 44 of the 129 lessons, in seven complete topics:
   - **Introduction & daily AI:** 4
   - **Git & AI-assisted coding:** 3
   - **Algorithms & data structures:** 11
   - **C# fundamentals:** 13
   - **Object-oriented programming:** 7
   - **C# advanced:** 4
+  - **AI development tools:** 2
 - Course quizzes and kamran's interrogation, with questions from these lessons.
 
 ## What is not ready
 
-- **AI development tools** (2) and **LLM fundamentals** (4) are being written. If their folders are not in git, the lessons are not checked yet.
-- All of floors 3 and 4, and the rest of the list. They say "hazırlanır". `docs/PROGRESS.md` says how to go on.
+- **LLM fundamentals** (4) and the first four **SQL** lessons are being written. If their folders are not in git, the lessons are not checked yet.
+- The rest of floor 3, all of floor 4, and the rest of the list. They say "hazırlanır". `docs/PROGRESS.md` says how to go on.
 - Step 7 in `CLAUDE.md` stays open until all the lessons are there.
 
 ## What the checker passed
 
 Every lesson was read by a checker that did not write it, and corrected after that. It ran the examples and answered the questions.
 
-The last corrections were made with its own words or the way it asked, but it did not read these again: methods-and-parameters, operators-and-expressions, stacks-and-queues, trees, enums, debugging, introduction-to-git, how-ai-works, dependency-injection, inheritance, polymorphism, abstraction.
+The last corrections were made with its own words or the way it asked, but it did not read these again: methods-and-parameters, operators-and-expressions, stacks-and-queues, trees, enums, debugging, introduction-to-git, how-ai-works, dependency-injection, inheritance, polymorphism, abstraction, ai-coding-tools, ai-agents-mcp-and-local-models.
 
 ## Five things to look at first
 
@@ -43,6 +44,7 @@ The last corrections were made with its own words or the way it asked, but it di
 - Copying code from a card loses the spaces at the start of the lines. Your editor puts them back with "format document".
 - Code on a phone is 12 px, so that a line fits.
 - The PowerShell commands follow Microsoft's pages. Nobody ran them on Windows.
+- The AI tools lesson was compared with the official pages in December 2026. It will get old first.
 - The examples with the dependency injection container need the internet the first time.
 
 ## Decided for you

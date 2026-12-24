@@ -102,7 +102,7 @@ const platform: Part = {
       says: { az: 'məni yandırmasan, heç nə qaynamaz.', en: 'nothing boils until you light me.' },
       example: terminal('dotnet --list-runtimes', 'Microsoft.AspNetCore.App 10.0.2 [/usr/local/share/dotnet/shared/Microsoft.AspNetCore.App]\nMicrosoft.NETCore.App 10.0.2 [/usr/local/share/dotnet/shared/Microsoft.NETCore.App]'),
       meaning: {
-        az: 'bu əmr terminalda, yəni əmrlərin mətnlə yazıldığı pəncərədə işləyir. kompüterdəki runtime-ları göstərir: `NETCore` əsasdır, `AspNetCore` veb-proqramlar üçündür. səndə rəqəmlər və qovluqlar başqa ola bilər.',
+        az: 'bu əmr terminalda, yəni əmrlərin mətnlə yazıldığı pəncərədə işləyir. kompüterdəki runtime-ları göstərir: `NETCore` əsasdır, `AspNetCore` web-proqramlar üçündür. səndə rəqəmlər və qovluqlar başqa ola bilər.',
         en: 'you type this in the terminal, a window for typed commands. it lists the runtimes on a computer: `NETCore` is the basic one, `AspNetCore` is for web apps. your numbers and folders may be different.',
       },
       Picture: Runtime,

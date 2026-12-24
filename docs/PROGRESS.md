@@ -29,14 +29,18 @@ Steps for every lesson: written, checked by somebody else, fixed, checked again,
 | --- | --- | --- | --- |
 | C# fundamentals | introduction-to-csharp, csharp-syntax, variables-and-data-types, types-objects-and-instances, operators-and-expressions, control-flow-statements, methods-and-parameters, debugging, arrays-in-csharp, strings, exception-handling, collections-and-lists, enums | | the topic is complete |
 | algorithms & data structures | introduction-to-algorithms, flowcharts, variables-and-operations, conditions, loops, functions-and-modular-design, introduction-to-data-structures, arrays-and-operations, linked-lists, stacks-and-queues, trees | | the topic is complete |
-| introduction & daily AI | | | email-and-pc-setup, methodology-and-curriculum, how-ai-works, platforms-and-languages |
-| Git & AI-assisted coding | | | introduction-to-git, branching-and-merging, ai-pair-programming |
+| introduction & daily AI | email-and-pc-setup, methodology-and-curriculum, how-ai-works, platforms-and-languages | | the topic is complete |
+| Git & AI-assisted coding | | introduction-to-git, branching-and-merging, ai-pair-programming | |
+| OOP | | | introduction-to-oop, classes-and-objects, constructors-and-object-lifetime, encapsulation (being written), inheritance, polymorphism, abstraction |
+| C# advanced | | | generics, linq, asynchronous-programming, dependency-injection (being written) |
 
-After these topics: Git & AI-assisted coding, OOP, C# advanced, AI development tools, LLM fundamentals, SQL, EF Core, AI apps with .NET, floor 4 in the order of the list, DevOps, AI capstone, hiring.
+After these topics: AI development tools, LLM fundamentals, SQL, EF Core, AI apps with .NET, floor 4 in the order of the list, DevOps, AI capstone, hiring.
 
 ## Next
 
-1. Introduction & daily AI and Git & AI-assisted coding are being written. A checker that did not write them reads them, then fixes, ids in `course.ts`, all checks, commit.
+A lesson gets its id in `course.ts` only after a checker that did not write it said yes to the last version.
+
+1. Git: waiting for the second reading. OOP and C# advanced: being written.
 2. Go on with the topics above in that order.
 
 ## Failed or left out

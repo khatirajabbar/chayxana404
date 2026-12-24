@@ -11,10 +11,10 @@ export const floors: Floor[] = [
         id: 'introduction-and-daily-ai',
         title: { az: 'giriş və gündəlik AI', en: 'introduction & daily AI' },
         lessons: [
-          { title: { az: 'tanışlıq, email və kompüterin qurulması', en: 'meeting, email and PC setups' } },
-          { title: { az: 'metodologiya və tədris proqramı', en: 'methodology & curriculum' } },
-          { title: { az: 'AI necə işləyir: modellər, növlər və alətlər', en: 'how AI works: models, types and tools' } },
-          { title: { az: 'platformalar və proqramlaşdırma dilləri', en: 'platforms & programming languages' } },
+          { id: 'email-and-pc-setup', title: { az: 'tanışlıq, email və kompüterin qurulması', en: 'meeting, email and PC setups' } },
+          { id: 'methodology-and-curriculum', title: { az: 'metodologiya və tədris proqramı', en: 'methodology & curriculum' } },
+          { id: 'how-ai-works', title: { az: 'AI necə işləyir: modellər, növlər və alətlər', en: 'how AI works: models, types and tools' } },
+          { id: 'platforms-and-languages', title: { az: 'platformalar və proqramlaşdırma dilləri', en: 'platforms & programming languages' } },
         ],
       },
       {

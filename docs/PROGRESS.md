@@ -36,7 +36,7 @@ Steps for every lesson: written, checked by somebody else, fixed, checked again,
 | AI development tools | ai-coding-tools, ai-agents-mcp-and-local-models | | the topic is complete |
 | LLM fundamentals | how-llms-work, prompt-engineering, limitations-and-responsible-ai, prompt-injection-and-llm-security | | the topic is complete |
 | SQL & database design | databases-and-types, creating-databases-and-tables, altering-tables, constraints, querying-data, changing-data, joins, aggregating-data | | |
-| Entity Framework Core | | introduction-to-orm, crud-operations, relationships | migrations, queries-and-performance (being written) |
+| Entity Framework Core | introduction-to-orm, crud-operations, relationships | | migrations, queries-and-performance (being written) |
 | AI apps with .NET | | | calling-an-ai-api, structured-output-and-tools, conversation-state-and-memory (being written), streaming-responses, multimodal-input, building-an-mcp-server |
 
 After these topics: floor 4 in the order of the list, DevOps, AI capstone, hiring.
@@ -45,7 +45,7 @@ After these topics: floor 4 in the order of the list, DevOps, AI capstone, hirin
 
 A lesson gets its id in `course.ts` only after a checker that did not write it said yes to the last version.
 
-1. Entity Framework Core: the first three with the checker, the last two being written. AI apps with .NET: being written.
+1. Entity Framework Core: the last two being written. AI apps with .NET: being written.
 2. Go on with the topics above in that order.
 
 ## Failed or left out

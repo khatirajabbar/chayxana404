@@ -9,8 +9,10 @@
   overflow-wrap: anywhere;
 }
 
+/* Code.tsx counts the spaces at the start of the line. */
 .code-line {
   display: block;
+  margin-left: calc(var(--spaces) * 1ch);
   padding: var(--space-1) var(--space-4);
   border-left: 4px solid transparent;
   line-height: 1.4;
@@ -54,10 +56,11 @@
   user-select: none;
 }
 
-/* So that Console.WriteLine(sugar / glasses); fits on a phone. */
+/* So that an indented Console.WriteLine(int.Parse("two")); fits on a phone. */
 @media (max-width: 480px) {
   .code-line {
+    margin-left: calc(var(--spaces) * 0.5ch);
     padding-inline: var(--space-2);
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
   }
 }

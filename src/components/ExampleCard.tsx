@@ -5,6 +5,7 @@ import { useLocale } from '../locale'
 import { uiText } from '../uiText'
 import { BrowserFrame } from './BrowserFrame'
 import './ExampleCard.css'
+import { LivePage } from './LivePage'
 import { WholeFile } from './WholeFile'
 import { XRay } from './XRay'
 
@@ -23,6 +24,7 @@ export function ExampleCard({ example }: { example: Example }) {
     <div className="example">
       <WholeFile example={example} />
       {example.showsPage && <BrowserFrame example={example} />}
+      {example.runsPage && <LivePage example={example} />}
       {output.length > 0 && (
         <div className="receipt" aria-live="polite">
           <p>{hasCompileError ? uiText.compilerSays[locale] : outputTitle[locale]}</p>

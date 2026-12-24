@@ -33,6 +33,7 @@ export const uiText = {
   nextShot: { az: 'davam', en: 'next' },
   mainIdea: { az: 'əsas fikir', en: 'the main idea' },
   browserShows: { az: 'brauzer bunu göstərir', en: 'the browser shows this' },
+  console: { az: 'konsol', en: 'console' },
   wholeFile: { az: 'bütün fayl', en: 'the whole file' },
   stepByStep: { az: 'addım-addım göstər', en: 'show me step by step' },
   hideSteps: { az: 'addımları gizlət', en: 'hide the steps' },

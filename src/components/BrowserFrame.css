@@ -32,3 +32,22 @@
 .browser-frame .browser-tab + iframe {
   border-top: 3px solid var(--ink);
 }
+
+/* What the scripts of the page print. */
+.browser-console {
+  border-top: 3px solid var(--ink);
+}
+
+.browser-console pre {
+  margin: 0;
+  padding: var(--space-2) var(--space-4) var(--space-3);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.browser-console-error {
+  color: #a51d10;
+}

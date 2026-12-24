@@ -6,12 +6,13 @@ import './BrowserFrame.css'
 
 // The page of an example as one text. The base line keeps links like #jam inside the small page.
 // The drawings from `files` are written into the page itself. A name that is not there gives a broken picture.
-function pageOf({ before = '', code, after = '', files = {} }: Example): string {
+// `script` is for LivePage.tsx, which has to run something before the page.
+export function pageOf({ before = '', code, after = '', files = {} }: Example, script = ''): string {
   const html = (before + code + after).replace(
     /src="([\w-]+\.svg)"/g,
     (_, name: string) => `src="data:image/svg+xml,${encodeURIComponent(files[name] ?? '')}"`,
   )
-  return '<!DOCTYPE html>\n<base href="about:srcdoc">\n' + html
+  return '<!DOCTYPE html>\n<base href="about:srcdoc">\n' + script + html
 }
 
 // The small page has no other pages around it: only links to a place on the same page work.

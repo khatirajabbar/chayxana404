@@ -84,6 +84,10 @@ A program with packages or many classes: `code` holds only the lines this exampl
 
 `showsPage: true` shows the real page that the browser makes from `before + code + after`, below the code. For CSS, `before` is `<style>` and `after` closes it and holds the HTML. No script runs in this page. It is as wide as the card, so a phone shows a narrow page. No pictures or files from the internet in it: a drawing goes into `files`, as `{ 'tea.svg': '<svg …>' }`. Links to a place on the page (`#jam`) work, other links do nothing. A `<title>` appears as a tab. `outputTitle` replaces the word "printed" above an output that something else wrote, like a server.
 
+## JavaScript
+
+Plain JavaScript is `language: 'javascript'` with typed `prints`, and `check:examples` runs `before + code + after` with Node. For a real page use `runsPage: true`: the scripts run, buttons work, and everything from `console.log`, `console.warn`, `console.error` and uncaught errors appears in a console below the page, so nothing is typed. `before` holds the HTML and `<script>`, `after` closes it. `fetch('menu.json')` gets the text from `files`, a missing name gives a real 404 and an address with `://` fails, because there is no server: the lesson says so. The page is closed, so `alert`, `confirm`, `prompt`, `localStorage` and cookies don't work in it.
+
 ## Facts
 
 - Versions, commands, prices and AI tools change. Check them in the official documentation today, and put the page in `links`. Never write from memory.

@@ -63,8 +63,8 @@ async function runSql({ code, setup = '' }: Example): Promise<string> {
   return [stdout.trimEnd(), ...errors].filter(Boolean).join('\n')
 }
 
-async function runJavaScript({ code, setup = '' }: Example): Promise<string> {
-  const { stdout, stderr } = await run('node', ['--input-type=module', '-'], setup + '\n' + code)
+async function runJavaScript({ before = '', code, after = '', setup = '' }: Example): Promise<string> {
+  const { stdout, stderr } = await run('node', ['--input-type=module', '-'], setup + '\n' + before + code + after)
   const error = stderr.match(/^\w*Error: .*$/m)
   return error ? stdout + error[0] : stdout
 }

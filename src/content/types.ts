@@ -31,13 +31,15 @@ export type Example = {
   // Things the code needs before it runs, for example the tables of a SQL query. Not shown.
   // Terminal commands are only run again when they have a setup.
   setup?: string
-  // C#, HTML and CSS: the lines above and below the code in the same file, for example the packages and
+  // C#, JavaScript, HTML and CSS: the lines above and below the code in the same file, for example the packages and
   // a long class that was explained before. They run too. The page folds them under "the whole file".
   before?: string
   after?: string
   // HTML and CSS: the browser makes a real page from before + code + after and shows it below the code.
   showsPage?: true
-  // The pictures of this page: the name in the code, and the drawing as SVG text.
+  // The same, but the scripts of the page run too, and the page shows what they print in the console.
+  runsPage?: true
+  // The files of this page: pictures as SVG text, and with runsPage also what `fetch` gets.
   files?: Record<string, string>
 }
 

@@ -21,9 +21,9 @@ export const floors: Floor[] = [
         id: 'git-and-ai-assisted-coding',
         title: { az: 'Git və AI ilə kod yazmaq', en: 'Git & AI-assisted coding' },
         lessons: [
-          { title: { az: 'Git-ə giriş və əsas əmrlər', en: 'introduction to Git & basic commands' } },
-          { title: { az: 'branching və merging', en: 'branching and merging' } },
-          { title: { az: 'Claude Code və Copilot ilə AI pair programming', en: 'AI pair programming with Claude Code and Copilot' } },
+          { id: 'introduction-to-git', title: { az: 'Git-ə giriş və əsas əmrlər', en: 'introduction to Git & basic commands' } },
+          { id: 'branching-and-merging', title: { az: 'branching və merging', en: 'branching and merging' } },
+          { id: 'ai-pair-programming', title: { az: 'Claude Code və Copilot ilə AI pair programming', en: 'AI pair programming with Claude Code and Copilot' } },
         ],
       },
     ],

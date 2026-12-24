@@ -492,7 +492,7 @@ const kamran: Question[] = [
       { az: '`out` artıq dəyəri olan dəyişəni verir, `ref` ilə isə dəyəri method qoyur', en: '`out` hands over a variable that has a value, with `ref` the method fills it in' },
       { az: '`ref` dəyərin surətini verir, `out` isə dəyişənin özünü', en: '`ref` hands over a copy of the value, `out` hands over the variable itself' },
     ],
-    explanation: { az: 'ikisi də dəyişənin özünü verir, surətini yox. `out` ikinci cavab üçün rahatdır: `int.TryParse` belə edir.', en: 'both hand over the variable itself, not a copy. `out` is handy for a second answer, like in `int.TryParse`.' },
+    explanation: { az: 'ikisi də dəyişənin özünü verir, surətini yox. `out` əlavə bir cavab qaytarmaq üçün rahatdır: `int.TryParse` belə edir.', en: 'both hand over the variable itself, not a copy. `out` is handy for giving back one more answer, like in `int.TryParse`.' },
   },
 ]
 

@@ -47,6 +47,14 @@ describe.each(writtenIds)('%s', async (lessonId) => {
     for (const { az } of texts) expect(withoutNames(az)).not.toMatch(/[ƏŞÇĞİÖÜI]/)
   })
 
+  // The options are shuffled, so "the second answer" is a different one every time.
+  test('never explains an option by its place', () => {
+    for (const { explanation } of questions) {
+      expect(explanation.az).not.toMatch(/(ikinci|üçüncü|dördüncü) (cavab|variant)/)
+      expect(explanation.en).not.toMatch(/(second|third|fourth) (answer|option)/)
+    }
+  })
+
   test('has questions with their own ids and different options', () => {
     expect(new Set(questions.map((question) => question.id)).size).toBe(questions.length)
     for (const question of questions) {

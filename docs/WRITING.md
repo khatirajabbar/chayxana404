@@ -60,6 +60,14 @@ For whoever writes the lessons, person or agent. Read `CLAUDE.md`, `docs/PLAN.md
 - Text in a picture smaller than 17 units. On a phone nobody can read it.
 - Azerbaijani: bookish forms ("var ikən"), "nə ... nə də" with the wrong verb, and quotes around hə and yox where they simply answer.
 
+## What the checker found in the object lessons
+
+- Never explain an option by its place ("the second answer is…"): the options are shuffled. Name the thing itself.
+- Always `{ }` around `if` and `else`, and `new List<string> { … }` for a list with values, like the first lessons teach it.
+- Every new word for the reader is explained once, also small ones like "member".
+- If the answer depends on what comes after the code (the garbage collector does), show that line too.
+- Lines of code up to about 45 characters. Leave out methods that are never called.
+
 ## Facts
 
 - Versions, commands, prices and AI tools change. Check them in the official documentation today, and put the page in `links`. Never write from memory.

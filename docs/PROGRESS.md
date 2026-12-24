@@ -31,7 +31,7 @@ Steps for every lesson: written, checked by somebody else, fixed, checked again,
 | algorithms & data structures | introduction-to-algorithms, flowcharts, variables-and-operations, conditions, loops, functions-and-modular-design, introduction-to-data-structures, arrays-and-operations, linked-lists, stacks-and-queues, trees | | the topic is complete |
 | introduction & daily AI | email-and-pc-setup, methodology-and-curriculum, how-ai-works, platforms-and-languages | | the topic is complete |
 | Git & AI-assisted coding | introduction-to-git, branching-and-merging, ai-pair-programming | | the topic is complete |
-| OOP | | | introduction-to-oop, classes-and-objects, constructors-and-object-lifetime, encapsulation (being written), inheritance, polymorphism, abstraction |
+| OOP | introduction-to-oop, classes-and-objects, constructors-and-object-lifetime, encapsulation | | inheritance, polymorphism, abstraction (being written) |
 | C# advanced | | | generics, linq, asynchronous-programming, dependency-injection (being written) |
 
 After these topics: AI development tools, LLM fundamentals, SQL, EF Core, AI apps with .NET, floor 4 in the order of the list, DevOps, AI capstone, hiring.

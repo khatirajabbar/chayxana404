@@ -425,7 +425,7 @@ const kamran: Question[] = [
       { az: 'nömrə ilə birbaşa getmək olur, amma araya salanda hamı sürüşür', en: 'you can jump to a number, but everything moves when you insert' },
       { az: 'ölçüsü yaranandan sonra dəyişmir, amma dəyərlər yan-yana durur', en: 'its size never changes, but the values stand side by side' },
     ],
-    explanation: { az: 'ikinci və üçüncü cavab array-in özünü təsvir edir.', en: 'the second and the third answer describe an array.' },
+    explanation: { az: 'nömrə ilə birbaşa getmək, dəyərlərin yan-yana durması və ölçünün dəyişməməsi array-ə aiddir.', en: 'jumping to a number, values side by side and a size that never changes: all of that is an array.' },
   },
   {
     kind: 'choice', id: 'k-null', idea: 'links',

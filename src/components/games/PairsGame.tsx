@@ -35,13 +35,16 @@ export function PairsGame({ game, seed, onDone }: GameProps<Extract<Game, { kind
   if (isWrong) hint = uiText.notAPair[locale]
   if (found.length === game.pairs.length) hint = uiText.allPairs[locale]
 
+  // At the end every pair stands in one row.
+  const isDone = found.length === game.pairs.length
+
   return (
     <div className="game">
       <p className="game-task">
         <TextWithCode text={game.task[locale]} />
       </p>
       <div className="pairs">
-        {[leftOrder, rightOrder].map((order, side) => (
+        {[leftOrder, isDone ? leftOrder : rightOrder].map((order, side) => (
           <div key={side} className="pairs-column">
             {order.map((pair) => {
               const isFound = found.includes(pair)

@@ -414,7 +414,7 @@ const kamran: Question[] = [
       { az: 'bir dəyərin tam, kəsr və ya mətn olması', en: 'whether one value is whole, a fraction or a text' },
       { az: 'proqramın addımlarının yazıldığı sıra', en: 'the order in which the steps of a program stand' },
     ],
-    explanation: { az: 'ikinci cavab data tipidir, üçüncü isə alqoritmə aiddir.', en: 'the second answer is a data type, and the third one is about algorithms.' },
+    explanation: { az: 'bir dəyərin necə olduğunu data tipi deyir, addımların sırası isə alqoritmdir.', en: 'what one value is like is its data type, and the order of the steps is an algorithm.' },
   },
   {
     kind: 'choice', id: 'k-fifo-lifo', idea: 'order',

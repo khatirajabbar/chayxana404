@@ -32,7 +32,7 @@ Read `docs/PLAN.md` before doing anything.
 ## Steps
 
 - [x] 1 project setup
-- [ ] 2 C# mini engine
+- [x] 2 C# mini engine
 - [ ] 3 mistake finder and puzzle generator
 - [ ] 4 lesson screen and the operators episode
 - [ ] 5 characters

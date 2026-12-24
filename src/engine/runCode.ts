@@ -1,0 +1,142 @@
+import { calculate } from './arithmetic'
+import { check } from './checker'
+import { EngineError } from './errors'
+import { parse } from './parser'
+import type { Expression, Place, RunResult, Statement, Step, Value } from './types'
+
+// C# prints a bool as True or False.
+export function formatValue(value: Value): string {
+  if (value === true) return 'True'
+  if (value === false) return 'False'
+  return String(value)
+}
+
+// Runs a small piece of C# and remembers every step.
+export function runCode(code: string): RunResult {
+  const output: string[] = []
+  const steps: Step[] = []
+  // A Map and not {}, because {} already has names in it, like "constructor".
+  const variables = new Map<string, Value>()
+
+  function addStep(place: Place, value: Value | null, printed: string | null = null) {
+    steps.push({
+      line: place.line,
+      start: place.start,
+      end: place.end,
+      part: code.slice(place.start, place.end),
+      value,
+      // A copy, so later steps don't change it.
+      variables: Object.fromEntries(variables),
+      printed,
+    })
+  }
+
+  // Calculates an expression and adds a step for every part of it.
+  function evaluate(expression: Expression): Value {
+    // These two only pass a value on, so they are not steps.
+    if (expression.kind === 'literal') return expression.value
+    if (expression.kind === 'group') return evaluate(expression.inside)
+
+    const value = evaluatePart(expression)
+    addStep(expression, value)
+    return value
+  }
+
+  // The checker already made sure every type is right, so `as number` is safe here.
+  function evaluatePart(expression: Exclude<Expression, { kind: 'literal' | 'group' }>): Value {
+    const { line } = expression
+
+    switch (expression.kind) {
+      case 'variable':
+        return variables.get(expression.name)!
+
+      case 'negate':
+        return calculate('-', 0, evaluate(expression.operand) as number, line)
+
+      case 'not':
+        return !evaluate(expression.operand)
+
+      case 'increment': {
+        const oldValue = variables.get(expression.target.name) as number
+        const newValue = calculate(expression.operator === '++' ? '+' : '-', oldValue, 1, line)
+        variables.set(expression.target.name, newValue)
+        return expression.position === 'before' ? newValue : oldValue
+      }
+
+      case 'binary': {
+        const left = evaluate(expression.left)
+        // Skip the right side when the left side already decides the answer.
+        if (expression.operator === '&&' && left === false) return false
+        if (expression.operator === '||' && left === true) return true
+        const right = evaluate(expression.right)
+        return combine(expression.operator, left, right, line)
+      }
+
+      case 'assign': {
+        let value: Value
+        if (expression.operator === '=') {
+          value = evaluate(expression.right)
+        } else {
+          // x += y: read the old x first, then calculate y. '+=' without the = is '+'.
+          const oldValue = evaluate(expression.target) as number
+          const right = evaluate(expression.right) as number
+          value = calculate(expression.operator.slice(0, -1), oldValue, right, line)
+        }
+        variables.set(expression.target.name, value)
+        return value
+      }
+    }
+  }
+
+  function combine(operator: string, left: Value, right: Value, line: number): Value {
+    switch (operator) {
+      case '&&':
+      case '||':
+        // We only get here if the left side didn't decide, so the right side does.
+        return right
+      case '==':
+        return left === right
+      case '!=':
+        return left !== right
+      case '<':
+        return left < right
+      case '>':
+        return left > right
+      case '<=':
+        return left <= right
+      case '>=':
+        return left >= right
+      default:
+        return calculate(operator, left as number, right as number, line)
+    }
+  }
+
+  function runStatement(statement: Statement) {
+    switch (statement.kind) {
+      case 'declare':
+        variables.set(statement.name, evaluate(statement.value))
+        addStep(statement, null)
+        break
+      case 'print': {
+        const printed = formatValue(evaluate(statement.value))
+        output.push(printed)
+        addStep(statement, null, printed)
+        break
+      }
+      case 'expression':
+        evaluate(statement.expression)
+        break
+    }
+  }
+
+  try {
+    const statements = parse(code)
+    check(statements)
+    statements.forEach(runStatement)
+    return { output, steps, error: null }
+  } catch (error) {
+    // Anything else is a bug in the engine, so don't hide it.
+    if (!(error instanceof EngineError)) throw error
+    return { output, steps, error: { line: error.line, message: error.text } }
+  }
+}

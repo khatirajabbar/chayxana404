@@ -35,16 +35,17 @@ Steps for every lesson: written, checked by somebody else, fixed, checked again,
 | C# advanced | generics, linq, asynchronous-programming, dependency-injection | | the topic is complete |
 | AI development tools | ai-coding-tools, ai-agents-mcp-and-local-models | | the topic is complete |
 | LLM fundamentals | how-llms-work, prompt-engineering, limitations-and-responsible-ai, prompt-injection-and-llm-security | | the topic is complete |
-| SQL & database design | databases-and-types, creating-databases-and-tables, altering-tables, constraints | | querying-data, changing-data, joins, aggregating-data (being written) |
+| SQL & database design | databases-and-types, creating-databases-and-tables, altering-tables, constraints | querying-data, changing-data, joins, aggregating-data | |
 | Entity Framework Core | | | introduction-to-orm, crud-operations, relationships (being written), migrations, queries-and-performance |
+| AI apps with .NET | | | calling-an-ai-api, structured-output-and-tools, conversation-state-and-memory (being written), streaming-responses, multimodal-input, building-an-mcp-server |
 
-After these topics: AI apps with .NET, floor 4 in the order of the list, DevOps, AI capstone, hiring.
+After these topics: floor 4 in the order of the list, DevOps, AI capstone, hiring.
 
 ## Next
 
 A lesson gets its id in `course.ts` only after a checker that did not write it said yes to the last version.
 
-1. SQL, the last four, and Entity Framework Core: being written.
+1. SQL, the last four: with the checker. Entity Framework Core, the first three: being shortened with `before` and `after`, then to the checker. AI apps with .NET: being written.
 2. Go on with the topics above in that order.
 
 ## Failed or left out

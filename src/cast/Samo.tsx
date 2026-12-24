@@ -9,7 +9,7 @@ const brassLight = '#ffdc82'
 const lids: Partial<Record<Mood, number>> = { calm: 17, happy: 11, smug: 21, shocked: 0, asleep: 34 }
 
 // samo, an old samovar with a teapot on his head and a tap for a nose.
-export function Samo({ mood = 'calm', talking = false, ...svg }: CastProps) {
+export function Samo({ mood = 'calm', talking = false, fullCheeks: _, ...svg }: CastProps) {
   return (
     <svg viewBox="0 0 200 300" aria-hidden="true" {...svg}>
       <Steam thick={mood === 'shocked'} />

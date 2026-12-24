@@ -50,5 +50,6 @@ Read `docs/PLAN.md` before doing anything.
 - `npm install`: download the packages (once, or after `package.json` changes)
 - `npm run dev`: run the site at http://localhost:5404
 - `npm test`: run all tests once
+- `npm run check:examples`: run the typed examples of all lessons for real (`LESSON=<id>` for one). Needs `dotnet`, Node and Docker
 - `npm run build`: check the types and build the site into `dist`
 - `npm run preview`: look at the built site

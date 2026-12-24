@@ -29,7 +29,7 @@
     linear-gradient(225deg, #fff 0 5px, var(--ink) 5px 8px, transparent 8px) 0 0 / 16px 12px;
 }
 
-.receipt p:first-child {
+.receipt > p:not(.receipt-error) {
   color: var(--color-text-soft);
   font-size: var(--text-small);
   font-weight: 700;

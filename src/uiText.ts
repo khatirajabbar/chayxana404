@@ -101,6 +101,10 @@ export const uiText = {
   seeEnding: { az: 'sonluğa bax', en: 'watch the ending' },
   toMyRoom: { az: 'otağıma apar', en: 'put it in my room' },
 
+  stopped: { az: 'proqram dayandı', en: 'the program stopped' },
+  newEnding: { az: 'yeni sonluq', en: 'new ending' },
+  locked: { az: 'hələ açılmayıb', en: 'still locked' },
+
   // your room
   myRoom: { az: 'otağım', en: 'my room' },
   roomIsEmpty: {

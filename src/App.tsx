@@ -1,4 +1,4 @@
-import { Suspense } from 'react'
+import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
 import { Header } from './components/Header'
 import { getTimeOfDay } from './scenery/sky'
@@ -15,6 +15,9 @@ import { LoadingScreen } from './screens/LoadingScreen'
 import { RewardScreen } from './screens/RewardScreen'
 import { RoomScreen } from './screens/RoomScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
+
+// The endings bring GSAP along, so they are only downloaded when somebody watches one.
+const EndingScreen = lazy(() => import('./screens/EndingScreen'))
 
 export function App() {
   return (
@@ -33,6 +36,8 @@ export function App() {
         <Route path="/quiz/:quizNumber" element={<CourseQuizScreen />} />
         <Route path="/comeback" element={<ComebackScreen />} />
         <Route path="/room" element={<RoomScreen />} />
+        <Route path="/ending" element={<EndingScreen />} />
+        <Route path="/ending/:endingId" element={<EndingScreen />} />
         <Route path="/gallery" element={<GalleryScreen />} />
         <Route path="/settings" element={<SettingsScreen />} />
         {/* Any other address goes back to the tea house. */}

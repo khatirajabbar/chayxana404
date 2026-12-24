@@ -15,9 +15,9 @@ describe('what the text says is what the engine says', () => {
     arithmetic.paragraphs.map((paragraph) => paragraph[locale]).join(' ')
 
   test('11 / 4 and 11 % 4', () => {
-    expect(text('az')).toContain(`\`11 / 4\` nəticəsi 2.75 yox, ${print('11 / 4')} olur`)
+    expect(text('az')).toContain(`\`11 / 4\` 2.75 yox, ${print('11 / 4')} verir`)
     expect(text('en')).toContain(`\`11 / 4\` is ${print('11 / 4')}, not 2.75`)
-    expect(text('az')).toContain(`\`11 % 4\` nəticəsi ${print('11 % 4')} olur`)
+    expect(text('az')).toContain(`\`11 % 4\` ${print('11 % 4')} verir`)
     expect(text('en')).toContain(`\`11 % 4\` is ${print('11 % 4')}`)
   })
 

@@ -9,12 +9,13 @@ export type Progress = {
   stamps: string[]
   // Endings you have seen, in the order you saw them.
   endings: string[]
+  lastEnding: string | null
   // Missed questions: how many times in a row you got one right since, and the day it returns.
   comeback: Record<string, { stage: number; day: number }>
   reactions: boolean
 }
 
-const empty: Progress = { finished: [], stamps: [], endings: [], comeback: {}, reactions: true }
+const empty: Progress = { finished: [], stamps: [], endings: [], lastEnding: null, comeback: {}, reactions: true }
 
 // A missed question returns after 1 day, then after 3, then after 7.
 const waitingDays = [1, 3, 7]
@@ -72,6 +73,7 @@ export function parseProgress(text: string | null): Progress {
     finished: isTextList(saved.finished) ? saved.finished : [],
     stamps: isTextList(saved.stamps) ? saved.stamps : [],
     endings: isTextList(saved.endings) ? saved.endings : [],
+    lastEnding: typeof saved.lastEnding === 'string' ? saved.lastEnding : null,
     comeback: Object.fromEntries(comeback),
     reactions: saved.reactions !== false,
   }

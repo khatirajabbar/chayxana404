@@ -11,6 +11,7 @@
     "check:examples": "vitest run --dir scripts --maxConcurrency 4"
   },
   "dependencies": {
+    "gsap": "^3.15.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^8.5.5"

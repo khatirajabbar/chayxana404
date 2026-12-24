@@ -1,0 +1,64 @@
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A picture in a wooden frame. */
+.frame {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  width: 230px;
+  height: 220px;
+  overflow: hidden;
+  border: 5px solid var(--ink);
+  border-radius: 10px;
+  outline: 9px solid var(--wood-light);
+  box-shadow: 0 0 0 13px var(--ink);
+  margin: 13px;
+  color: var(--ink);
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+
+.frame svg {
+  align-self: end;
+  height: 150px;
+}
+
+.frame span:not(.visually-hidden) {
+  width: 100%;
+  padding: var(--space-2);
+  border-top: 5px solid var(--ink);
+  background: var(--paper);
+}
+
+.frame:hover span {
+  background: var(--yellow);
+}
+
+.frame:focus-visible {
+  outline-color: #fff;
+}
+
+.frame-locked {
+  background: #33294a;
+}
+
+.frame-locked b {
+  align-self: center;
+  color: #8d7bb0;
+  font-size: 4rem;
+}
+
+.frame-locked span:not(.visually-hidden),
+.frame-locked:hover span {
+  background: #221a35;
+  color: #cfc3e6;
+}

@@ -1,3 +1,4 @@
+import { useLocale } from '../../../locale'
 import { Arrow, Crate, Jar, Note, Sign } from '../../../scenery/props'
 import { TeaGlass } from '../../../scenery/TeaGlass'
 
@@ -15,39 +16,38 @@ export const Assigned = () => (
 
 export const Added = () => (
   <>
-    <Jar x={90} y={table} name="tea" value="8" />
-    <Note x={180} y={110} lines={['+ 3']} color="teal" />
-    <Jar x={270} y={table} name="tea" value="11" color="orange" />
-    <Arrow from={[135, 190]} to={[218, 190]} />
+    <Note x={80} y={150} lines={['8 + 3']} color="teal" />
+    <Arrow from={[125, 130]} to={[185, 160]} />
+    <Jar x={240} y={table} name="tea" value="11" oldValue="8" />
   </>
 )
 
 export const Doubled = () => (
   <>
-    <Jar x={90} y={table} name="tea" value="8" />
-    <Note x={180} y={110} lines={['* 2']} color="teal" />
-    <Jar x={270} y={table} name="tea" value="16" color="orange" />
-    <Arrow from={[135, 190]} to={[218, 190]} />
+    <Note x={80} y={150} lines={['8 * 2']} color="teal" />
+    <Arrow from={[125, 130]} to={[185, 160]} />
+    <Jar x={240} y={table} name="tea" value="16" oldValue="8" />
   </>
 )
 
 // ---- part 3: ++ and -- ----
 
-function Counting({ written, glasses }: { written: string; glasses: string }) {
+function Counting({ written, glasses }: { written: number; glasses: number }) {
   return (
     <>
-      <Jar x={70} y={table} name="glasses" value={glasses} />
-      <Jar x={180} y={table} name="written" value={written} color="pink" />
-      {[258, 294, 330].map((x) => (
-        <TeaGlass key={x} x={x} y={table} scale={0.8} />
+      <Jar x={54} y={table} name="glasses" value={glasses} />
+      <Jar x={158} y={table} name="written" value={written} color="pink" />
+      {/* As many glasses as the variable says. */}
+      {Array.from({ length: glasses }, (_, index) => (
+        <TeaGlass key={index} x={222 + index * 21} y={table} scale={0.42} />
       ))}
     </>
   )
 }
 
-export const WroteOld = () => <Counting written="5" glasses="6" />
-export const WroteNew = () => <Counting written="6" glasses="6" />
-export const WroteDown = () => <Counting written="5" glasses="4" />
+export const WroteOld = () => <Counting written={5} glasses={6} />
+export const WroteNew = () => <Counting written={6} glasses={6} />
+export const WroteDown = () => <Counting written={5} glasses={4} />
 
 // ---- part 4: comparison ----
 
@@ -69,15 +69,18 @@ export const AskedNo = () => (
 
 export const AskedLess = () => (
   <>
-    <Jar x={80} y={table} name="age" value="7" />
-    <Note x={210} y={150} lines={['age <= 7 ?']} />
-    <Sign x={210} y={table} ok />
+    <Jar x={50} y={table} name="age" value="7" />
+    <Note x={150} y={150} lines={['age <= 7 ?']} />
+    <Sign x={150} y={table} ok />
+    <Note x={275} y={150} lines={['age < 7 ?']} />
+    <Sign x={275} y={table} ok={false} />
   </>
 )
 
 // ---- part 5: && || ! ----
 
 function TwoSides({ left, right, result }: { left: boolean; right?: boolean; result: boolean }) {
+  const { locale } = useLocale()
   return (
     <>
       <Sign x={60} y={150} ok={left} />
@@ -85,8 +88,8 @@ function TwoSides({ left, right, result }: { left: boolean; right?: boolean; res
       {right === undefined ? <Note x={150} y={148} lines={['?']} /> : <Sign x={150} y={150} ok={right} />}
       <Arrow from={[190, 124]} to={[240, 124]} />
       <Sign x={285} y={150} ok={result} />
-      <Note x={60} y={table} lines={['left']} color="teal" />
-      <Note x={150} y={table} lines={['right']} color="yellow" />
+      <Note x={60} y={table} lines={[locale === 'az' ? 'sol' : 'left']} color="teal" />
+      <Note x={150} y={table} lines={[locale === 'az' ? 'sağ' : 'right']} color="yellow" />
     </>
   )
 }

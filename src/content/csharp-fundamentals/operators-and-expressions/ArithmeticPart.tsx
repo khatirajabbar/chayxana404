@@ -99,7 +99,7 @@ export function ArithmeticPart({ number }: { number: number }) {
             </code>
           </pre>
           <div className="receipt" aria-live="polite">
-            <p>{uiText.printed[locale]}</p>
+            <p>{error ? uiText.stopped[locale] : uiText.printed[locale]}</p>
             {error ? (
               <p className="receipt-error">
                 <code>DivideByZeroException</code>

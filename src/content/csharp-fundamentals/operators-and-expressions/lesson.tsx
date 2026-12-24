@@ -14,7 +14,7 @@ const run = (code: string) => ({ language: 'csharp', code, prints: 'engine' }) s
 const same = (text: string): LocalizedText => ({ az: text, en: text })
 
 const assignment: Part = {
-  title: { az: 'dəyər vermək', en: 'assignment' },
+  title: { az: 'dəyişənə dəyər qoymaq', en: 'assignment' },
   paragraphs: [
     {
       az: '`=` “bərabərdir” demək deyil. o deyir: sağdakını hesabla, soldakı dəyişənə qoy. dəyişəni üstündə adı yazılmış banka kimi təsəvvür et.',
@@ -34,7 +34,7 @@ const assignment: Part = {
       says: { az: 'köhnəsini tökdüm, 8 qoydum.', en: 'i threw out the old one and put in 8.' },
       example: run('int tea = 5;\ntea = 8;\nConsole.WriteLine(tea);'),
       meaning: {
-        az: '`=` köhnə dəyəri silir. dəyişəndə eyni anda yalnız bir dəyər qalır.',
+        az: '`=` köhnə dəyəri silir. bir dəyişən eyni anda yalnız bir dəyər saxlayır.',
         en: '`=` replaces the old value. a variable only holds one value at a time.',
       },
       Picture: Assigned,
@@ -68,12 +68,12 @@ const increment: Part = {
   title: { az: '`++` və `--`', en: '`++` and `--`' },
   paragraphs: [
     {
-      az: 'burada iki ayrı iş görülür: dəyişən dəyişir, bir də kənara dəyər verilir. `a++` da, `++a` da `a` dəyişənini 1 artırır.',
+      az: 'burada iki iş baş verir: həm dəyişənin özü dəyişir, həm də ifadə sənə bir dəyər verir. `a++` da, `++a` da `a` dəyişənini 1 artırır.',
       en: 'two separate things happen here: the variable changes, and a value is handed over. `a++` and `++a` both make `a` bigger by 1.',
     },
     {
-      az: 'fərq verdikləri dəyərdədir: `a++` köhnəsini verir, `++a` təzəsini. nərgiz stəkan sayını dəftərə yazır: ya əvvəl yazıb sonra stəkanı qoyur, ya da əvvəl qoyub sonra yazır.',
-      en: 'the difference is the value they hand over: `a++` gives the old one, `++a` gives the new one. nərgiz writes down the number of glasses: either she writes first and then adds a glass, or she adds it first and then writes.',
+      az: 'fərq verdikləri dəyərdədir: `a++` köhnəsini verir, `++a` təzəsini. nərgiz hər iki halda stəkanı qoyur, sonra dəftərə yazır: birində yadında qalan köhnə sayı, o birində təzə sayı.',
+      en: 'the difference is the value they hand over: `a++` gives the old one, `++a` gives the new one. nərgiz adds the glass and then writes in both cases: once the old number, kept in memory, and once the new number.',
     },
     {
       az: '`a++;` və ya `++a;` sətirdə təkdirsə, fərq yoxdur: verilən dəyəri heç kim götürmür. `--` də belədir, sadəcə 1 azaldır.',
@@ -81,12 +81,12 @@ const increment: Part = {
     },
   ],
   who: 'nergiz',
-  tryIt: { az: 'nərgiz nə vaxt yazsın?', en: 'when should nərgiz write it down?' },
+  tryIt: { az: 'nərgiz hansı sayı yazsın?', en: 'which number should nərgiz write down?' },
   choices: [
     {
       label: same('`glasses++`'),
       mood: 'calm',
-      says: { az: 'əvvəl yazdım, sonra qoydum.', en: 'wrote first, added after.' },
+      says: { az: 'stəkanı qoydum, amma köhnə sayı yazdım.', en: 'added a glass, but wrote the old number.' },
       example: run('int glasses = 5;\nint written = glasses++;\nConsole.WriteLine(written);\nConsole.WriteLine(glasses);'),
       meaning: {
         az: '`glasses++` köhnə dəyəri, yəni 5-i verir. amma `glasses` özü artıq 6-dır.',
@@ -97,7 +97,7 @@ const increment: Part = {
     {
       label: same('`++glasses`'),
       mood: 'happy',
-      says: { az: 'əvvəl qoydum, sonra yazdım.', en: 'added first, wrote after.' },
+      says: { az: 'stəkanı qoydum, təzə sayı yazdım.', en: 'added a glass and wrote the new number.' },
       example: run('int glasses = 5;\nint written = ++glasses;\nConsole.WriteLine(written);\nConsole.WriteLine(glasses);'),
       meaning: {
         az: '`++glasses` əvvəlcə artırır, sonra təzə dəyəri verir. ikisi də 6 olur.',
@@ -108,11 +108,11 @@ const increment: Part = {
     {
       label: same('`glasses--`'),
       mood: 'shocked',
-      says: { az: 'yazdım. sonra biri sındı.', en: 'i wrote it down. then one broke.' },
+      says: { az: 'biri sındı, amma köhnə sayı yazdım.', en: 'one broke, but i wrote the old number.' },
       example: run('int glasses = 5;\nint written = glasses--;\nConsole.WriteLine(written);\nConsole.WriteLine(glasses);'),
       meaning: {
-        az: '`glasses--` da köhnə dəyəri verir, sonra 1 azaldır.',
-        en: '`glasses--` hands over the old value too, and makes the variable 1 smaller.',
+        az: '`glasses--` da köhnə dəyəri, yəni 5-i verir. `glasses` özü isə artıq 4-dür.',
+        en: '`glasses--` hands over the old value too, 5. but `glasses` itself is already 4.',
       },
       Picture: WroteDown,
     },
@@ -196,7 +196,7 @@ const logical: Part = {
     {
       label: same('`water > 0 || sugar++ < 9`'),
       mood: 'happy',
-      says: { az: 'su yoxdur, amma qənd var!', en: "no water, but there's sugar!" },
+      says: { az: 'su yoxdur. qənd 9-dan azdır, birini də qoydum!', en: "no water. fewer than 9 sugar cubes, and i added one!" },
       example: run('int water = 0;\nint sugar = 3;\nbool snack = water > 0 || sugar++ < 9;\nConsole.WriteLine(snack);\nConsole.WriteLine(sugar);'),
       meaning: {
         az: '`||` üçün sol tərəf bəs etmədi, ona görə sağ tərəf də işləyir. `sugar` 4 olur.',
@@ -209,7 +209,7 @@ const logical: Part = {
       mood: 'shocked',
       says: { az: 'açıq deyilik? yəni bağlıyıq!', en: 'not open? so we are closed!' },
       example: run('bool open = false;\nConsole.WriteLine(!open);'),
-      meaning: { az: '`!` cavabı tərsinə çevirir: `false` olur `true`.', en: '`!` flips the answer: `false` becomes `true`.' },
+      meaning: { az: '`!` cavabı tərsinə çevirir: `false`-dan `true` alınır.', en: '`!` flips the answer: `false` becomes `true`.' },
       Picture: Flipped,
     },
   ],
@@ -219,8 +219,8 @@ const precedence: Part = {
   title: { az: 'əvvəl nə hesablanır', en: 'what happens first' },
   paragraphs: [
     {
-      az: 'C# sadəcə soldan sağa hesablamır. növbə belədir: `*` `/` `%`, sonra `+` `-`, sonra müqayisələr, sonra `&&`, lap axırda `||`.',
-      en: "C# doesn't simply go from left to right. the order is: `*` `/` `%`, then `+` `-`, then comparisons, then `&&`, and `||` at the very end.",
+      az: 'C# sadəcə soldan sağa hesablamır. növbə belədir: `++` `--` `!`, sonra `*` `/` `%`, sonra `+` `-`, sonra müqayisələr, sonra `&&`, sonra `||`, lap axırda `=`.',
+      en: "C# doesn't simply go from left to right. the order is: `++` `--` `!`, then `*` `/` `%`, then `+` `-`, then comparisons, then `&&`, then `||`, and `=` at the very end.",
     },
     {
       az: 'eyni gücdə olanlar soldan sağa gedir. mötərizə isə hamısını qabaqlayır. növbəni xatırlamırsan? mötərizə qoy, kodu oxumaq da asanlaşar.',
@@ -228,7 +228,7 @@ const precedence: Part = {
     },
   ],
   who: 'samo',
-  tryIt: { az: 'növbəyə kim birinci keçsin?', en: 'who goes first in the queue?' },
+  tryIt: { az: 'növbədə kim birinci olsun?', en: 'who goes first in the queue?' },
   choices: [
     {
       label: same('`2 + 3 * 4`'),
@@ -262,7 +262,7 @@ const quiz: Question[] = [
     kind: 'output', id: 'division', idea: 'division', beliefIdea: 'arithmetic',
     example: run('int cakes = 14;\nint tables = 4;\nConsole.WriteLine(cakes / tables);\nConsole.WriteLine(cakes % tables);'),
     explanation: {
-      az: 'iki `int` bölünəndə cavab da `int`-dir: `14 / 4` nəticəsi 3-dür. qalanı isə `%` verir: 2.',
+      az: 'iki `int` bölünəndə cavab da `int`-dir: `14 / 4` 3 verir. qalanı isə `%` verir: 2.',
       en: 'two `int` values give an `int`: `14 / 4` is 3. what is left over comes from `%`: 2.',
     },
   },
@@ -276,7 +276,7 @@ const quiz: Question[] = [
       { az: 'fərq yoxdur, ikisi də 5-i `x`-ə qoyur', en: 'there is none, both put 5 into `x`' },
     ],
     explanation: {
-      az: 'tək `=` dəyər verir. qoşa `==` müqayisə edir və cavabı `bool` olur.',
+      az: 'tək `=` dəyişənə dəyər qoyur. qoşa `==` müqayisə edir və cavabı `bool` olur.',
       en: 'one `=` assigns a value. two `==` compare, and the answer is a `bool`.',
     },
   },
@@ -300,7 +300,7 @@ const quiz: Question[] = [
     kind: 'output', id: 'pre', idea: 'increment', beliefIdea: 'increment',
     example: run('int a = 8;\nint b = --a;\nb += a;\nConsole.WriteLine(a);\nConsole.WriteLine(b);'),
     explanation: {
-      az: '`--a` əvvəlcə azaldır, sonra təzə dəyəri verir: ikisi də 7. sonra `b` üstünə 7 də gəlir.',
+      az: '`--a` əvvəlcə azaldır, sonra təzə dəyəri verir: ikisi də 7. sonra `b`-nin üstünə 7 də gəlirik.',
       en: '`--a` goes down first and then hands over the new value: both are 7. then another 7 is added to `b`.',
     },
   },
@@ -315,14 +315,14 @@ const quiz: Question[] = [
   {
     kind: 'choice', id: 'and-or', idea: 'logical',
     question: {
-      az: 'qapı yalnız mətbəx açıqdırsa və masa boşdursa açılır. hansı sətir düzdür?',
+      az: 'qapı yalnız mətbəx açıq, masa da boş olanda açılır. hansı sətir düzdür?',
       en: 'the door only opens if the kitchen is open and a table is free. which line is right?',
     },
     options: [
-      same('`bool door = kitchen && table;`'),
-      same('`bool door = kitchen || table;`'),
-      same('`bool door = kitchen && !table;`'),
-      same('`bool door = !kitchen || table;`'),
+      same('`bool door = kitchenOpen && tableFree;`'),
+      same('`bool door = kitchenOpen || tableFree;`'),
+      same('`bool door = kitchenOpen && !tableFree;`'),
+      same('`bool door = !kitchenOpen || tableFree;`'),
     ],
     explanation: {
       az: '`&&` yalnız hər iki tərəf `true` olanda `true` verir. `||` isə biri ilə də razılaşar.',
@@ -358,7 +358,7 @@ const kamran: Question[] = [
       { az: 'ikisi də `a`-nı 1 artırır, amma `a++` təzə, `++a` köhnə dəyəri verir', en: 'both make `a` bigger by 1, but `a++` hands over the new value and `++a` the old one' },
       { az: 'yalnız `++a` dəyişənin özünü dəyişir', en: 'only `++a` changes the variable itself' },
     ],
-    explanation: { az: 'dəyişən hər iki halda dəyişir. fərq kənara verilən dəyərdədir.', en: 'the variable changes in both cases. the difference is the value that is handed over.' },
+    explanation: { az: 'dəyişən hər iki halda dəyişir. fərq ifadənin verdiyi dəyərdədir.', en: 'the variable changes in both cases. the difference is the value that is handed over.' },
   },
   {
     kind: 'choice', id: 'k-alone', idea: 'increment',
@@ -376,9 +376,9 @@ const kamran: Question[] = [
     options: [
       { az: '`bool`: ya `true`, ya `false`', en: '`bool`: `true` or `false`' },
       { az: '`int`: ya 1, ya 0', en: '`int`: 1 or 0' },
-      { az: 'nəticəsi yoxdur, sadəcə dəyər verir', en: 'it has no result, it just assigns a value' },
+      { az: 'nəticəsi yoxdur, sadəcə dəyişənə dəyər qoyur', en: 'it has no result, it just assigns a value' },
     ],
-    explanation: { az: '`==` sualdır, cavabı da `bool` olur. dəyər verən tək `=`-dir.', en: '`==` is a question, and its answer is a `bool`. the one that assigns is a single `=`.' },
+    explanation: { az: '`==` sualdır, cavabı da `bool` olur. dəyər qoyan tək `=`-dir.', en: '`==` is a question, and its answer is a `bool`. the one that assigns is a single `=`.' },
   },
   {
     kind: 'choice', id: 'k-division', idea: 'division',
@@ -398,12 +398,12 @@ const kamran: Question[] = [
       { az: 'faizi hesablayır', en: 'it calculates a percentage' },
       { az: 'bölmənin nəticəsini verir', en: 'it gives the result of the division' },
     ],
-    explanation: { az: 'məsələn, `11 % 4` nəticəsi 3-dür: 11-də 4 iki dəfə var, 3 qalır.', en: 'for example, `11 % 4` is 3: 4 fits into 11 twice, and 3 is left.' },
+    explanation: { az: 'məsələn, `11 % 4` 3 verir: 11-in içində 4 iki dəfə var, 3 qalır.', en: 'for example, `11 % 4` is 3: 4 fits into 11 twice, and 3 is left.' },
   },
   {
     kind: 'choice', id: 'k-compound', idea: 'assignment',
     question: { az: '`x += 3` nə deməkdir?', en: 'what does `x += 3` mean?' },
-    options: [same('`x = x + 3`'), same('`x = 3`'), same('`x = +3`')],
+    options: [same('`x = x + 3`'), same('`x = 3`'), same('`x = 3 + 3`')],
     explanation: { az: 'köhnə dəyəri götürür, üstünə 3 gəlir, yerinə qoyur.', en: 'it takes the old value, adds 3 and puts it back.' },
   },
   {
@@ -461,11 +461,11 @@ export const lesson: Lesson = {
     },
     {
       title: { az: 'mötərizəni unutmaq', en: 'forgetting the parentheses' },
-      wrong: { language: 'csharp', code: 'int first = 4;\nint second = 8;\nConsole.WriteLine(first + second / 2);', prints: '8' },
-      right: { language: 'csharp', code: 'int first = 4;\nint second = 8;\nConsole.WriteLine((first + second) / 2);', prints: '6' },
+      wrong: { language: 'csharp', code: 'int a = 4;\nint b = 8;\nConsole.WriteLine(a + b / 2);', prints: '8' },
+      right: { language: 'csharp', code: 'int a = 4;\nint b = 8;\nConsole.WriteLine((a + b) / 2);', prints: '6' },
       why: {
-        az: 'bölmə toplamadan əvvəl hesablanır. ona görə birincidə yalnız `second` ikiyə bölünür.',
-        en: 'division is calculated before addition. so in the first version only `second` is divided by two.',
+        az: 'bölmə toplamadan əvvəl hesablanır. ona görə birincidə yalnız `b` ikiyə bölünür.',
+        en: 'division is calculated before addition. so in the first version only `b` is divided by two.',
       },
     },
   ],
@@ -475,8 +475,8 @@ export const lesson: Lesson = {
       { az: '`=` dəyər qoyur, `==` soruşur', en: '`=` puts a value in, `==` asks a question' },
       { az: '`x += 3` elə `x = x + 3` deməkdir', en: '`x += 3` means `x = x + 3`' },
       { az: '`a++` köhnə dəyəri verir, `++a` təzəsini, `a` isə hər ikisində dəyişir', en: '`a++` hands over the old value, `++a` the new one, and `a` changes in both' },
-      { az: 'sol tərəf cavabı həll edirsə, `&&` və `||` sağı işlətmir', en: 'when the left side settles it, `&&` and `||` skip the right side' },
-      { az: 'növbə: `* / %`, `+ -`, müqayisə, `&&`, `||`. şübhən varsa, mötərizə qoy', en: 'the order: `* / %`, `+ -`, comparisons, `&&`, `||`. when in doubt, use parentheses' },
+      { az: 'cavab sol tərəfdən bəllidirsə, `&&` və `||` sağ tərəfi işlətmir', en: 'when the left side settles it, `&&` and `||` skip the right side' },
+      { az: 'növbə: `++ -- !`, `* / %`, `+ -`, müqayisə, `&&`, `||`, `=`. şübhən varsa, mötərizə qoy', en: 'the order: `++ -- !`, `* / %`, `+ -`, comparisons, `&&`, `||`, `=`. when in doubt, use parentheses' },
     ],
   },
   game: { kind: 'prints', topic: 'operators' },

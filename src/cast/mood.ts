@@ -19,4 +19,6 @@ export type CastProps = SVGProps<SVGSVGElement> & {
   mood?: Mood
   // Opens and closes the mouth, for when it's their turn to speak.
   talking?: boolean
+  // Only for noxud: his cheeks are full of sugar.
+  fullCheeks?: boolean
 }

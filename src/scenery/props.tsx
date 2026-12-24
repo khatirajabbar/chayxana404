@@ -22,8 +22,9 @@ function Label({ y, size = 18, children }: { y: number; size?: number; children:
   )
 }
 
-// A variable: a jar with its name on the lid and its value inside.
-export function Jar({ name, value, color = 'yellow', ...place }: Place & { name: string; value: ReactNode; color?: ThingColor }) {
+// A variable: a jar with its name on the lid and its value inside. The value it had before can
+// stand above it, crossed out.
+export function Jar({ name, value, oldValue, color = 'yellow', ...place }: Place & { name: string; value: ReactNode; oldValue?: string; color?: ThingColor }) {
   // Long names make the jar wider. A letter is about 10 wide.
   const half = Math.max(34, String(name).length * 5.5 + 10, String(value ?? '').length * 6.5 + 12)
   return (
@@ -31,9 +32,17 @@ export function Jar({ name, value, color = 'yellow', ...place }: Place & { name:
       <path d={`M${-half} -4 V-62 q0 -10 10 -10 H${half - 10} q10 0 10 10 V-4 q0 4 -4 4 H${-half + 4} q-4 0 -4 -4 Z`} fill="#fff" />
       <path d={`M${-half + 4} -100 h${half * 2 - 8} v28 h${-(half * 2 - 8)} Z`} fill={thingColors[color]} />
       <Label y={-80}>{name}</Label>
-      <Label y={-26} size={23}>
+      <Label y={oldValue ? -14 : -26} size={23}>
         {value}
       </Label>
+      {oldValue && (
+        <g opacity="0.6">
+          <Label y={-46} size={17}>
+            {oldValue}
+          </Label>
+          <path d="M-14 -46 L14 -58" strokeWidth="3" />
+        </g>
+      )}
     </At>
   )
 }

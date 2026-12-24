@@ -3,8 +3,8 @@ import type { Shot } from '../../../components/ScenePlayer'
 // All the text of the lesson "operators and expressions". Text between backticks is shown as code.
 
 export const mainIdea = {
-  az: 'operator dəyərlərlə bir iş görüb sənə yeni dəyər verir, bir neçəsini birləşdirəndə isə ifadə alınır.',
-  en: 'an operator does one job with values and hands you back a new one, and when you combine a few you get an expression.',
+  az: 'operator dəyərlərlə iş görən işarədir, ifadə isə hesablananda bir dəyər verən kod parçasıdır: `2 + 3` ifadəsi 5 verir.',
+  en: 'an operator is a sign that does a job with values, and an expression is a piece of code that works out to one value: `2 + 3` gives 5.',
 }
 
 // The opening scene: 11 sugar cubes, 4 glasses and noxud.
@@ -45,20 +45,20 @@ export const arithmetic = {
   title: { az: 'hesab əməlləri', en: 'arithmetic' },
   paragraphs: [
     {
-      az: '`+`, `-` və `*` məktəbdən tanışdır. `/` isə bir az tərsdir: iki `int` (tam ədəd) bölünəndə cavab da `int` olur, nöqtədən sonrası atılır.',
-      en: '`+`, `-` and `*` work like in school. `/` is a bit stubborn: two `int` values (whole numbers) give an `int`, and everything after the point is dropped.',
+      az: '`11 / 4` ifadəsində `/` operatordur, `11` və `4` isə operandlardır. `+`, `-` və `*` məktəbdən tanışdır. `/` isə bir az tərsdir: iki `int` (tam ədəd) bölünəndə cavab da `int` olur, nöqtədən sonrası atılır.',
+      en: 'in `11 / 4` the `/` is the operator, and `11` and `4` are the operands. `+`, `-` and `*` work like in school. `/` is a bit stubborn: two `int` values (whole numbers) give an `int`, and everything after the point is dropped.',
     },
     {
-      az: 'ona görə `11 / 4` nəticəsi 2.75 yox, 2 olur: heç kim qəndi kəsmir. artıq qalanı `%` verir: `11 % 4` nəticəsi 3 olur, noxudun yediyi də elə odur.',
+      az: 'ona görə `11 / 4` 2.75 yox, 2 verir: heç kim qəndi kəsmir. yerdə qalanı isə `%` verir: `11 % 4` 3 verir, noxudun yediyi də elə odur.',
       en: "that's why `11 / 4` is 2, not 2.75: nobody cuts a sugar cube. `%` gives what is left over: `11 % 4` is 3, and that's exactly what noxud ate.",
     },
     {
-      az: '`11.0 / 4` yazsan, 2.75 alarsan, çünki `11.0` artıq `int` deyil.',
-      en: '`11.0 / 4` would be 2.75, because `11.0` is not an `int` anymore.',
+      az: '`11.0 / 4` yazsan, 2.75 alarsan, çünki `11.0` `int` yox, `double`-dır, yəni kəsr hissəsi olan ədəd.',
+      en: '`11.0 / 4` would be 2.75, because `11.0` is not an `int` but a `double`, a number with a fraction.',
     },
   ],
   tryIt: {
-    az: 'indi sən payla! qəndi və stəkanı dəyiş, gör noxuda nə qalır.',
+    az: 'indi sən payla! qəndin və stəkanların sayını dəyiş, gör noxuda nə qalır.',
     en: "now you share them out! change the sugar and the glasses, and see what's left for noxud.",
   },
   sugar: { az: 'qənd', en: 'sugar cubes' },

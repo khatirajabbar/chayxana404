@@ -17,7 +17,7 @@ const mouths: Partial<Record<Mood, string>> = {
 }
 
 // lalə runs the night shift. Her raincoat is far too big for her, and she wears it indoors.
-export function Lale({ mood = 'calm', talking = false, ...svg }: CastProps) {
+export function Lale({ mood = 'calm', talking = false, fullCheeks: _, ...svg }: CastProps) {
   return (
     <svg viewBox="0 0 200 300" aria-hidden="true" {...svg}>
       <g className="cast-line">

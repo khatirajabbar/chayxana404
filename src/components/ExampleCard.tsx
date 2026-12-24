@@ -3,6 +3,7 @@ import { outputOf } from '../content/questions'
 import type { Example } from '../content/types'
 import { useLocale } from '../locale'
 import { uiText } from '../uiText'
+import { BrowserFrame } from './BrowserFrame'
 import './ExampleCard.css'
 import { WholeFile } from './WholeFile'
 import { XRay } from './XRay'
@@ -11,6 +12,7 @@ import { XRay } from './XRay'
 export function ExampleCard({ example }: { example: Example }) {
   const { locale } = useLocale()
   const [showSteps, setShowSteps] = useState(false)
+  const { before = '', code, after = '' } = example
   const output = outputOf(example)
   // psql draws a line like ----+---- under the names of the columns.
   const isTable = output.some((line) => line.includes('-+-'))
@@ -20,6 +22,7 @@ export function ExampleCard({ example }: { example: Example }) {
   return (
     <div className="example">
       <WholeFile example={example} />
+      {example.showsPage && <BrowserFrame html={before + code + after} />}
       {output.length > 0 && (
         <div className="receipt" aria-live="polite">
           <p>{hasCompileError ? uiText.compilerSays[locale] : uiText.printed[locale]}</p>

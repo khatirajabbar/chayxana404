@@ -1,0 +1,20 @@
+/* A small browser window. The page inside has the plain style of the browser, not ours. */
+.browser-frame {
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.browser-frame p {
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 3px solid var(--ink);
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+.browser-frame iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}

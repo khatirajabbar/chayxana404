@@ -72,6 +72,10 @@ For whoever writes the lessons, person or agent. Read `CLAUDE.md`, `docs/PLAN.md
 
 A program with packages or many classes: `code` holds only the lines this example is about, `before` and `after` the rest of the file. The page folds the rest under "the whole file", and the whole file runs. Anything new to the reader belongs in `code`.
 
+## HTML and CSS
+
+`showsPage: true` shows the real page that the browser makes from `before + code + after`, below the code. For CSS, `before` is `<style>` and `after` closes it and holds the HTML. No script runs in this page. It is as wide as the card, so a phone shows a narrow page. No pictures or files from the internet in it.
+
 ## Facts
 
 - Versions, commands, prices and AI tools change. Check them in the official documentation today, and put the page in `links`. Never write from memory.

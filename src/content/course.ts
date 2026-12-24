@@ -136,8 +136,8 @@ export const floors: Floor[] = [
           { id: 'introduction-to-orm', title: { az: 'ORM və Entity Framework-ə giriş', en: 'introduction to ORM and Entity Framework' } },
           { id: 'crud-operations', title: { az: 'Entity Framework ilə CRUD əməliyyatları', en: 'performing CRUD operations with Entity Framework' } },
           { id: 'relationships', title: { az: 'əlaqələr və navigation property-lər', en: 'modeling relationships and navigation properties' } },
-          { title: { az: 'migration-lar və database sxeminin dəyişməsi', en: 'migrations and database schema evolution' } },
-          { title: { az: 'LINQ ilə sorğular və performansın əsasları', en: 'querying with LINQ and performance essentials' } },
+          { id: 'migrations', title: { az: 'migration-lar və database sxeminin dəyişməsi', en: 'migrations and database schema evolution' } },
+          { id: 'queries-and-performance', title: { az: 'LINQ ilə sorğular və performansın əsasları', en: 'querying with LINQ and performance essentials' } },
         ],
       },
       {

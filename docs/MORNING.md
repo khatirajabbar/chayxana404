@@ -9,7 +9,7 @@ Everything marked ready on the site is committed and pushed. The usage limit sto
 ## What is ready
 
 - Stages 1 to 5: the seven characters, the fun system, three endings and the gallery.
-- 59 of the 129 lessons, with nine complete topics. Floors 1 and 2 are full:
+- 61 of the 129 lessons, in ten complete topics. Floors 1 and 2 are full:
   - **Introduction & daily AI:** 4
   - **Git & AI-assisted coding:** 3
   - **Algorithms & data structures:** 11
@@ -19,12 +19,12 @@ Everything marked ready on the site is committed and pushed. The usage limit sto
   - **AI development tools:** 2
   - **LLM fundamentals:** 4
   - **SQL & database design:** 8
-  - **Entity Framework Core:** the first 3 of 5
+  - **Entity Framework Core:** 5
 - Course quizzes and kamran's interrogation, with questions from these lessons.
 
 ## What is not ready
 
-- The last two **Entity Framework Core** lessons and **AI apps with .NET** (6) are in work. If their folders are not in git, the lessons are not checked yet.
+- **AI apps with .NET** (6) and **HTML & CSS** (9) are in work. If their folders are not in git, the lessons are not checked yet.
 - The rest of floor 3, all of floor 4, and the rest of the list. They say "hazırlanır". `docs/PROGRESS.md` says how to go on.
 - Step 7 in `CLAUDE.md` stays open until all the lessons are there.
 
@@ -32,7 +32,7 @@ Everything marked ready on the site is committed and pushed. The usage limit sto
 
 Every lesson was read by a checker that did not write it, and corrected after that. It ran the examples and answered the questions.
 
-The last corrections were made with its own words or the way it asked. A second reading later found no wrong facts in them. Not read again yet: introduction-to-orm, and a few single words and sentences in how-ai-works, trees, stacks-and-queues, debugging, joins and aggregating-data.
+The last corrections were made with its own words or the way it asked. A second reading later found no wrong facts in them. Not read again yet: a few single words and sentences in how-ai-works, trees, stacks-and-queues, debugging, joins, aggregating-data, migrations and queries-and-performance.
 
 ## Five things to look at first
 

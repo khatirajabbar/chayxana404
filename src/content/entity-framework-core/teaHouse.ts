@@ -79,3 +79,8 @@ export const programWithSql = (steps: string, entities: string, sets: string[]) 
 
 // The method that turns the SQL log on, without the class around it.
 export const logMethods = settings(inMemory + logs).slice(1, -1)
+
+// A context that counts the queries it sends. Creating the tables counts too, so start with `db.Queries = 0;`.
+export const programThatCounts = (steps: string, entities: string, sets: string[]) =>
+  packageLines + logUsing + openDb + steps + entities +
+  `\nclass TeaHouse : DbContext\n{\n${sets.map(setLine).join('')}    public int Queries;\n${startsClean}${settings(inMemory + logs.replace('Print,', '_ => Queries++,'))}}`

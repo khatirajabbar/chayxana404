@@ -39,7 +39,7 @@ async function runCSharp({ code }: Example): Promise<string> {
   // `dotnet run` also prints the warnings of the compiler. They are not part of the output.
   const stdout = everything.replace(/^.*: warning \w+: .*\n/gm, '')
   // A compile error: only its number and its message, without the path of the file.
-  const compileErrors = (stdout + stderr).match(/error CS\d+: .*?(?= \[|$)/gm)
+  const compileErrors = (stdout + stderr).match(/error CS\d+: .*?(?= \[\/|$)/gm)
   if (failed && compileErrors) return [...new Set(compileErrors)].join('\n')
   // An exception: what was printed before it, and the first line of the message.
   const exception = stderr.match(/^Unhandled exception\..*$/m)

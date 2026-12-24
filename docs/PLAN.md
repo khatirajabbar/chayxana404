@@ -71,6 +71,8 @@ The characters act out the idea, and the text next to them says what it means in
 
 Everyone lives in 404, a tiny tea house on the windy Abşeron coast near Baku that nobody can find.
 
+**New drawings are coming.** lalə, kamran, xəzri, nərgiz and dolma keep their names, roles and personalities, but will look different, and dolma will be a person, not a seal. noxud and samo stay as they are. Until then nobody redesigns a character, and new text never depends on how one looks. The looks below describe the drawings we have now.
+
 First:
 
 - **lalə:** young woman who runs the night shift. Long dark braid, round cheeks, a yellow raincoat far too big for her, worn indoors.

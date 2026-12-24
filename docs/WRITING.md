@@ -27,6 +27,14 @@ For whoever writes the lessons, person or agent. Read `CLAUDE.md`, `docs/PLAN.md
 - 5 to 12 seconds, 4 to 6 shots, one line per shot, at most about 45 letters. It is funny, and it shows the problem that this lesson solves. One shot can be silent.
 - `Props` stand on the counter. The counter goes from y = 455 to 495, things stand on about y = 490, and a phone only shows x from -190 to 190. The character on the left is around x = -125, the one behind the counter around 0, the one on the right around 125. Props never cover a face.
 
+## The characters will look different
+
+lalə, kamran, xəzri, nərgiz and dolma get new drawings later, and dolma will be a person. So:
+
+- Nothing you write may depend on how a character looks: no moustache, raincoat, headphones, scarf, hair, blanket, seal or fish. This holds for text, jokes, class names in code and props.
+- Use who they are instead: dolma is sleepy and says one word, kamran suspects everybody, xəzri is the wind and takes things away.
+- `pictures.tsx` never draws a character or a part of one. Characters come only from `src/cast`, through `Actor` or `Character`.
+
 ## Pictures
 
 - A `Picture` is drawn in a box from 0 0 to 340 240, and things stand on y = 236. Use `src/scenery/props.tsx` (`Jar`, `Note`, `Crate`, `Plate`, `Arrow`, `Sign`) and `TeaGlass`. Draw your own small things when the idea needs them. Text in a picture is code or numbers, because it is not translated.

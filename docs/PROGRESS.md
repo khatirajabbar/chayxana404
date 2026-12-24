@@ -49,6 +49,30 @@ A lesson gets its id in `course.ts` only after a checker that did not write it s
 1. AI apps with .NET: the last three being written. HTML & CSS: the first three with the checker, the next three being written.
 2. Go on with the topics above in that order.
 
+## Lines to change with the new drawings
+
+lalə, kamran, xəzri, nərgiz and dolma will get new drawings, and dolma will be a person, not a seal. All drawings are in `src/cast`, one file for each character, and the rest of the site uses them only through `Character.tsx` and `Actor.tsx`. To swap one, replace its file. If its shape changes, change its line in `sizes.ts` too, and its animations in `cast.css`.
+
+These finished lines depend on the old looks. Don't change them before the drawings are there. All are in `lesson.tsx` in `src/content`.
+
+| Lesson | Line | About | Text |
+|---|---|---|---|
+| `ai-development-tools/ai-coding-tools` | 147 | kamran’s moustache | “adını dəyişib! bığ da taxıb!” / “it changed its name! and wears a moustache!” |
+| `entity-framework-core/migrations` | 302 | kamran’s moustache | “bu, Price-dır! saxta bığ taxıb!” / “that’s Price! wearing a fake moustache!” |
+| `sql-and-database-design/databases-and-types` | 168 | dolma’s blanket | “dolmanın database-i yorğanının cibindədir” / “dolma keeps a database in the pocket of the blanket” |
+| `sql-and-database-design/creating-databases-and-tables` | 216 | nərgiz’s headphones | “bir, iki. qulaqlığı çıxarmadan.” / “one, two. without taking off my headphones.” |
+| `object-oriented-programming/inheritance` | 530 | nərgiz’s headphones | “qulaqlığımdan heç kim miras almasın” / “nobody may inherit from my headphones”, and the answers with `class Headphones` |
+| `object-oriented-programming/inheritance` | 529 | kamran’s coat | “paltomun cibi var” / “my coat has a pocket”, and the answers with `class Coat` |
+| `algorithms-and-data-structures/arrays-and-operations` | 22 | kamran’s coat | “paltom birinci asılqandadır” / “my coat is on the first hook” |
+| `algorithms-and-data-structures/arrays-and-operations` | 30 | xəzri’s sweater | “bu, xəzrinin köynəyidir!” / “it is xəzri’s sweater!”; check the picture of the hooks too |
+| `csharp-fundamentals/arrays-in-csharp` | 82 | lalə’s coat | “lalənin paltosu!” / “lalə’s coat!”; fine if lalə still has one |
+| `csharp-fundamentals/arrays-in-csharp` | 93 | dolma’s coat | “dolmanınkını asdım!” / “hung up dolma’s!”; fine if dolma has one |
+| `object-oriented-programming/polymorphism` | 84, 119, 122, 124, 125, 133, 135, 136, 154, 155, 175, 176, 178, 179, 187, 189, 190, 197, 198, 200, 201, 209, 242, 245 | dolma is a seal | the class `Seal`, its answer `arf` and the seal in the text. Also `pictures.tsx`, lines 78, 81, 103, 109, 113, 114, 118, 138. The code changes, so run its examples again |
+
+Not on the list: xəzri as the wind (“üfürür”, “uçurdum”, class `Wind`), because that is the role. If xəzri will not be a wind any more, many more lines change.
+
+The looks in the cast part of `docs/PLAN.md` and the picture `docs/cast.png` have to be renewed as well.
+
 ## Failed or left out
 
 Nothing yet.

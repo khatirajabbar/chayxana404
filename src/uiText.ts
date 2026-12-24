@@ -32,6 +32,7 @@ export const uiText = {
   watchAgain: { az: 'bir də bax', en: 'watch again' },
   nextShot: { az: 'davam', en: 'next' },
   mainIdea: { az: 'əsas fikir', en: 'the main idea' },
+  wholeFile: { az: 'bütün fayl', en: 'the whole file' },
   stepByStep: { az: 'addım-addım göstər', en: 'show me step by step' },
   hideSteps: { az: 'addımları gizlət', en: 'hide the steps' },
   less: { az: 'azalt', en: 'less' },

@@ -6,9 +6,9 @@ import { createRandom } from '../engine/random'
 import { useLocale } from '../locale'
 import { uiText } from '../uiText'
 import { AnswerForm } from './AnswerForm'
-import { Code } from './Code'
 import './QuestionCard.css'
 import { TextWithCode } from './TextWithCode'
+import { WholeFile } from './WholeFile'
 import { XRay } from './XRay'
 
 type QuestionCardProps<Kind extends Question> = {
@@ -43,7 +43,7 @@ function Choice({ question, answer, onAnswer, showResult, seed }: QuestionCardPr
       <h3>
         <TextWithCode text={question.question[locale]} />
       </h3>
-      {question.example && <Code code={question.example.code} />}
+      {question.example && <WholeFile example={question.example} />}
       <ul className="options">
         {order.map((option) => {
           const isRight = isAnswered && option === 0
@@ -89,7 +89,7 @@ function Output({ question, answer, onAnswer, showResult }: QuestionCardProps<Ou
   return (
     <div className="question">
       <h3>{(example.language === 'bash' ? uiText.whatDoCommandsPrint : uiText.whatDoesItPrint)[locale]}</h3>
-      <Code code={example.code} />
+      <WholeFile example={example} />
       {typed && showResult ? (
         <OutputResult question={question} answer={typed} />
       ) : (

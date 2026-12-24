@@ -29,6 +29,10 @@ export type Example = {
   // Things the code needs before it runs, for example the tables of a SQL query. Not shown.
   // Terminal commands are only run again when they have a setup.
   setup?: string
+  // C# only: the lines above and below the code in the same file, for example the packages and a long
+  // class that was explained before. They run too. The page folds them under "the whole file".
+  before?: string
+  after?: string
 }
 
 // ---- one lesson ----

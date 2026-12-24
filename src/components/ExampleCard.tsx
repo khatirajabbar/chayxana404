@@ -3,8 +3,8 @@ import { outputOf } from '../content/questions'
 import type { Example } from '../content/types'
 import { useLocale } from '../locale'
 import { uiText } from '../uiText'
-import { Code } from './Code'
 import './ExampleCard.css'
+import { WholeFile } from './WholeFile'
 import { XRay } from './XRay'
 
 // Code, and under it a receipt with what it prints. Code that the engine runs also has an x-ray.
@@ -19,7 +19,7 @@ export function ExampleCard({ example }: { example: Example }) {
 
   return (
     <div className="example">
-      <Code code={example.code} />
+      <WholeFile example={example} />
       {output.length > 0 && (
         <div className="receipt" aria-live="polite">
           <p>{hasCompileError ? uiText.compilerSays[locale] : uiText.printed[locale]}</p>

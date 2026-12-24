@@ -20,23 +20,25 @@ const wanted = process.env.LESSON?.split(',') ?? writtenIds
 
 type Result = { stdout: string; stderr: string; failed: boolean }
 
-function run(program: string, args: string[], input = ''): Promise<Result> {
+function run(program: string, args: string[], input = '', folder?: string): Promise<Result> {
   // Points and not commas in numbers, and error messages in English, on every computer.
   const env = {
     ...process.env, DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: '1', DOTNET_CLI_UI_LANGUAGE: 'en', DOTNET_NOLOGO: '1',
   }
   return new Promise((resolve) => {
-    const child = execFile(program, args, { env, timeout: 60_000 }, (error, stdout, stderr) =>
+    const child = execFile(program, args, { env, cwd: folder, timeout: 60_000 }, (error, stdout, stderr) =>
       resolve({ stdout, stderr, failed: error !== null }),
     )
     child.stdin?.end(input)
   })
 }
 
-async function runCSharp({ code }: Example): Promise<string> {
-  const file = join(mkdtempSync(join(tmpdir(), 'chayxana-')), 'example.cs')
-  writeFileSync(file, code)
-  const { stdout: everything, stderr, failed } = await run('dotnet', ['run', file])
+async function runCSharp({ before = '', code, after = '' }: Example): Promise<string> {
+  // In a folder of its own, so that files it makes stay out of the project.
+  const folder = mkdtempSync(join(tmpdir(), 'chayxana-'))
+  const file = join(folder, 'example.cs')
+  writeFileSync(file, before + code + after)
+  const { stdout: everything, stderr, failed } = await run('dotnet', ['run', file], '', folder)
   // `dotnet run` also prints the warnings of the compiler. They are not part of the output.
   const stdout = everything.replace(/^.*: warning \w+: .*\n/gm, '')
   // A compile error: only its number and its message, without the path of the file.

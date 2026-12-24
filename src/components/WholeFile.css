@@ -1,0 +1,8 @@
+/* The rest of a long file, closed until somebody wants to read it. */
+.whole-file summary {
+  width: fit-content;
+  min-height: 44px;
+  padding: var(--space-2) 0;
+  font-weight: 700;
+  cursor: pointer;
+}

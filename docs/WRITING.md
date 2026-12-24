@@ -68,6 +68,10 @@ For whoever writes the lessons, person or agent. Read `CLAUDE.md`, `docs/PLAN.md
 - If the answer depends on what comes after the code (the garbage collector does), show that line too.
 - Lines of code up to about 45 characters. Leave out methods that are never called.
 
+## Long C# files
+
+A program with packages or many classes: `code` holds only the lines this example is about, `before` and `after` the rest of the file. The page folds the rest under "the whole file", and the whole file runs. Anything new to the reader belongs in `code`.
+
 ## Facts
 
 - Versions, commands, prices and AI tools change. Check them in the official documentation today, and put the page in `links`. Never write from memory.

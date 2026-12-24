@@ -84,9 +84,9 @@ export const floors: Floor[] = [
           { id: 'classes-and-objects', title: { az: 'class-lar və obyektlər', en: 'classes and objects' } },
           { id: 'constructors-and-object-lifetime', title: { az: 'constructor-lar və obyektin ömrü', en: 'constructors and object lifetime' } },
           { id: 'encapsulation', title: { az: 'encapsulation', en: 'encapsulation' } },
-          { title: { az: 'inheritance', en: 'inheritance' } },
-          { title: { az: 'polymorphism', en: 'polymorphism' } },
-          { title: { az: 'abstraction', en: 'abstraction' } },
+          { id: 'inheritance', title: { az: 'inheritance', en: 'inheritance' } },
+          { id: 'polymorphism', title: { az: 'polymorphism', en: 'polymorphism' } },
+          { id: 'abstraction', title: { az: 'abstraction', en: 'abstraction' } },
         ],
       },
       {

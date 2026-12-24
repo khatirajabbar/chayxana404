@@ -7,7 +7,10 @@ const seeds = Array.from({ length: 500 }, (_, index) => index + 1)
 
 const lineCounts: Record<Level, number[]> = { 1: [3, 4], 2: [5, 6], 3: [5, 6] }
 
-// Every topic on every level: 5 topics x 3 levels, 500 seeds each.
+// Every logical puzzle prints the bool and everything ++ or -- could change, so it is longer.
+const logicalLineCounts: Record<Level, number[]> = { 1: [5], 2: [6], 3: [7] }
+
+// Every topic on every level: 6 topics x 3 levels, 500 seeds each.
 const everyKind = topics.flatMap((topic) => levels.map((level): [Topic, Level] => [topic, level]))
 
 describe.each(everyKind)('500 puzzles about %s on level %i', (topic, level) => {
@@ -15,7 +18,8 @@ describe.each(everyKind)('500 puzzles about %s on level %i', (topic, level) => {
 
   test('have the right number of lines', () => {
     for (const { code } of puzzles) {
-      expect(lineCounts[level]).toContain(code.split('\n').length)
+      const counts = topic === 'logical' ? logicalLineCounts : lineCounts
+      expect(counts[level]).toContain(code.split('\n').length)
     }
   })
 
@@ -90,6 +94,31 @@ describe.each(everyKind)('500 puzzles about %s on level %i', (topic, level) => {
       }
     })
   }
+})
+
+describe.each(levels)('logical puzzles on level %i', (level) => {
+  const puzzles = seeds.map((seed) => generatePuzzle(seed, 'logical', level))
+
+  test('print the bool and every variable with ++ or --', () => {
+    for (const { code } of puzzles) {
+      const line = code.split('\n').find((line) => line.startsWith('bool'))!
+      const names = [...line.matchAll(/bool ([a-z])|(?:\+\+|--)([a-z])|([a-z])(?:\+\+|--)/g)]
+      expect(names.length).toBeGreaterThanOrEqual(2)
+      for (const match of names) {
+        expect(code).toContain(`Console.WriteLine(${match[1] ?? match[2] ?? match[3]});`)
+      }
+    }
+  })
+
+  test('sometimes run the right side and sometimes skip it', () => {
+    const skipped = puzzles.filter(({ code }) => {
+      const parts = runCode(code).steps.map((step) => step.part)
+      const changes = code.match(/\+\+[a-z]|--[a-z]|[a-z]\+\+|[a-z]--/g)!
+      return changes.some((change) => !parts.includes(change))
+    })
+    expect(skipped.length).toBeGreaterThan(100)
+    expect(skipped.length).toBeLessThan(450)
+  })
 })
 
 test('the same seed always gives the same puzzle', () => {

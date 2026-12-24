@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { explanations } from './beliefs'
-import { findMistake } from './findMistake'
+import { closestMistakes, findMistake } from './findMistake'
 import { runCode } from './runCode'
 
 const programB = `int m = 10;
@@ -92,4 +92,27 @@ test('an answer with too few or too many lines has no match', () => {
 test('code that does not run has no match', () => {
   expect(findBeliefs('int a = 5; Console.WriteLine(a / 0);', [])).toBe('none')
   expect(findBeliefs('salam', [])).toBe('none')
+})
+
+test('true instead of True is correct, with a note', () => {
+  const code = 'int x = 5; Console.WriteLine(x > 3); Console.WriteLine(x);'
+  expect(findMistake(code, ['true', '5'])).toEqual({ kind: 'correct', onlyCapitals: true })
+  expect(findMistake(code, ['True', '5'])).toEqual({ kind: 'correct', onlyCapitals: false })
+  expect(findBeliefs(code, ['TRUE', '5'])).toBe('none')
+})
+
+test('a wrong answer in lowercase still finds the mistake', () => {
+  const code = 'int x = 5; bool c = x < 3 && x > 1; Console.WriteLine(c);'
+  expect(findBeliefs(code, ['true'])).toEqual([['andAsOr']])
+})
+
+test('at most two mistakes are shown, the ones about the idea first', () => {
+  const result = findMistake('int x = 3; x /= 2; Console.WriteLine(x);', ['2'])
+  if (result.kind !== 'found') throw new Error('nothing found')
+  const names = (idea: 'arithmetic' | 'assignment') =>
+    closestMistakes(result.mistakes, idea).map((mistake) => mistake.beliefs[0])
+  expect(names('arithmetic')).toEqual(['divisionRoundsUp', 'compoundAsAssign'])
+  expect(names('assignment')).toEqual(['compoundAsAssign', 'divisionRoundsUp'])
+  const three = [...result.mistakes, ...result.mistakes]
+  expect(closestMistakes(three, 'logical')).toHaveLength(2)
 })

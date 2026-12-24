@@ -3,11 +3,13 @@ import { sameOutput } from './findMistake'
 import { createRandom, type Random } from './random'
 import { runCode } from './runCode'
 
-const ideas: Idea[] = ['arithmetic', 'assignment', 'increment', 'precedence']
+// The ideas that only need int. 'logical' has a bool, so it writes its code in its own way.
+type IntIdea = Exclude<Idea, 'logical'>
+const intIdeas: IntIdea[] = ['arithmetic', 'assignment', 'increment', 'precedence']
 
-// 'operators' is a mix of all the ideas.
+// 'operators' is a mix of all the int ideas.
 export type Topic = Idea | 'operators'
-export const topics: Topic[] = [...ideas, 'operators']
+export const topics: Topic[] = [...intIdeas, 'logical', 'operators']
 
 export type Level = 1 | 2 | 3
 export const levels: Level[] = [1, 2, 3]
@@ -30,7 +32,8 @@ export function generatePuzzle(seed: number, topic: Topic, level: Level): Puzzle
   const random = createRandom(seed)
   // Write random code until it makes a good puzzle. This usually takes a few tries.
   for (let attempt = 0; attempt < 1000; attempt++) {
-    const code = writeCode(random, topic, level)
+    const code =
+      topic === 'logical' ? writeLogicalCode(random, level) : writeCode(random, topic, level)
     if (code !== null && isGoodPuzzle(code, topic)) {
       return { seed, topic, level, code, output: runCode(code).output }
     }
@@ -57,7 +60,7 @@ function isGoodPuzzle(code: string, topic: Topic): boolean {
 // Writes random code: first variables, then lines about the topic, then Console.WriteLine.
 // Every line uses a variable at most once, so ++ and -- never meet the same variable again.
 // Gives null if the code did not work out.
-function writeCode(random: Random, topic: Topic, level: Level): string | null {
+function writeCode(random: Random, topic: IntIdea | 'operators', level: Level): string | null {
   const names = random.pick(nameLists)
   const lineCount = level === 1 ? random.between(3, 4) : random.between(5, 6)
   const printCount = random.between(1, 2)
@@ -78,11 +81,11 @@ function writeCode(random: Random, topic: Topic, level: Level): string | null {
     addLine(`int ${name} = ${value};`, name)
   }
 
-  function pickIdea(): Idea {
-    return topic === 'operators' ? random.pick(ideas) : topic
+  function pickIdea(): IntIdea {
+    return topic === 'operators' ? random.pick(intIdeas) : topic
   }
 
-  function addShortLine(idea: Idea) {
+  function addShortLine(idea: IntIdea) {
     const [first, second] = random.shuffle(variables)
     const number = random.between(2, 9)
     // The second value is another variable if there is one, or a number.
@@ -111,7 +114,7 @@ function writeCode(random: Random, topic: Topic, level: Level): string | null {
   }
 
   // One longer expression with ++, -- and a third variable, for level 3.
-  function addLongLine(idea: Idea) {
+  function addLongLine(idea: IntIdea) {
     const [first, second, third] = random.shuffle(variables)
     const plus = random.pick([`${first}++`, `++${first}`])
     const minus = random.pick([`${second}--`, `--${second}`])
@@ -151,6 +154,40 @@ function writeCode(random: Random, topic: Topic, level: Level): string | null {
   const others = random.shuffle(variables.filter((name) => name !== lastChanged))
   const printed = [lastChanged, ...others].slice(0, printCount)
   for (const name of random.shuffle(printed)) {
+    lines.push(`Console.WriteLine(${name});`)
+  }
+  return lines.join('\n')
+}
+
+// Writes code with && or ||, and ++ or -- on the right side: bool c = a > 3 && b++ < 5;
+// Whether the right side runs depends on the numbers, so sometimes it does and sometimes not.
+function writeLogicalCode(random: Random, level: Level): string {
+  const names = random.pick(nameLists)
+  const [first, second, third] = names
+  const number = () => random.between(2, 12)
+  // A question about a variable, for example: a > 3
+  const ask = (value: string) => `${value} ${random.pick(['<', '>', '<=', '>=', '=='])} ${number()}`
+  const plus = (name: string) => random.pick([`${name}++`, `++${name}`])
+  const minus = (name: string) => random.pick([`${name}--`, `--${name}`])
+
+  const lines = [`int ${first} = ${number()};`, `int ${second} = ${number()};`]
+  // Everything that ++ or -- could change. It is always printed, so guessing True is not enough.
+  const changed = [second]
+  let condition: string
+  if (level === 3) {
+    lines.push(`int ${third} = ${number()};`)
+    changed.push(third)
+    const [a, b, c] = [ask(first), ask(plus(second)), ask(minus(third))]
+    condition = random.pick([`${a} && ${b} || ${c}`, `${a} || ${b} && ${c}`, `(${a} || ${b}) && ${c}`])
+  } else {
+    if (level === 2) lines.push(`${first} ${random.pick(['+=', '-='])} ${number()};`)
+    const change = random.pick([plus(second), minus(second)])
+    condition = `${ask(first)} ${random.pick(['&&', '||'])} ${ask(change)}`
+  }
+
+  const result = level === 3 ? names[3] : third
+  lines.push(`bool ${result} = ${condition};`)
+  for (const name of random.shuffle([result, ...changed])) {
     lines.push(`Console.WriteLine(${name});`)
   }
   return lines.join('\n')

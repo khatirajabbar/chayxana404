@@ -18,6 +18,10 @@ test.each<[Belief, string, string[], string[]]>([
   ['divisionRoundsUp', 'int x = 7; x /= 2; Console.WriteLine(x);', ['3'], ['4']],
   ['modAsDivision', 'Console.WriteLine(17 % 5);', ['2'], ['3']],
   ['modAsDivision', 'int x = 17; x %= 5; Console.WriteLine(x);', ['2'], ['3']],
+  ['andAsOr', 'Console.WriteLine(2 > 1 && 1 > 2);', ['False'], ['True']],
+  ['andAsOr', 'int x = 5; Console.WriteLine(1 > 2 && x++ == 5); Console.WriteLine(x);', ['False', '5'], ['True', '6']],
+  ['noShortCircuit', 'int x = 5; Console.WriteLine(1 > 2 && x++ == 5); Console.WriteLine(x);', ['False', '5'], ['False', '6']],
+  ['noShortCircuit', 'int x = 5; Console.WriteLine(2 > 1 || x-- == 5); Console.WriteLine(x);', ['True', '5'], ['True', '4']],
 ])('%s: %s', (belief, code, printed, expected) => {
   expect(runCode(code).output).toEqual(printed)
   expect(runCode(code, [belief]).output).toEqual(expected)
@@ -34,6 +38,9 @@ test.each<[Belief, string]>([
   // -3.5 rounded up is -3, and that is what C# prints too.
   ['divisionRoundsUp', 'Console.WriteLine(-7 / 2);'],
   ['modAsDivision', 'Console.WriteLine(17 / 5);'],
+  ['andAsOr', 'int x = 5; Console.WriteLine(2 > 1 || x++ == 5); Console.WriteLine(x);'],
+  ['andAsOr', 'Console.WriteLine(2 > 1 && 3 > 2);'],
+  ['noShortCircuit', 'int x = 5; Console.WriteLine(2 > 1 && x++ == 5); Console.WriteLine(x);'],
 ])('%s changes nothing in: %s', (belief, code) => {
   expect(runCode(code, [belief])).toEqual(runCode(code))
 })
@@ -49,7 +56,8 @@ test('every belief has a lowercase explanation in both languages', () => {
     const { az, en } = explanations[belief]
     expect(az).not.toBe('')
     expect(en).not.toBe('')
-    expect(az).toBe(az.toLocaleLowerCase('az'))
-    expect(en).toBe(en.toLocaleLowerCase('en'))
+    // Only the name C# keeps its capital letter.
+    expect(az.replaceAll('C#', '')).toBe(az.replaceAll('C#', '').toLocaleLowerCase('az'))
+    expect(en.replaceAll('C#', '')).toBe(en.replaceAll('C#', '').toLocaleLowerCase('en'))
   }
 })

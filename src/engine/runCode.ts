@@ -74,11 +74,10 @@ export function runCode(code: string, beliefs: Belief[] = []): RunResult {
 
       case 'binary': {
         const left = evaluate(expression.left)
-        // Skip the right side when the left side already decides the answer.
-        if (expression.operator === '&&' && left === false) return false
-        if (expression.operator === '||' && left === true) return true
-        const right = evaluate(expression.right)
-        return combine(expression.operator, left, right, line)
+        if (expression.operator === '&&' || expression.operator === '||') {
+          return evaluateLogical(expression.operator, left as boolean, expression.right)
+        }
+        return combine(expression.operator, left, evaluate(expression.right), line)
       }
 
       case 'assign': {
@@ -100,12 +99,20 @@ export function runCode(code: string, beliefs: Belief[] = []): RunResult {
     }
   }
 
+  // left && right, or left || right. The left side is already calculated.
+  function evaluateLogical(operator: string, left: boolean, rightSide: Expression): boolean {
+    // Wrong belief: && is true when only one side is true, just like ||.
+    const oneIsEnough = operator === '||' || beliefs.includes('andAsOr')
+    // Skip the right side when the left side already decides the answer.
+    const decided = operator === '||' ? left : !left && !oneIsEnough
+    if (decided && !beliefs.includes('noShortCircuit')) return left
+
+    const right = evaluate(rightSide) as boolean
+    return oneIsEnough ? left || right : left && right
+  }
+
   function combine(operator: string, left: Value, right: Value, line: number): Value {
     switch (operator) {
-      case '&&':
-      case '||':
-        // We only get here if the left side didn't decide, so the right side does.
-        return right
       case '==':
         return left === right
       case '!=':

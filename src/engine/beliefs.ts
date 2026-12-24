@@ -18,12 +18,16 @@ export const allBeliefs = [
   'divisionRoundsUp',
   // % gives the result of the division
   'modAsDivision',
+  // && is true when only one side is true
+  'andAsOr',
+  // && and || always run the right side
+  'noShortCircuit',
 ] as const
 
 export type Belief = (typeof allBeliefs)[number]
 
 // The idea each belief is about, so a mistake can be followed by a puzzle on the same idea.
-export type Idea = 'arithmetic' | 'assignment' | 'increment' | 'precedence'
+export type Idea = 'arithmetic' | 'assignment' | 'increment' | 'precedence' | 'logical'
 
 export const beliefIdeas: Record<Belief, Idea> = {
   postIgnored: 'increment',
@@ -34,6 +38,8 @@ export const beliefIdeas: Record<Belief, Idea> = {
   leftToRight: 'precedence',
   divisionRoundsUp: 'arithmetic',
   modAsDivision: 'arithmetic',
+  andAsOr: 'logical',
+  noShortCircuit: 'logical',
 }
 
 // What really happens in C#, shown to someone who has this belief.
@@ -69,5 +75,13 @@ export const explanations: Record<Belief, LocalizedText> = {
   modAsDivision: {
     az: '% bölmənin nəticəsini yox, qalığını verir.',
     en: '% does not give the result of the division, it gives what is left over.',
+  },
+  andAsOr: {
+    az: '&& üçün bir tərəfin true olması bəs etmir, hər iki tərəf true olmalıdır. biri bəs edən || işarəsidir.',
+    en: 'one true side is not enough for &&, both sides have to be true. the one that is happy with one is ||.',
+  },
+  noShortCircuit: {
+    az: 'C# əvvəlcə sola baxır. cavab artıq bəllidirsə, sağ tərəf heç işləmir, oradakı ++ və -- də işləmir.',
+    en: 'C# looks at the left side first. if that already settles it, the right side never runs, and neither does a ++ or -- in it.',
   },
 }

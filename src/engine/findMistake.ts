@@ -1,5 +1,5 @@
 import type { LocalizedText } from '../content/types'
-import { allBeliefs, explanations, type Belief } from './beliefs'
+import { allBeliefs, beliefIdeas, explanations, type Belief, type Idea } from './beliefs'
 import { runCode } from './runCode'
 
 export type Mistake = {
@@ -12,7 +12,8 @@ export type Mistake = {
 }
 
 export type MistakeResult =
-  | { kind: 'correct' }
+  // onlyCapitals: the answer is right, but it says true where C# prints True.
+  | { kind: 'correct'; onlyCapitals: boolean }
   // If there are several mistakes, it could be any of them.
   | { kind: 'found'; mistakes: Mistake[] }
   | { kind: 'none' }
@@ -29,16 +30,34 @@ export const mistakeTexts = {
   },
 } satisfies Record<string, LocalizedText>
 
+// true and True are the same answer, C# just prints it with a capital letter.
+function fixCapital(line: string): string {
+  if (line === 'true') return 'True'
+  if (line === 'false') return 'False'
+  return line
+}
+
 export function sameOutput(one: string[], other: string[]): boolean {
   return one.length === other.length && one.every((line, index) => line === other[index])
 }
 
+// The one or two mistakes worth showing. The ones about the puzzle's own idea come first.
+export function closestMistakes(mistakes: Mistake[], idea: Idea): Mistake[] {
+  const isAboutIdea = (mistake: Mistake) =>
+    mistake.beliefs.some((belief) => beliefIdeas[belief] === idea)
+  const others = mistakes.filter((mistake) => !isAboutIdea(mistake))
+  return [...mistakes.filter(isAboutIdea), ...others].slice(0, 2)
+}
+
 // Finds the wrong beliefs that give exactly this answer. `answer` has one text per printed line.
 export function findMistake(code: string, answer: string[]): MistakeResult {
-  const typed = answer.map((line) => line.trim())
+  const trimmed = answer.map((line) => line.trim())
+  const typed = trimmed.map(fixCapital)
   const real = runCode(code)
   if (real.error) return { kind: 'none' }
-  if (sameOutput(real.output, typed)) return { kind: 'correct' }
+  if (sameOutput(real.output, typed)) {
+    return { kind: 'correct', onlyCapitals: !sameOutput(typed, trimmed) }
+  }
 
   const singles = allBeliefs.map((belief) => [belief])
   const pairs = allBeliefs.flatMap((first, index) =>

@@ -46,7 +46,7 @@ After these topics: floor 4 in the order of the list, DevOps, AI capstone, hirin
 
 A lesson gets its id in `course.ts` only after a checker that did not write it said yes to the last version.
 
-1. AI apps with .NET: the last three being written. HTML & CSS: the first three with the checker, the next three being written.
+1. AI apps with .NET: the last three are written and with the checker. HTML & CSS: the first three with the checker, the next three being written. JavaScript: all three being written, with the new `runsPage` (a small page whose scripts run).
 2. Go on with the topics above in that order.
 
 ## Lines to change with the new drawings

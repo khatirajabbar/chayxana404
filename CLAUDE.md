@@ -33,7 +33,7 @@ Read `docs/PLAN.md` before doing anything.
 
 - [x] 1 project setup
 - [x] 2 C# mini engine
-- [ ] 3 mistake finder and puzzle generator
+- [x] 3 mistake finder and puzzle generator
 - [ ] 4 lesson screen and the operators episode
 - [ ] 5 characters
 - [ ] 6 practice, speaking, quiz, reactions

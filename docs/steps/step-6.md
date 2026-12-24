@@ -8,7 +8,15 @@ Build the corner character from "Reactions while you answer" in the plan. Use it
 
 ## Practice
 
+Before building practice, add two wrong beliefs to `src/engine`, with tests:
+
+- `&&` is true when only one side is true
+- `&&` and `||` always run the right side
+
 Five generated puzzles that get harder. One box per printed line. Correct: move on. Wrong: show the likely mistake, open the X-ray at that step, then give a new puzzle on the same idea.
+
+- If the only difference is `true`/`True` or `false`/`False`, count the answer as correct and show a short note that C# prints a capital letter.
+- When several beliefs match, show at most two, the ones closest to the puzzle's topic first, then open the X-ray.
 
 ## Say it out loud
 

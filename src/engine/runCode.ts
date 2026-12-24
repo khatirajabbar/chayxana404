@@ -1,4 +1,5 @@
 import { calculate } from './arithmetic'
+import type { Belief } from './beliefs'
 import { check } from './checker'
 import { EngineError } from './errors'
 import { parse } from './parser'
@@ -12,7 +13,8 @@ export function formatValue(value: Value): string {
 }
 
 // Runs a small piece of C# and remembers every step.
-export function runCode(code: string): RunResult {
+// With wrong beliefs, it runs the way someone who believes them thinks it runs.
+export function runCode(code: string, beliefs: Belief[] = []): RunResult {
   const output: string[] = []
   const steps: Step[] = []
   // A Map and not {}, because {} already has names in it, like "constructor".
@@ -51,16 +53,23 @@ export function runCode(code: string): RunResult {
         return variables.get(expression.name)!
 
       case 'negate':
-        return calculate('-', 0, evaluate(expression.operand) as number, line)
+        return calculate('-', 0, evaluate(expression.operand) as number, line, beliefs)
 
       case 'not':
         return !evaluate(expression.operand)
 
       case 'increment': {
-        const oldValue = variables.get(expression.target.name) as number
-        const newValue = calculate(expression.operator === '++' ? '+' : '-', oldValue, 1, line)
-        variables.set(expression.target.name, newValue)
-        return expression.position === 'before' ? newValue : oldValue
+        const { name } = expression.target
+        const operator = expression.operator === '++' ? '+' : '-'
+        const oldValue = variables.get(name) as number
+        const newValue = calculate(operator, oldValue, 1, line, beliefs)
+
+        if (expression.position === 'before') {
+          if (!beliefs.includes('preNoSideEffect')) variables.set(name, newValue)
+          return beliefs.includes('preAsPost') ? oldValue : newValue
+        }
+        if (!beliefs.includes('postIgnored')) variables.set(name, newValue)
+        return beliefs.includes('postAsPre') ? newValue : oldValue
       }
 
       case 'binary': {
@@ -80,7 +89,10 @@ export function runCode(code: string): RunResult {
           // x += y: read the old x first, then calculate y. '+=' without the = is '+'.
           const oldValue = evaluate(expression.target) as number
           const right = evaluate(expression.right) as number
-          value = calculate(expression.operator.slice(0, -1), oldValue, right, line)
+          const operator = expression.operator.slice(0, -1)
+          value = beliefs.includes('compoundAsAssign')
+            ? right
+            : calculate(operator, oldValue, right, line, beliefs)
         }
         variables.set(expression.target.name, value)
         return value
@@ -107,7 +119,7 @@ export function runCode(code: string): RunResult {
       case '>=':
         return left >= right
       default:
-        return calculate(operator, left as number, right as number, line)
+        return calculate(operator, left as number, right as number, line, beliefs)
     }
   }
 
@@ -130,7 +142,7 @@ export function runCode(code: string): RunResult {
   }
 
   try {
-    const statements = parse(code)
+    const statements = parse(code, beliefs)
     check(statements)
     statements.forEach(runStatement)
     return { output, steps, error: null }

@@ -1,3 +1,4 @@
+import type { Belief } from './beliefs'
 import { EngineError, messages } from './errors'
 
 const smallestInt = -2147483648
@@ -31,11 +32,23 @@ export function wrapToInt(exact: bigint): number {
   return Number(BigInt.asIntN(32, exact))
 }
 
-// What C# does while the program runs.
-export function calculate(operator: string, left: number, right: number, line: number): number {
+// What C# does while the program runs, or what someone with wrong beliefs thinks it does.
+export function calculate(
+  operator: string,
+  left: number,
+  right: number,
+  line: number,
+  beliefs: Belief[],
+): number {
   // The only division that doesn't fit in an int. C# stops here instead of wrapping.
   if ((operator === '/' || operator === '%') && left === smallestInt && right === -1) {
     throw new EngineError(line, messages.doesNotFit)
   }
-  return wrapToInt(exactResult(operator, left, right, line))
+  if (operator === '%' && beliefs.includes('modAsDivision')) operator = '/'
+
+  const exact = exactResult(operator, left, right, line)
+  if (operator === '/' && beliefs.includes('divisionRoundsUp')) {
+    return wrapToInt(BigInt(Math.ceil(left / right)))
+  }
+  return wrapToInt(exact)
 }

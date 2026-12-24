@@ -1,3 +1,4 @@
+import type { Belief } from './beliefs'
 import { EngineError, messages } from './errors'
 import { tokenize, type Token } from './tokenizer'
 import type { Expression, Place, Statement, ValueType } from './types'
@@ -59,7 +60,7 @@ function unexpected(token: Token): EngineError {
 }
 
 // Turns code into a list of statements. Only reads the code, does not run it.
-export function parse(code: string): Statement[] {
+export function parse(code: string, beliefs: Belief[] = []): Statement[] {
   const tokens = tokenize(code)
   if (tokens.length > maxTokens) {
     throw new EngineError(tokens[maxTokens].line, messages.tooLong)
@@ -145,6 +146,16 @@ export function parse(code: string): Statement[] {
     return { kind: 'assign', operator, target: left, right, ...between(left, right) }
   }
 
+  // How strong an operator is, or undefined if the token is not an operator.
+  function strengthOf(operator: string): number | undefined {
+    const strength = precedence.get(operator)
+    // Wrong belief: * / % are not stronger than + -
+    if (beliefs.includes('leftToRight') && strength === precedence.get('*')) {
+      return precedence.get('+')
+    }
+    return strength
+  }
+
   // Reads operators that are at least as strong as `minimum`.
   // In 2 + 3 * 4, the right side of + only takes stronger operators, so it gets 3 * 4.
   // In 9 - 3 - 2, the right side of the first - only gets 3, so we go left to right.
@@ -152,7 +163,7 @@ export function parse(code: string): Statement[] {
     let left = parseBefore()
     while (true) {
       const operator = peek().text
-      const strength = precedence.get(operator)
+      const strength = strengthOf(operator)
       if (strength === undefined || strength < minimum) return left
 
       next()

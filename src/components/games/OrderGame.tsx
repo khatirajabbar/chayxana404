@@ -50,24 +50,26 @@ export function OrderGame({ game, seed, onDone }: GameProps<Extract<Game, { kind
               {isChecked && isRight(index) ? <span aria-label={uiText.right[locale]}>✓</span> : index + 1}
             </span>
             <CodeLine line={line} />
-            <button
-              type="button"
-              className="button"
-              aria-label={`${uiText.lineUp[locale]}: ${line.trim()}`}
-              aria-disabled={index === 0 || isDone}
-              onClick={() => swap(index, index - 1)}
-            >
-              ↑
-            </button>
-            <button
-              type="button"
-              className="button"
-              aria-label={`${uiText.lineDown[locale]}: ${line.trim()}`}
-              aria-disabled={index === lines.length - 1 || isDone}
-              onClick={() => swap(index, index + 1)}
-            >
-              ↓
-            </button>
+            <span className="game-line-arrows">
+              <button
+                type="button"
+                className="button"
+                aria-label={`${uiText.lineUp[locale]}: ${line.trim()}`}
+                aria-disabled={index === 0 || isDone}
+                onClick={() => swap(index, index - 1)}
+              >
+                ↑
+              </button>
+              <button
+                type="button"
+                className="button"
+                aria-label={`${uiText.lineDown[locale]}: ${line.trim()}`}
+                aria-disabled={index === lines.length - 1 || isDone}
+                onClick={() => swap(index, index + 1)}
+              >
+                ↓
+              </button>
+            </span>
           </li>
         ))}
       </ol>

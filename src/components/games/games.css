@@ -50,6 +50,22 @@
   padding: 0;
 }
 
+/* Long code gets the whole row, and then the arrows go below it. */
+li.game-line {
+  flex-wrap: wrap;
+}
+
+li.game-line code {
+  flex: 1 1 auto;
+  max-width: calc(100% - 2rem);
+}
+
+.game-line-arrows {
+  display: flex;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
 .game-line-right {
   background: #c4e8b8;
 }
@@ -182,9 +198,9 @@ button.game-line-right:hover {
   }
 }
 
-/* The two arrows leave little space for the code on a phone. */
+/* Smaller code, so that more lines fit on a phone. */
 @media (max-width: 480px) {
-  .game-line code {
+  .game .game-line code {
     padding-block: 0;
     background: none;
     font-size: 0.8125rem;

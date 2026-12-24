@@ -564,7 +564,7 @@ export const lesson: Lesson = {
     customers: [
       { who: 'samo', order: { az: 'düz on stəkan süzəcəyəm, birdən ona qədər sayıram.', en: 'i pour exactly ten glasses and count from one to ten.' }, answers: [same('`for`'), same('`switch`'), same('`break`')] },
       { who: 'nergiz', order: { az: 'çirkli stəkan olduqca yuyuram. bəlkə heç biri yoxdur, onda heç başlamıram.', en: 'i wash as long as there are dirty glasses. if there are none, i don’t even start.' }, answers: [same('`while`'), same('`do`'), same('`switch`')] },
-      { who: 'noxud', order: { az: 'içkinin adı bir dənədir, hazır cavabım isə dörd dənə.', en: 'one name of a drink, and four ready answers to choose from.' }, answers: [same('`switch`'), same('`while`'), same('`continue`')] },
+      { who: 'noxud', order: { az: 'içməlinin adı bir dənədir, hazır cavabım isə dörd dənə.', en: 'one name of a drink, and four ready answers to choose from.' }, answers: [same('`switch`'), same('`while`'), same('`continue`')] },
       { who: 'kamran', order: { az: 'şübhəlinin adını hərf-hərf oxu. saymağa ehtiyac yoxdur.', en: 'read the name of my suspect letter by letter. no counting needed.' }, answers: [same('`foreach`'), same('`switch`'), same('`break`')] },
       { who: 'lale', order: { az: 'əvvəl bir dəfə dadıram, sonra soruşuram: bir də lazımdır?', en: 'i taste it once first, and then i ask: one more time?' }, answers: [same('`do`'), same('`while`'), same('`foreach`')] },
       { who: 'xezri', order: { az: 'dövrdəyik. bu stəkanı burax, növbətiyə keç!', en: 'we are in a loop. skip this glass and go to the next one!' }, answers: [same('`continue`'), same('`break`'), same('`do`')] },

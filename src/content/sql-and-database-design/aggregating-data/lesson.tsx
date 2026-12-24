@@ -81,8 +81,8 @@ const groups: Part = {
   title: { az: '`GROUP BY`: hər qrupa bir cavab', en: '`GROUP BY`: one answer for each group' },
   paragraphs: [
     {
-      az: '`GROUP BY` sətirləri qruplara yığır: göstərdiyin sütunda dəyəri eyni olanlar bir yerə düşür. aggregate funksiya hər qrup üçün ayrıca işləyir və hər qrupdan bir sətir qalır. LINQ-də `GroupBy` qrupun elementlərini saxlayırdı, SQL-də isə hər qrupdan yalnız bir sətir qalır.',
-      en: '`GROUP BY` collects the rows into groups: rows with the same value in the column you name go together. the aggregate function works for each group on its own, and one row is left of each group. `GroupBy` in LINQ kept the elements of a group, in SQL only one row is left of each group.',
+      az: '`GROUP BY` sətirləri qruplara yığır: göstərdiyin sütunda dəyəri eyni olanlar bir yerə düşür. aggregate funksiya hər qrup üçün ayrıca işləyir. LINQ-də `GroupBy` qrupun elementlərini saxlayırdı, SQL-də isə hər qrupdan yalnız bir sətir qalır.',
+      en: '`GROUP BY` collects the rows into groups: rows with the same value in the column you name go together. the aggregate function works for each group on its own. `GroupBy` in LINQ kept the elements of a group, in SQL only one row is left of each group.',
     },
     {
       az: 'ona görə `SELECT`-də ya `GROUP BY`-dakı sütun, ya da aggregate funksiya ola bilər. başqa sütunun bir qrupda bir neçə dəyəri var, database hansını göstərəcəyini bilmir.',

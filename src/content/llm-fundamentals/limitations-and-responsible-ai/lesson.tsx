@@ -157,7 +157,7 @@ const checking: Part = {
       says: { az: 'belə method yoxdur! şahid uydurub!', en: 'there is no such method! the witness made it up!' },
       example: csharp('string name = "samo";\nConsole.WriteLine(name.Capitalize());', noSuchMethod),
       meaning: {
-        az: 'tutaq ki, model `Capitalize()` təklif etdi. adı çox inandırıcıdır, başqa dillərdə belə method var, C#-ın `string`-ində isə yoxdur. kompilyator bunu bir saniyəyə deyir. kod işləyirsə belə, nəticəsinin düz olduğunu ayrıca yoxla.',
+        az: 'tutaq ki, model `Capitalize()` təklif etdi. adı çox inandırıcıdır, başqa dillərdə belə method var, C#-ın `string`-ində isə yoxdur. compiler bunu bir saniyəyə deyir. kod işləyirsə belə, nəticəsinin düz olduğunu ayrıca yoxla.',
         en: 'say a model suggested `Capitalize()`. the name sounds right, and some other languages have such a method, but `string` in C# does not. the compiler tells you in a second. and even when code runs, check that the result is right.',
       },
       Picture: RanTheCode,

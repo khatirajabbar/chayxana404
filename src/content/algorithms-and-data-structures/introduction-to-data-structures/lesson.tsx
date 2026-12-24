@@ -182,7 +182,7 @@ const shapes: Part = {
       says: { az: 'yol ikiyə bölündü! hara əsim?', en: 'the way splits! where do i blow?' },
       example: steps('menu\n  drinks\n    tea\n    milk\n  sweets\n    cake'),
       meaning: {
-        az: 'yuxarıda bir başlanğıc, altında budaqlar: menyu, bölmələr, içkilər. kompüterdəki qovluqlar da ağacdır. xətti deyil.',
+        az: 'yuxarıda bir başlanğıc, altında budaqlar: menyu, bölmələr, içməlilər. kompüterdəki qovluqlar da ağacdır. xətti deyil.',
         en: 'one start at the top and branches below: the menu, its sections, the drinks. the folders on a computer are a tree too. it is non-linear.',
       },
       Picture: MenuTree,
@@ -505,7 +505,7 @@ export const lesson: Lesson = {
       [{ az: 'təmiz qablar üst-üstə', en: 'clean plates on top of each other' }, same('stack')],
       [{ az: '10 masa, 0-dan 9-a qədər', en: '10 tables, from 0 to 9' }, same('array')],
       [{ az: 'adına görə telefon nömrəsi', en: 'a phone number by name' }, same('dictionary')],
-      [{ az: 'menyu, bölmələr, içkilər', en: 'a menu, its sections, the drinks' }, same('tree')],
+      [{ az: 'menyu, bölmələr, içməlilər', en: 'a menu, its sections, the drinks' }, same('tree')],
     ],
   },
   quiz,

@@ -200,8 +200,8 @@ const three: Part = {
       en: 'one query can have several `JOIN`s. each one adds another table to the result so far, with its own `ON`.',
     },
     {
-      az: '`orders` ortadakı cədvəldir: həm qonağın, həm də içməlinin nömrəsi ondadır. bir qonaq çox içməli, bir içməlini də çox qonaq sifariş edə bilər. buna many-to-many əlaqə deyilir. ortadan başlayıb hər iki tərəfə gedirik.',
-      en: '`orders` is the table in the middle: it has both the number of the guest and the number of the drink. one guest can order many drinks, and one drink can be ordered by many guests. this is called a many-to-many relationship. start in the middle and go to both sides.',
+      az: '`orders` ortadakı cədvəldir: həm qonağın, həm də içməlinin nömrəsi ondadır. bir qonaq çox içməli, bir içməlini də çox qonaq sifariş edə bilər. buna many-to-many əlaqə deyilir. onu oxuyanda ortadan başlayıb hər iki tərəfə gedirik.',
+      en: '`orders` is the table in the middle: it has both the number of the guest and the number of the drink. one guest can order many drinks, and one drink can be ordered by many guests. this is called a many-to-many relationship. to read it, start in the middle and go to both sides.',
     },
     {
       az: '`guests`-də də, `drinks`-də də `name` var. nəticədə qarışmasın deyə onlara `AS` ilə ad ver.',

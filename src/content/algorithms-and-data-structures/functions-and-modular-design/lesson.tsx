@@ -53,7 +53,7 @@ const define: Part = {
       en: '`void MakeTea()` and the `{ }` after it describe the function: this is the definition. `MakeTea();` runs it: this is a call. part 3 explains what `void` is.',
     },
     {
-      az: '`Console.WriteLine(...);` də funksiyadır, onu başqaları yazıb: mötərizədəkini ekrana çıxarır. `;` addımın sonudur. C# belə funksiyalara method deyir, ətraflısı C# əsaslarının “metodlar və parametrlər” dərsindədir.',
+      az: '`Console.WriteLine(...);` də funksiyadır, onu başqaları yazıb: mötərizədəkini ekrana çıxarır. `;` addımın sonudur. C# belə funksiyalara method deyir, ətraflısı C# əsaslarının “method-lar və parametrlər” dərsindədir.',
       en: '`Console.WriteLine(...);` is a function too, written by somebody else: it prints what is between the parentheses. the `;` ends a step. C# calls such functions methods, and there is more in the lesson “methods and parameters” of C# fundamentals.',
     },
   ],

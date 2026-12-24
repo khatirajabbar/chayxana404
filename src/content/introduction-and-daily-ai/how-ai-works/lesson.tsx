@@ -574,7 +574,7 @@ export const lesson: Lesson = {
       right: text('AI: “see page 40 of the tea book”\nyou: open the book\n\nit has 32 pages'),
       why: {
         az: 'AI 40-cı səhifəni göstərib, kitabda isə cəmi 32 səhifə var. kitab, link və sitat da uydurula bilər. aç, cümləni öz gözünlə tap, sonra işlət.',
-        en: 'books, links and quotes can be made up too. open it, find the sentence with your own eyes, and then use it.',
+        en: 'the AI named page 40, but the book has only 32 pages. books, links and quotes can be made up too. open it, find the sentence with your own eyes, and then use it.',
       },
     },
   ],

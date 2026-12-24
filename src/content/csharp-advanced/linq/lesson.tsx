@@ -355,7 +355,7 @@ const grouping: Part = {
       en: '`GroupBy` splits the elements into groups, and the lambda says by what. that thing is the `Key` of the group.',
     },
     {
-      az: 'hər qrup özü də balaca bir siyahıdır: `foreach` ilə gəzmək, `Count()` ilə saymaq olur. “hər içkidən neçə dənə?” sualı belə həll olunur.',
+      az: 'hər qrup özü də balaca bir siyahıdır: `foreach` ilə gəzmək, `Count()` ilə saymaq olur. “hər içməlidən neçə dənə?” sualı belə həll olunur.',
       en: 'every group is a small list itself: you can walk through it with `foreach` and count it with `Count()`. that is how you answer “how many of each drink?”.',
     },
   ],

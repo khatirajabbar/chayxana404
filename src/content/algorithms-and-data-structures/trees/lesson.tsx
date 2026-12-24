@@ -29,11 +29,11 @@ const opening: Scene = {
     { seconds: 1.4, moods: { samo: 'sleepy', kamran: 'asleep', lale: 'shocked' } },
     {
       seconds: 2.2, speaker: 'lale', moods: { lale: 'smug', samo: 'shocked', kamran: 'sleepy' },
-      text: { az: 'əvvəl soruş: içki, yoxsa şirniyyat?', en: 'ask first: a drink or a sweet?' },
+      text: { az: 'əvvəl soruş: içməli, yoxsa şirniyyat?', en: 'ask first: a drink or a sweet?' },
     },
     {
       seconds: 2.2, speaker: 'samo', moods: { samo: 'happy', kamran: 'loving', lale: 'happy' },
-      text: { az: 'bir sual, içkilər getdi. tort var!', en: 'one question, no more drinks. cake it is!' },
+      text: { az: 'bir sual, içməlilər getdi. tort var!', en: 'one question, no more drinks. cake it is!' },
     },
   ],
 }
@@ -113,7 +113,7 @@ const measuring: Part = {
     {
       label: { az: '`tea`-nin depth-i', en: 'the depth of `tea`' },
       mood: 'calm',
-      says: { az: 'menyu, içkilər, çay: iki pillə.', en: 'menu, drinks, tea: two steps down.' },
+      says: { az: 'menyu, içməlilər, çay: iki pillə.', en: 'menu, drinks, tea: two steps down.' },
       example: sketch(menu),
       meaning: {
         az: '`menu`-dən `drinks`-ə bir ox, oradan `tea`-yə bir ox: depth 2-dir. root-un öz depth-i 0-dır.',
@@ -135,7 +135,7 @@ const measuring: Part = {
     {
       label: { az: '`juice` əlavə et', en: 'add `juice`' },
       mood: 'shocked',
-      says: { az: 'üçüncü içki? iki əlim var!', en: 'a third drink? i have two hands!' },
+      says: { az: 'üçüncü içməli? iki əlim var!', en: 'a third drink? i have two hands!' },
       example: sketch('menu\n  drinks\n    tea\n    milk\n    juice\n  sweets\n    cake'),
       meaning: {
         az: '`drinks`-in indi üç child-ı var. bu, yenə ağacdır, amma daha binary tree deyil. height dəyişmədi: 2.',

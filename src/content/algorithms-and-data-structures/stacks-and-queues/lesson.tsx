@@ -188,8 +188,8 @@ const stackInside: Part = {
       says: { az: 'yer yoxdur! boşqab havada qaldı!', en: 'no room! the plate is hanging in the air!' },
       example: ran('int[] box = { 7, 4, 9 };\nint top = 3;\nbox[top] = 5;\ntop = top + 1;\nConsole.WriteLine(top);', 'Unhandled exception. System.IndexOutOfRangeException: Index was outside the bounds of the array.'),
       meaning: {
-        az: '3 yer dolub, 3 nömrəli yer isə yoxdur. dolu stack-ə qoymağa stack overflow, boşdan götürməyə stack underflow deyilir. C#-ın hazır `Stack`-i dolanda özü böyüyür: dəyərləri daha böyük array-ə köçürür. yalnız belə push uzun çəkir, qalanları O(1)-dir.',
-        en: 'all 3 places are taken, and there is no place number 3. putting something on a full stack is called stack overflow, and taking from an empty one stack underflow. the ready `Stack` of C# grows by itself when it is full: it copies the values to a bigger array. only such a push takes long, the others are O(1).',
+        az: '3 yer dolub, 3 nömrəli yer isə yoxdur. C#-ın hazır `Stack`-i dolanda özü böyüyür: dəyərləri daha böyük array-ə köçürür. yalnız belə push uzun çəkir, qalanları O(1)-dir.',
+        en: 'all 3 places are taken, and there is no place number 3. the ready `Stack` of C# grows by itself when it is full: it copies the values to a bigger array. only such a push takes long, the others are O(1).',
       },
       Picture: FullArray,
     },

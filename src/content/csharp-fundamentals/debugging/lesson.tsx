@@ -239,8 +239,8 @@ const breakpoints: Part = {
       en: 'a debugger is a tool that can pause a program and let you look inside. Visual Studio has one built in. in VS Code, install the C# Dev Kit extension first. click to the left of a line number, or press `F9`: a red dot appears. that is a breakpoint.',
     },
     {
-      az: '`F5` proqramı debugger ilə başladır. proqram breakpoint-ə çatanda donur və dəyişənlərin dəyərləri ayrıca pəncərədə görünür. həmin sətir hələ işləməyib, proqram ondan əvvəl dayanır.',
-      en: '`F5` starts the program with the debugger. when it gets to the breakpoint it freezes, and a panel shows the values of the variables. the line itself has not run yet: the program stops before it.',
+      az: '`F5` proqramı debugger ilə başladır. VS Code birinci dəfə nə ilə başlayacağını soruşsa, `C#`, sonra `C#: Launch startup project` seç. proqram breakpoint-ə çatanda donur və dəyişənlərin dəyərləri ayrıca pəncərədə görünür. həmin sətir hələ işləməyib, proqram ondan əvvəl dayanır.',
+      en: '`F5` starts the program with the debugger. if VS Code asks how to start the first time, choose `C#` and then `C#: Launch startup project`. when it gets to the breakpoint it freezes, and a panel shows the values of the variables. the line itself has not run yet: the program stops before it.',
     },
     {
       az: 'dayananda `F5` “davam et” deməkdir: növbəti breakpoint-ə, ya da sona qədər. terminalda yazdığın `dotnet run` isə breakpoint-lərə baxmır.',

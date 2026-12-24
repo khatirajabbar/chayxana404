@@ -59,7 +59,7 @@ export const floors: Floor[] = [
           { id: 'types-objects-and-instances', title: { az: 'tiplər, obyektlər və instance-lar', en: 'types, objects and instances' } },
           { id: 'operators-and-expressions', title: { az: 'operatorlar və ifadələr', en: 'operators and expressions' } },
           { id: 'control-flow-statements', title: { az: 'control flow statement-ləri', en: 'control flow statements' } },
-          { id: 'methods-and-parameters', title: { az: 'metodlar və parametrlər', en: 'methods and parameters' } },
+          { id: 'methods-and-parameters', title: { az: 'method-lar və parametrlər', en: 'methods and parameters' } },
           { id: 'debugging', title: { az: 'debugging', en: 'debugging' } },
           { id: 'arrays-in-csharp', title: { az: 'C#-da array-lər', en: 'arrays in C#' } },
           { id: 'strings', title: { az: 'string-lər və onlarla iş', en: 'strings and string manipulation' } },

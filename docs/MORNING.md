@@ -32,7 +32,7 @@ Everything marked ready on the site is committed and pushed. The usage limit sto
 
 Every lesson was read by a checker that did not write it, and corrected after that. It ran the examples and answered the questions.
 
-The last corrections were made with its own words or the way it asked, but it did not read these again: methods-and-parameters, operators-and-expressions, stacks-and-queues, trees, enums, debugging, introduction-to-git, how-ai-works, dependency-injection, inheritance, polymorphism, abstraction, ai-coding-tools, ai-agents-mcp-and-local-models, limitations-and-responsible-ai, altering-tables, constraints, querying-data, changing-data, joins, aggregating-data, introduction-to-orm.
+The last corrections were made with its own words or the way it asked. A second reading later found no wrong facts in them. Not read again yet: introduction-to-orm, and a few single words and sentences in how-ai-works, trees, stacks-and-queues, debugging, joins and aggregating-data.
 
 ## Five things to look at first
 

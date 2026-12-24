@@ -1,6 +1,6 @@
 # Good morning
 
-The night ended early because the usage limit was reached. Everything marked ready is committed and pushed.
+Everything marked ready on the site is committed and pushed. The usage limit stopped the work twice, and it went on afterwards.
 
 ## Open the site
 
@@ -9,40 +9,47 @@ The night ended early because the usage limit was reached. Everything marked rea
 ## What is ready
 
 - Stages 1 to 5: the seven characters, the fun system, three endings and the gallery.
-- 20 of the 129 lessons:
-  - **Algorithms & data structures:** all 11.
-  - **C# fundamentals:** 9 of 13. Strings, exception handling, collections and lists, and enums are missing.
-- Course quiz 1 and kamran's interrogation, with questions from these lessons.
+- 42 of the 129 lessons, in six complete topics:
+  - **Introduction & daily AI:** 4
+  - **Git & AI-assisted coding:** 3
+  - **Algorithms & data structures:** 11
+  - **C# fundamentals:** 13
+  - **Object-oriented programming:** 7
+  - **C# advanced:** 4
+- Course quizzes and kamran's interrogation, with questions from these lessons.
 
 ## What is not ready
 
-- **Four C# lessons** are written but not checked: `strings`, `exception-handling`, `collections-and-lists`, `enums`. The writer was stopped before its report, so there may be loose ends. At the end it saw the `enums` page come out only 800 pixels high and had not found out why.
-- **`email-and-pc-setup`** was only started.
-- These five folders are only on this computer. They are not in git, and the site shows the lessons as "hazırlanır". On the dev server they open at `/preview/<topic id>/<lesson id>`.
-- All other topics. `docs/PROGRESS.md` says how to go on.
+- **AI development tools** (2) and **LLM fundamentals** (4) are being written. If their folders are not in git, the lessons are not checked yet.
+- All of floors 3 and 4, and the rest of the list. They say "hazırlanır". `docs/PROGRESS.md` says how to go on.
+- Step 7 in `CLAUDE.md` stays open until all the lessons are there.
 
 ## What the checker passed
 
-A separate checker read all 20 lessons. Its verdict at its last look:
+Every lesson was read by a checker that did not write it, and corrected after that. It ran the examples and answered the questions.
 
-- **Passed (8):** flowcharts, variables-and-operations, conditions, introduction-to-csharp, csharp-syntax, variables-and-data-types, types-objects-and-instances, arrays-in-csharp. Four of them got a few small optional changes after that.
-- **Fixed after its last look (12), and it has not read the fixes:** operators-and-expressions, introduction-to-algorithms, loops, functions-and-modular-design, introduction-to-data-structures, arrays-and-operations, linked-lists, stacks-and-queues, trees, control-flow-statements, methods-and-parameters, debugging. For the last eleven these were text fixes, made the way it asked.
-
-It found no wrong output and no wrong marked answer in the nineteen lessons after the first one.
+The last corrections were made with its own words or the way it asked, but it did not read these again: methods-and-parameters, operators-and-expressions, stacks-and-queues, trees, enums, debugging, introduction-to-git, how-ai-works, dependency-injection, inheritance, polymorphism, abstraction.
 
 ## Five things to look at first
 
-1. The home page and floor 2.
+1. The home page and floor 2, which is almost full.
 2. The lesson "ağaclar (trees)", from the opening to the reward.
-3. An ending: `/gallery` or `/ending`.
-4. Course quiz 1: `/quiz/1`.
+3. The lesson "polymorphism": the whole tea house answers one word.
+4. An ending: `/gallery` or `/ending`, and course quiz 1: `/quiz/1`.
 5. The lesson "debugging", with VS Code open. Nobody tried its `F9`, `F10`, `F11` and `Shift+F11` steps in a real debugger. The text follows the Microsoft and VS Code pages.
+
+## Good to know
+
+- Copying code from a card loses the spaces at the start of the lines. Your editor puts them back with "format document".
+- Code on a phone is 12 px, so that a line fits.
+- The PowerShell commands follow Microsoft's pages. Nobody ran them on Windows.
+- The examples with the dependency injection container need the internet the first time.
 
 ## Decided for you
 
-The seven questions and answers are in `docs/QUESTIONS.md`.
+The questions and answers are in `docs/QUESTIONS.md`. The two newest: the word "meeting" in the title of the first lesson, and the new name of Cursor.
 
-One thing needs your decision: an old version of `docs/PLAN.md` in the public git history still has personal details. The files of today are clean. Removing it from the history needs a force push, which was not allowed tonight.
+One thing needs your decision: an old version of `docs/PLAN.md` in the public git history still has personal details. The files of today are clean. Removing it from the history needs a force push, which was not allowed.
 
 ## Azerbaijani to check
 
@@ -54,3 +61,8 @@ One thing needs your decision: an old version of `docs/PLAN.md` in the public gi
 - **arrays-and-operations:** "asılqan", "araya salmaq"
 - **trees:** "balanslı ağac", "çoxluq (set)"
 - **C# lessons:** "fiqurlu mötərizə", "hazır dəyər", "dövrə" for one round of a loop, "partlayışın yeridir", "məni yandırmasan, heç nə qaynamaz.", "niyə qışqırdırsan məni?"
+- **introduction & Git:** "öyrətmə" for training, "hədd", "qatmaq" for merging
+- **exception-handling:** "tor" for `catch`
+- **objects:** "zibilyığan" for the garbage collector, "gizli field", "imza atmaq" for implementing an interface, "qaynamaq babadan qalıb, qanımdadır", "obyektə baxılır"
+- **C# advanced:** "qəbz" for a `Task`, "saxta" for a fake object, "təki su olsun, haradan olur-olsun"
+- **characters:** "usta balaqədəm", "xırt-xırt", "böyükcə"

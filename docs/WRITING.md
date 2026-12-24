@@ -74,7 +74,7 @@ A program with packages or many classes: `code` holds only the lines this exampl
 
 ## HTML and CSS
 
-`showsPage: true` shows the real page that the browser makes from `before + code + after`, below the code. For CSS, `before` is `<style>` and `after` closes it and holds the HTML. No script runs in this page. It is as wide as the card, so a phone shows a narrow page. No pictures or files from the internet in it.
+`showsPage: true` shows the real page that the browser makes from `before + code + after`, below the code. For CSS, `before` is `<style>` and `after` closes it and holds the HTML. No script runs in this page. It is as wide as the card, so a phone shows a narrow page. No pictures or files from the internet in it: a drawing goes into `files`, as `{ 'tea.svg': '<svg …>' }`. Links to a place on the page (`#jam`) work, other links do nothing. A `<title>` appears as a tab. `outputTitle` replaces the word "printed" above an output that something else wrote, like a server.
 
 ## Facts
 

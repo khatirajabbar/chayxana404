@@ -26,6 +26,8 @@ export type Example = {
   // runs the code again to make sure. An empty text: the code runs and prints nothing.
   // Without prints, the code is only a piece.
   prints?: 'engine' | string
+  // Stands above the output instead of "printed", for example when a server wrote it.
+  outputTitle?: LocalizedText
   // Things the code needs before it runs, for example the tables of a SQL query. Not shown.
   // Terminal commands are only run again when they have a setup.
   setup?: string
@@ -35,6 +37,8 @@ export type Example = {
   after?: string
   // HTML and CSS: the browser makes a real page from before + code + after and shows it below the code.
   showsPage?: true
+  // The pictures of this page: the name in the code, and the drawing as SVG text.
+  files?: Record<string, string>
 }
 
 // ---- one lesson ----

@@ -221,6 +221,30 @@
   font-weight: 800;
 }
 
+.home-board .button + .button {
+  margin-top: var(--space-3);
+}
+
+/* A notice that is nailed to a post next to the house. */
+.home-quizzes {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: var(--space-3);
+  width: min(var(--house-width), 100% - 40px);
+  margin: 40px auto 24px;
+  padding: var(--space-4);
+}
+
+.home-quizzes h2 {
+  font-size: 1.125rem;
+  text-align: center;
+}
+
+.home-quizzes .button {
+  font-size: 0.9375rem;
+}
+
 .home-lale,
 .home-samo {
   position: absolute;
@@ -290,6 +314,15 @@
 
 /* Laptop: the sign stands left of the house, on two posts. */
 @media (min-width: 1100px) {
+  .home-quizzes {
+    position: absolute;
+    top: 250px;
+    left: calc(50% + 305px);
+    width: 228px;
+    margin: 0;
+    transform: rotate(1.5deg);
+  }
+
   .home-sign {
     position: absolute;
     top: 74px;

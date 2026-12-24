@@ -1,6 +1,18 @@
 import type { SVGProps } from 'react'
 
-export type Mood = 'calm' | 'happy' | 'smug' | 'shocked' | 'asleep'
+export type CharacterName = 'lale' | 'kamran' | 'xezri' | 'nergiz' | 'noxud' | 'dolma' | 'samo'
+
+export type Mood =
+  | 'calm'
+  | 'happy'
+  | 'smug'
+  | 'shocked'
+  | 'crying'
+  | 'furious'
+  | 'sleepy'
+  | 'asleep'
+  // in love with tea
+  | 'loving'
 
 // Every character takes a mood, and everything else an <svg> can have (x, y, width, className).
 export type CastProps = SVGProps<SVGSVGElement> & {

@@ -1,69 +1,147 @@
 import type { ComponentType } from 'react'
+import type { CharacterName, Mood } from '../cast/mood'
+import type { Idea } from '../engine/beliefs'
 
 // The shapes the course and its lessons have to follow. No lessons in here, only types.
 
-// Every piece of text a person reads exists in both languages.
+// Every piece of text a person reads exists in both languages. `Backticks` are shown as code.
 export type LocalizedText = { az: string; en: string }
 
-// The course list: a floor is a module, a floor has topics, and a topic has lessons.
+// ---- the course list: a floor has topics, and a topic has lessons ----
+
 export type Floor = { number: number; title: LocalizedText; topics: Topic[] }
-export type Topic = { title: LocalizedText; lessons: ListedLesson[] }
-// The id is only there when the lesson is written.
+export type Topic = { id: string; title: LocalizedText; lessons: ListedLesson[] }
+// The id is only there when the lesson is written and checked.
 export type ListedLesson = { id?: string; title: LocalizedText }
 
-// What is on the page of a written lesson.
+// ---- code ----
+
+// The programming language of an example. (The language of the website is called "locale".)
+export type Language = 'csharp' | 'sql' | 'javascript' | 'html' | 'css' | 'json' | 'bash' | 'text'
+
+export type Example = {
+  language: Language
+  code: string
+  // 'engine': src/engine calculates it. A text: copied from a real run, and `npm run check:examples`
+  // runs the code again to make sure. Nothing: the code is only a piece, or prints nothing.
+  prints?: 'engine' | string
+  // Things the code needs before it runs, for example the tables of a SQL query. Not shown.
+  setup?: string
+}
+
+// ---- one lesson ----
+
 export type Lesson = {
   mainIdea: LocalizedText
-  OpeningScene: ComponentType
-  // The important parts, in order. Each one is a place in the tea house.
-  parts: ComponentType[]
+  opening: Scene | ComponentType
+  // 3 to 6 important parts. Most are data, and a special one can be its own component.
+  parts: (Part | ComponentType<{ number: number }>)[]
+  mistakes: CommonMistake[]
+  remember: Remember
+  game: Game
+  quiz: Question[]
+  // More questions about this lesson, for kamran's interrogation at the end of the topic.
+  kamran: Question[]
+  // Where the facts come from, and where to read more.
+  links?: { title: string; url: string }[]
 }
 
-// Everything below belongs to the old episode pages. Step 4 part B removes what is not reused.
+// The opening scene: who is there, and what happens in every shot.
+export type Scene = {
+  cast: { left?: CharacterName; behind?: CharacterName; right?: CharacterName }
+  shots: SceneShot[]
+  // Things on the counter. They get the number of the shot, so they can change.
+  Props?: ComponentType<{ shot: number }>
+}
 
-// The programming language an episode teaches. Add more here later, for example 'sql'.
-// (The language of the website itself is called "locale", so the two never get mixed up.)
-export type Language = 'csharp'
+export type SceneShot = {
+  seconds: number
+  // Without a speaker nobody says anything.
+  speaker?: CharacterName
+  text?: LocalizedText
+  // Whoever is not in here is calm.
+  moods?: Partial<Record<CharacterName, Mood>>
+}
 
-export type LessonCard = {
-  id: string
+// An important part: an explanation, and buttons that change the code and the scene next to it.
+export type Part = {
   title: LocalizedText
-  text: LocalizedText
-  code: string
+  paragraphs: LocalizedText[]
+  // Who acts it out.
+  who: CharacterName
+  tryIt: LocalizedText
+  choices: Choice[]
 }
 
-export type OralQuestion = {
-  id: string
-  question: LocalizedText
-  answer: LocalizedText
+export type Choice = {
+  label: LocalizedText
+  mood: Mood
+  says: LocalizedText
+  example: Example
+  // What just happened, in real programming words.
+  meaning: LocalizedText
+  // What stands next to the character. It is drawn in a box from 0 0 to 340 240.
+  Picture?: ComponentType
 }
 
-// "What does this code print?"
-// There is no answer field on purpose: src/engine calculates the answer.
-export type OutputQuestion = {
-  kind: 'output'
-  id: string
-  code: string
+export type CommonMistake = {
+  title: LocalizedText
+  wrong: Example
+  right: Example
+  why: LocalizedText
 }
 
-// A question about an idea, with options to choose from.
-export type ChoiceQuestion = {
-  kind: 'choice'
+export type Remember = { lines: LocalizedText[]; example?: Example }
+
+// ---- questions ----
+
+type QuestionBase = {
+  // Unique inside its lesson.
   id: string
-  question: LocalizedText
-  options: LocalizedText[]
-  correctIndex: number
+  // Two mistakes with the same idea mean that this idea is the problem.
+  idea?: string
   explanation: LocalizedText
 }
 
-export type QuizQuestion = OutputQuestion | ChoiceQuestion
-
-export type Episode = {
-  id: string
-  language: Language
-  title: LocalizedText
-  coldOpenCode: string
-  lessonCards: LessonCard[]
-  oralQuestions: OralQuestion[]
-  quizQuestions: QuizQuestion[]
+// "What does this code print?" One box for every printed line.
+export type OutputQuestion = QuestionBase & {
+  kind: 'output'
+  example: Example & { prints: 'engine' | string }
+  // For C# from the engine: the idea it is about, so the likely mistake can be explained.
+  beliefIdea?: Idea
 }
+
+// The first option is the correct one. The page shuffles them.
+export type ChoiceQuestion = QuestionBase & {
+  kind: 'choice'
+  question: LocalizedText
+  example?: Example
+  options: LocalizedText[]
+}
+
+export type Question = OutputQuestion | ChoiceQuestion
+
+// ---- mini-games ----
+
+export type Game =
+  // Put the lines in order. They are written here in the right order, and there is only one.
+  | { kind: 'order'; task: LocalizedText; lines: string[]; explanation: LocalizedText }
+  // Find the line with the bug.
+  | {
+      kind: 'bug'
+      task: LocalizedText
+      example: Example
+      bugLine: number
+      explanation: LocalizedText
+      fixed: Example
+    }
+  // Match the left side with the right side.
+  | { kind: 'pairs'; task: LocalizedText; pairs: [LocalizedText, LocalizedText][] }
+  // Endless puzzles from the engine.
+  | { kind: 'prints'; topic: Idea | 'operators' }
+  // Serve every customer before the tea gets cold. The first answer is the correct one.
+  | {
+      kind: 'serve'
+      task: LocalizedText
+      customers: { who: CharacterName; order: LocalizedText; answers: LocalizedText[] }[]
+    }

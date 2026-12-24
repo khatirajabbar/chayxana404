@@ -158,7 +158,45 @@
   background: #ffe07a;
 }
 
-.floor-noxud {
+.tin-finished {
+  background: #9ed08d;
+}
+
+.tin-finished::before {
+  background: var(--teal);
+}
+
+.tin-finished:hover {
+  background: #b8e0aa;
+}
+
+.tin-thing {
+  position: absolute;
+  right: 4px;
+  bottom: calc(100% + 6px);
+  width: 40px;
+  height: 40px;
+}
+
+.floor-kamran {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin: var(--space-3) 0 0 14px;
+}
+
+.floor-stamp {
+  padding: 2px var(--space-3);
+  border: 5px double #a51d10;
+  border-radius: 10px;
+  background: var(--paper);
+  color: #a51d10;
+  font-weight: 900;
+  transform: rotate(-5deg);
+}
+
+.floor-sleeper {
   position: absolute;
   right: 6%;
   bottom: 0;

@@ -1,0 +1,77 @@
+.reward {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-6);
+  overflow: hidden;
+  padding: var(--space-8) var(--space-4) var(--space-16);
+}
+
+.reward-thing {
+  width: 190px;
+  height: 190px;
+}
+
+.reward-people {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: var(--space-6);
+}
+
+.reward-people > svg:not(.reward-thing) {
+  height: 200px;
+}
+
+.reward .paper {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.reward-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.reward-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+@media (max-width: 480px) {
+  .reward-people {
+    gap: var(--space-2);
+  }
+
+  .reward-people > svg:not(.reward-thing) {
+    height: 120px;
+  }
+
+  .reward-thing {
+    width: 130px;
+    height: 130px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reward-thing {
+    animation: reward-land 700ms ease-out;
+  }
+}
+
+@keyframes reward-land {
+  from {
+    transform: translateY(-300px) rotate(-20deg);
+  }
+  60% {
+    transform: translateY(0) scale(1.1, 0.85);
+  }
+  80% {
+    transform: translateY(-18px) scale(0.97, 1.04);
+  }
+}

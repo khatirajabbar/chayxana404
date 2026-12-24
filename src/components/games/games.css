@@ -1,0 +1,176 @@
+.game {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.game-task {
+  font-size: 1.1875rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.game-hint {
+  min-height: 1.6em;
+  font-weight: 700;
+}
+
+/* ---- code lines as buttons: put them in order, or find the bug ---- */
+
+.game-lines {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.game-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.game-line code {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  font-size: 0.9375rem;
+  white-space: pre;
+}
+
+.game-line .button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+
+.game-line-right {
+  background: #c4e8b8;
+}
+
+button.game-line {
+  width: 100%;
+  min-height: 44px;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+button.game-line:hover {
+  background: #ffe9b8;
+}
+
+button.game-line-right:hover {
+  background: #c4e8b8;
+}
+
+.game-line-number {
+  width: 1.5rem;
+  color: var(--color-text-soft);
+  font-size: var(--text-small);
+  text-align: right;
+}
+
+/* ---- pairs ---- */
+
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.pairs .button {
+  height: 100%;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.pairs-column {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: var(--space-3);
+}
+
+.pairs .pair-found {
+  background: #c4e8b8;
+  color: var(--ink);
+}
+
+/* ---- serve the customer ---- */
+
+.serve-top {
+  display: flex;
+  align-items: end;
+  gap: var(--space-4);
+}
+
+.serve-top > svg {
+  flex: none;
+  width: 130px;
+  height: 160px;
+}
+
+.serve-order {
+  position: relative;
+  flex: 1;
+  margin-bottom: 70px;
+  padding: var(--space-3) var(--space-4);
+  border: var(--outline);
+  border-radius: 18px;
+  background: #fff;
+  font-weight: 800;
+}
+
+.serve-order::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 11px);
+  right: 100%;
+  border: 11px solid transparent;
+  border-right-color: var(--ink);
+  border-left: 0;
+}
+
+/* How warm the tea still is. */
+.serve-heat {
+  height: 18px;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #a9d3ea;
+}
+
+.serve-heat div {
+  height: 100%;
+  background: linear-gradient(90deg, #f08c3a, #d8432f);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .serve-heat div {
+    animation: serve-cool linear forwards;
+  }
+}
+
+@keyframes serve-cool {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .serve-top > svg {
+    width: 96px;
+    height: 120px;
+  }
+
+  .serve-order {
+    margin-bottom: 40px;
+  }
+}

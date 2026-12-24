@@ -1,0 +1,19 @@
+/* A quiet table with paper on it, for class mode. No characters. */
+.plain-screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-6);
+  padding: var(--space-8) var(--space-4) var(--space-16);
+  background: var(--wood);
+}
+
+.plain-screen > .paper {
+  width: min(100%, 46rem);
+  margin: 0 auto;
+}
+
+.plain-screen h1 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-title);
+}

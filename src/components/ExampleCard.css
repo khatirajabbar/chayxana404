@@ -1,0 +1,57 @@
+.example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+/* What the code prints comes out like a receipt, torn off at the bottom. */
+.receipt {
+  position: relative;
+  width: fit-content;
+  min-width: min(100%, 16rem);
+  max-width: 100%;
+  margin-bottom: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-2);
+  border: 3px solid var(--ink);
+  border-bottom: 0;
+  background: #fff;
+}
+
+.receipt::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  right: -3px;
+  left: -3px;
+  height: 12px;
+  background:
+    linear-gradient(135deg, #fff 0 5px, var(--ink) 5px 8px, transparent 8px) 0 0 / 16px 12px,
+    linear-gradient(225deg, #fff 0 5px, var(--ink) 5px 8px, transparent 8px) 0 0 / 16px 12px;
+}
+
+.receipt p:first-child {
+  color: var(--color-text-soft);
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+.receipt pre {
+  margin: 0;
+  overflow-x: auto;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.receipt .receipt-wrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.receipt-error {
+  display: grid;
+  min-height: 3.5rem;
+  align-content: center;
+  color: #a51d10;
+  font-weight: 700;
+}

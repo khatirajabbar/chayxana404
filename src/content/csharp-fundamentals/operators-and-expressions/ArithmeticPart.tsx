@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Noxud } from '../../../cast/Noxud'
 import { Stepper } from '../../../components/Stepper'
 import { TextWithCode } from '../../../components/TextWithCode'
+import '../../../components/ExampleCard.css'
 import { XRay } from '../../../components/XRay'
 import { runCode } from '../../../engine/runCode'
 import { useLocale } from '../../../locale'
@@ -20,7 +21,7 @@ Console.WriteLine(sugar % glasses);`
 }
 
 // Part 1: change the sugar and the glasses, and watch what / and % give.
-export function ArithmeticPart() {
+export function ArithmeticPart({ number }: { number: number }) {
   const { locale } = useLocale()
   const [sugar, setSugar] = useState(11)
   const [glasses, setGlasses] = useState(4)
@@ -40,7 +41,9 @@ export function ArithmeticPart() {
     <section className="part wallpaper">
       <div className="part-wall">
         <div className="paper part-text">
-          <h2>1. {text.title[locale]}</h2>
+          <h2>
+            {number}. {text.title[locale]}
+          </h2>
           {text.paragraphs.map((paragraph) => (
             <p key={paragraph.en}>
               <TextWithCode text={paragraph[locale]} />

@@ -1,0 +1,83 @@
+/* The character has its own place next to the paper, so it never covers anything. */
+.reaction {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  height: 100px;
+}
+
+.reaction svg {
+  display: block;
+  height: 100%;
+  max-width: 100%;
+}
+
+.reaction-pair {
+  grid-auto-flow: column;
+  gap: var(--space-2);
+}
+
+.reaction-tea {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% + 40px);
+  width: 46px;
+  height: 56px !important;
+}
+
+.napkins {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reaction-dance {
+    transform-origin: bottom;
+    animation: reaction-dance 420ms ease-in-out infinite alternate;
+  }
+
+  .napkins rect {
+    transform-box: fill-box;
+    animation: reaction-napkin 1.6s ease-in forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .napkins {
+    display: none !important;
+  }
+}
+
+@keyframes reaction-dance {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg) translateY(-6px);
+  }
+}
+
+@keyframes reaction-napkin {
+  from {
+    opacity: 1;
+    transform: translateY(-20px) rotate(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(120px) rotate(300deg);
+  }
+}
+
+@media (min-width: 900px) {
+  .reaction {
+    height: 230px;
+  }
+
+  .reaction-tea {
+    left: calc(50% + 70px);
+    width: 64px;
+    height: 78px !important;
+  }
+}

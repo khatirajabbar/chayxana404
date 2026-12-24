@@ -5,12 +5,9 @@ export const uiText = {
   teaHouse: { az: 'çayxana', en: 'tea house' },
   gallery: { az: 'qalereya', en: 'gallery' },
   settings: { az: 'ayarlar', en: 'settings' },
-  episode: { az: 'epizod', en: 'episode' },
   mainMenu: { az: 'əsas menyu', en: 'main menu' },
   siteLanguage: { az: 'saytın dili', en: 'site language' },
-  episodeNotReady: { az: 'bu epizod hələ hazır deyil.', en: "this episode isn't ready yet." },
   noEndingsYet: { az: 'hələ heç bir sonluq açılmayıb.', en: 'no endings unlocked yet.' },
-  noSettingsYet: { az: 'burada hələ heç nə yoxdur.', en: 'nothing here yet.' },
 
   // the tea house and its floors
   welcome: { az: 'xoş gəldin!', en: 'welcome!' },
@@ -21,6 +18,9 @@ export const uiText = {
   floor: { az: 'mərtəbə', en: 'floor' },
   lessons: { az: 'dərs', en: 'lessons' },
   startHere: { az: 'buradan başla', en: 'start here' },
+  stampHere: { az: 'iş bağlandı', en: 'case closed' },
+  finishedLesson: { az: 'bitirdin', en: 'finished' },
+  goOnHere: { az: 'buradan davam et', en: 'go on here' },
   comingSoon: { az: 'hazırlanır', en: 'coming soon' },
   ready: { az: 'hazırdır', en: 'ready' },
   upstairs: { az: 'yuxarı', en: 'up' },
@@ -34,10 +34,6 @@ export const uiText = {
   mainIdea: { az: 'əsas fikir', en: 'the main idea' },
   stepByStep: { az: 'addım-addım göstər', en: 'show me step by step' },
   hideSteps: { az: 'addımları gizlət', en: 'hide the steps' },
-  restOfLesson: {
-    az: 'dərsin qalanı hazırlanır. samo hələ yatır.',
-    en: "the rest of the lesson isn't ready yet. samo is still asleep.",
-  },
   less: { az: 'azalt', en: 'less' },
   more: { az: 'artır', en: 'more' },
 
@@ -49,26 +45,117 @@ export const uiText = {
   variables: { az: 'dəyişənlər', en: 'variables' },
   printed: { az: 'ekrana çıxan', en: 'printed' },
 
-  // cold open
+  compilerSays: { az: 'C# bu kodu işə salmır', en: "C# won't run this code" },
+
+  // questions
   whatDoesItPrint: { az: 'bu kod nə çap edir?', en: 'what does this code print?' },
-  justGuess: {
-    az: 'hələ heç nə izah etməmişik, sadəcə təxmin et. düz tapıb-tapmadığını dərsdən sonra görəcəksən.',
-    en: "nothing has been explained yet, so just guess. you'll see how you did after the lesson.",
-  },
   line: { az: 'sətir', en: 'line' },
-  goToLesson: { az: 'dərsə keç', en: 'go to the lesson' },
-
-  // lesson cards
-  back: { az: 'geri', en: 'back' },
-  next: { az: 'irəli', en: 'next' },
-  backToQuestion: { az: 'ilk suala qayıt', en: 'back to the first question' },
-
-  // cold open, after the lesson
-  sameQuestion: { az: 'yenə həmin sual', en: 'the same question again' },
-  compareAnswers: {
-    az: 'başda belə cavab vermişdin. indi kodun əslində nə etdiyinə addım-addım bax.',
-    en: 'this is what you answered at the start. now go step by step and see what really happens.',
+  check: { az: 'yoxla', en: 'check' },
+  right: { az: 'düzdür', en: 'right' },
+  wrong: { az: 'yox, belə deyil', en: 'not quite' },
+  yourAnswer: { az: 'sənin cavabın', en: 'your answer' },
+  whatItPrints: { az: 'ekrana çıxan', en: 'what it prints' },
+  capitalLetter: {
+    az: 'bir xırdalıq: C# bunu böyük hərflə yazır, True və False.',
+    en: 'one small thing: C# prints it with a capital letter, True and False.',
   },
-  yourFirstAnswer: { az: 'sənin ilk cavabın', en: 'your first answer' },
-  whatCSharpPrints: { az: 'C# nə çap edir', en: 'what C# prints' },
+  question: { az: 'sual', en: 'question' },
+  nextQuestion: { az: 'növbəti sual', en: 'next question' },
+  finish: { az: 'bitir', en: 'finish' },
+  goOn: { az: 'davam', en: 'go on' },
+
+  // the rest of a lesson
+  commonMistakes: { az: 'çox buraxılan səhvlər', en: 'common mistakes' },
+  wrongWay: { az: 'belə yox', en: 'not like this' },
+  rightWay: { az: 'belə', en: 'like this' },
+  rememberThis: { az: 'yadda saxla', en: 'remember this' },
+  miniGame: { az: 'mini-oyun', en: 'mini-game' },
+  gameDone: { az: 'oyun bitdi. indi quiz-ə keçə bilərsən.', en: "that's the game done. the quiz is next." },
+  playAgain: { az: 'bir də oyna', en: 'play again' },
+  quiz: { az: 'quiz', en: 'quiz' },
+  aboutTheQuiz: {
+    az: '8 sual. hər cavabdan sonra qısa izah var. nəticə necə olsa da, sonda hədiyyə səni gözləyir.',
+    en: '8 questions, with a short explanation after every answer. you get a reward at the end, whatever the score.',
+  },
+  startQuiz: { az: 'quiz-ə başla', en: 'start the quiz' },
+  classMode: { az: 'sinif rejimi', en: 'class mode' },
+  aboutClassMode: {
+    az: '15 dəqiqə, köməksiz. cavabların düz olub-olmadığını yalnız sonda görürsən.',
+    en: '15 minutes, no help. you only see what was right at the end.',
+  },
+  readMore: { az: 'mənbələr və əlavə oxu', en: 'sources and further reading' },
+
+  // class mode
+  answered: { az: 'cavablanıb', en: 'answered' },
+  timeLeft: { az: 'qalan vaxt', en: 'time left' },
+  handIn: { az: 'təhvil ver', en: 'hand it in' },
+  result: { az: 'nəticə', en: 'result' },
+
+  // reward
+  newThing: { az: 'çayxanana yeni əşya gəldi', en: 'something new for your tea house' },
+  yourScore: { az: 'düz cavablar', en: 'right answers' },
+  missedReturn: {
+    az: 'səhv getdiyin suallar sabah təkrar siyahısında səni gözləyəcək.',
+    en: 'the questions you missed will be waiting for you in the comeback list tomorrow.',
+  },
+  seeEnding: { az: 'sonluğa bax', en: 'watch the ending' },
+  toMyRoom: { az: 'otağıma apar', en: 'put it in my room' },
+
+  // your room
+  myRoom: { az: 'otağım', en: 'my room' },
+  roomIsEmpty: {
+    az: 'hələlik boşdur. hər bitirdiyin dərs bura bir əşya gətirir.',
+    en: 'still empty. every lesson you finish brings something here.',
+  },
+  thingsHere: { az: 'əşya', en: 'things' },
+
+  // mini-games
+  greenLinesFit: { az: 'yaşıl sətirlər yerindədir. qalanları dəyiş.', en: 'the green lines are in the right place. move the others.' },
+  lineUp: { az: 'yuxarı apar', en: 'move up' },
+  lineDown: { az: 'aşağı apar', en: 'move down' },
+  lineIsFine: { az: 'sətirdə problem yoxdur. başqasına bax.', en: 'is fine. look at another line.' },
+  chooseLeft: { az: 'əvvəlcə soldan birini seç.', en: 'choose one on the left first.' },
+  chooseRight: { az: 'indi sağdan ona uyğun olanı tap.', en: 'now find the one on the right that belongs to it.' },
+  notAPair: { az: 'bu ikisi cüt deyil. sağdan başqasını yoxla.', en: "these two don't belong together. try another one on the right." },
+  allPairs: { az: 'hamısı cütləndi!', en: 'all matched!' },
+  solved: { az: 'həll olundu', en: 'solved' },
+  newPuzzle: { az: 'yeni tapmaca', en: 'new puzzle' },
+  customer: { az: 'müştəri', en: 'customer' },
+  newTea: { az: 'çay soyudu, samo təzəsini süzdü. tələsmə.', en: 'the tea got cold, so samo poured a new one. take your time.' },
+  notMyOrder: { az: 'mən bunu istəməmişdim...', en: "that's not what i ordered..." },
+  everyoneServed: { az: 'hamı çayını aldı. sağ ol!', en: 'everyone got their tea. thank you!' },
+
+  // kamran
+  interrogation: { az: 'kamranın istintaqı', en: "kamran's interrogation" },
+  aboutInterrogation: {
+    az: 'bu mövzudan 12 sual. 9-una düz cavab versən, iş bağlanır.',
+    en: '12 questions about this topic. get 9 right and the case is closed.',
+  },
+  startInterrogation: { az: 'hazıram, soruş', en: "i'm ready, ask" },
+  caseClosed: { az: 'iş bağlandı', en: 'case closed' },
+  caseOpen: {
+    az: 'iş hələ açıqdır. dərslərə bir də bax, istədiyin vaxt qayıt.',
+    en: 'the case is still open. look at the lessons again and come back whenever you like.',
+  },
+
+  // comeback list
+  comeback: { az: 'təkrar siyahısı', en: 'comeback list' },
+  waitingQuestions: { az: 'sual səni gözləyir', en: 'questions waiting for you' },
+  nothingWaiting: { az: 'bu gün təkrar üçün sual yoxdur. çayını iç.', en: 'nothing to repeat today. drink your tea.' },
+  comebackDone: { az: 'bu günlük bu qədər!', en: "that's all for today!" },
+
+  // the three quizzes of the course
+  courseQuiz: { az: 'kurs quiz-i', en: 'course quiz' },
+  courseQuizzes: { az: 'kurs quiz-ləri', en: 'course quizzes' },
+  aboutCourseQuiz: {
+    az: 'hazır olan dərslərdən 15 qarışıq sual, 15 dəqiqə, sinif rejimində.',
+    en: '15 mixed questions from the lessons that are ready, 15 minutes, in class mode.',
+  },
+  start: { az: 'başla', en: 'start' },
+  loading: { az: 'çay dəmlənir...', en: 'the tea is brewing...' },
+
+  // settings
+  reactions: { az: 'cavab verəndə personajlar reaksiya versin', en: 'characters react when you answer' },
+  on: { az: 'açıq', en: 'on' },
+  off: { az: 'bağlı', en: 'off' },
 } satisfies Record<string, LocalizedText>

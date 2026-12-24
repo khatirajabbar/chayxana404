@@ -3,6 +3,7 @@ import { afterEach, describe, expect, test } from 'vitest'
 import { runCode } from '../../../engine/runCode'
 import { LocaleProvider } from '../../../locale'
 import { ArithmeticPart } from './ArithmeticPart'
+import { lesson } from './lesson'
 import { arithmetic, shots } from './text'
 
 afterEach(cleanup)
@@ -28,7 +29,7 @@ describe('what the text says is what the engine says', () => {
 })
 
 describe('sharing out the sugar', () => {
-  const showPart = () => render(<ArithmeticPart />, { wrapper: LocaleProvider })
+  const showPart = () => render(<ArithmeticPart number={1} />, { wrapper: LocaleProvider })
   const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
   const receipt = () => document.querySelector('.receipt')!.textContent
 
@@ -55,4 +56,25 @@ describe('sharing out the sugar', () => {
     press('addım-addım göstər')
     expect(document.querySelector('.xray')).not.toBeNull()
   })
+})
+
+// Answers that are typed by hand in the text. Each row: code, the value, and a text that says it.
+const everything = JSON.stringify(lesson)
+test.each([
+  ['10 / 4', '2', '2, because both sides are `int`'],
+  ['11 % 4', '3', '`11 % 4` is 3'],
+  ['14 / 4', '3', '`14 / 4` is 3'],
+  ['14 % 4', '2', 'comes from `%`: 2'],
+  ['2 + 3 * 4', '14', '14, because `*` is calculated before `+`'],
+  ['2 + 3 * 4', '14', 'then 2 is added: 14'],
+  ['(2 + 3) * 4', '20', '`5 * 4`, so 20'],
+  ['9 - 3 - 2', '4', '`6 - 2`, so 4'],
+])('%s is %s, and the text says so', (expression, value, text) => {
+  expect(print(expression)).toBe(value)
+  expect(everything).toContain(text)
+})
+
+test('a = a++ leaves a at 5', () => {
+  expect(runCode('int a = 5; a = a++; Console.WriteLine(a);').output).toEqual(['5'])
+  expect(everything).toContain('puts that 5 back into `a`')
 })

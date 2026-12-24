@@ -205,3 +205,7 @@
     opacity: 0.3;
   }
 }
+
+.thing-line {
+  stroke-width: 4.5;
+}

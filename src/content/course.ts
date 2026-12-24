@@ -8,6 +8,7 @@ export const floors: Floor[] = [
     title: { az: 'giriş və hazırlıq', en: 'introduction & setup' },
     topics: [
       {
+        id: 'introduction-and-daily-ai',
         title: { az: 'giriş və gündəlik AI', en: 'introduction & daily AI' },
         lessons: [
           { title: { az: 'tanışlıq, email və kompüterin qurulması', en: 'meeting, email and PC setups' } },
@@ -17,6 +18,7 @@ export const floors: Floor[] = [
         ],
       },
       {
+        id: 'git-and-ai-assisted-coding',
         title: { az: 'Git və AI ilə kod yazmaq', en: 'Git & AI-assisted coding' },
         lessons: [
           { title: { az: 'Git-ə giriş və əsas əmrlər', en: 'introduction to Git & basic commands' } },
@@ -31,6 +33,7 @@ export const floors: Floor[] = [
     title: { az: 'proqram arxitekturası', en: 'software architecture' },
     topics: [
       {
+        id: 'algorithms-and-data-structures',
         title: { az: 'alqoritmlər və data strukturları', en: 'algorithms & data structures' },
         lessons: [
           { title: { az: 'alqoritmlərə giriş', en: 'introduction to algorithms' } },
@@ -47,6 +50,7 @@ export const floors: Floor[] = [
         ],
       },
       {
+        id: 'csharp-fundamentals',
         title: { az: 'C# əsasları', en: 'C# fundamentals' },
         lessons: [
           { title: { az: 'C# və onun ekosisteminə giriş', en: 'introduction to C# and its ecosystem' } },
@@ -65,6 +69,7 @@ export const floors: Floor[] = [
         ],
       },
       {
+        id: 'ai-development-tools',
         title: { az: 'AI proqramlaşdırma alətləri', en: 'AI development tools' },
         lessons: [
           { title: { az: 'AI kod alətləri: Claude Code, Copilot, Cursor və Antigravity', en: 'AI coding tools: Claude Code, Copilot, Cursor and Antigravity' } },
@@ -72,6 +77,7 @@ export const floors: Floor[] = [
         ],
       },
       {
+        id: 'object-oriented-programming',
         title: { az: 'obyektyönümlü proqramlaşdırma', en: 'object-oriented programming' },
         lessons: [
           { title: { az: 'OOP-yə giriş', en: 'introduction to OOP' } },
@@ -84,6 +90,7 @@ export const floors: Floor[] = [
         ],
       },
       {
+        id: 'csharp-advanced',
         title: { az: 'qabaqcıl C# və real tətbiqlər', en: 'C# advanced & real-world applications' },
         lessons: [
           { title: { az: 'generics', en: 'generics' } },
@@ -93,6 +100,7 @@ export const floors: Floor[] = [
         ],
       },
       {
+        id: 'llm-fundamentals',
         title: { az: 'LLM əsasları', en: 'LLM fundamentals' },
         lessons: [
           { title: { az: 'LLM necə işləyir: token, embedding və kontekst', en: 'how LLMs work: tokens, embeddings, and context' } },
@@ -108,6 +116,7 @@ export const floors: Floor[] = [
     title: { az: 'database və SQL', en: 'database & SQL' },
     topics: [
       {
+        id: 'sql-and-database-design',
         title: { az: 'SQL və database dizaynı', en: 'SQL & database design' },
         lessons: [
           { title: { az: 'database-lər və növləri: SQL, NoSQL, fayl əsaslı', en: 'databases and their types: SQL, NoSQL, file-based' } },
@@ -121,6 +130,7 @@ export const floors: Floor[] = [
         ],
       },
       {
+        id: 'entity-framework-core',
         title: { az: 'Entity Framework Core ilə ORM', en: 'ORM with Entity Framework Core' },
         lessons: [
           { title: { az: 'ORM və Entity Framework-ə giriş', en: 'introduction to ORM and Entity Framework' } },
@@ -131,6 +141,7 @@ export const floors: Floor[] = [
         ],
       },
       {
+        id: 'ai-apps-with-dotnet',
         title: { az: '.NET ilə AI tətbiqləri qurmaq', en: 'building AI apps with .NET' },
         lessons: [
           { title: { az: 'C#-dan Claude / OpenAI API çağırmaq', en: 'calling the Claude / OpenAI API from C#' } },
@@ -148,6 +159,7 @@ export const floors: Floor[] = [
     title: { az: 'web proqramlaşdırma', en: 'web development' },
     topics: [
       {
+        id: 'html-and-css',
         title: { az: 'web-in təməli: HTML və CSS', en: 'web foundations: HTML & CSS' },
         lessons: [
           { title: { az: 'internet, web və brauzer səhifəni necə çəkir', en: 'the internet, web and browser rendering' } },
@@ -162,6 +174,7 @@ export const floors: Floor[] = [
         ],
       },
       {
+        id: 'javascript',
         title: { az: 'JavaScript', en: 'JavaScript' },
         lessons: [
           { title: { az: 'JavaScript əsasları', en: 'JavaScript basics' } },
@@ -170,6 +183,7 @@ export const floors: Floor[] = [
         ],
       },
       {
+        id: 'aspnet-core-fundamentals',
         title: { az: 'ASP.NET Core əsasları', en: 'ASP.NET Core fundamentals' },
         lessons: [
           { title: { az: 'ASP.NET Core-a giriş', en: 'introduction to ASP.NET Core' } },
@@ -183,12 +197,14 @@ export const floors: Floor[] = [
         ],
       },
       {
+        id: 'mvc-and-razor',
         title: { az: 'web tətbiqlər: MVC və Razor', en: 'web apps: MVC & Razor' },
         lessons: [
           { title: { az: 'MVC və Razor Views', en: 'MVC & Razor Views' } },
         ],
       },
       {
+        id: 'apis-and-web-security',
         title: { az: 'ASP.NET Core ilə API və web təhlükəsizliyi', en: 'APIs & web security with ASP.NET Core' },
         lessons: [
           { title: { az: 'controller-lərlə RESTful API qurmaq', en: 'building RESTful APIs with controllers' } },
@@ -199,6 +215,7 @@ export const floors: Floor[] = [
         ],
       },
       {
+        id: 'rag-agents-and-evals',
         title: { az: 'RAG, agentlər, eval-lar və optimallaşdırma', en: 'RAG, agents, evals & optimization' },
         lessons: [
           { title: { az: 'vector embedding və semantik axtarış', en: 'vector embeddings and semantic search' } },
@@ -211,6 +228,7 @@ export const floors: Floor[] = [
         ],
       },
       {
+        id: 'architecture-caching-and-real-time',
         title: { az: 'arxitektura, caching və real vaxt', en: 'architecture, caching & real-time' },
         lessons: [
           { title: { az: 'arxitektura, SOLID və design pattern-lər', en: 'architecture, SOLID and design patterns' } },
@@ -219,6 +237,7 @@ export const floors: Floor[] = [
         ],
       },
       {
+        id: 'production-readiness',
         title: { az: 'production-a hazırlıq: testlər, dayanıqlıq və müşahidə', en: 'production readiness: testing, resilience & observability' },
         lessons: [
           { title: { az: 'unit test, TDD və mocking', en: 'unit testing, TDD and mocking' } },
@@ -235,6 +254,7 @@ export const floors: Floor[] = [
     title: { az: 'DevOps', en: 'DevOps' },
     topics: [
       {
+        id: 'devops-and-deployment',
         title: { az: 'DevOps və deployment', en: 'DevOps & deployment' },
         lessons: [
           { title: { az: 'DevOps nədir?', en: 'what is DevOps?' } },
@@ -250,6 +270,7 @@ export const floors: Floor[] = [
     title: { az: 'AI yekun layihəsi', en: 'AI capstone project' },
     topics: [
       {
+        id: 'ai-capstone-project',
         title: { az: 'AI yekun layihəsi', en: 'AI capstone project' },
         lessons: [
           { title: { az: 'layihə seçmək, MVP həcmi və pitch', en: 'choosing the project, MVP scope and pitch' } },
@@ -273,6 +294,7 @@ export const floors: Floor[] = [
     title: { az: 'işə düzəlmək', en: 'hiring' },
     topics: [
       {
+        id: 'hiring-process',
         title: { az: 'IT-də işə qəbul prosesi', en: 'hiring process in tech' },
         lessons: [
           { title: { az: 'azərbaycanda IT şirkətləri və maaşlar', en: 'tech companies and salary landscape in azerbaijan' } },
@@ -291,12 +313,46 @@ export function lessonsOf(topics: Topic[]) {
   return topics.flatMap((topic) => topic.lessons)
 }
 
-// The floor a written lesson is on, and the lesson's place in the course list.
+// Every written lesson of some topics.
+export function readyLessonIds(topics: Topic[]): string[] {
+  return lessonsOf(topics).flatMap((lesson) => lesson.id ?? [])
+}
+
+// Where a written lesson is: its floor, its topic and its place in the course list.
 export function findLesson(lessonId: string | undefined) {
   if (lessonId === undefined) return undefined
   for (const floor of floors) {
-    const lesson = lessonsOf(floor.topics).find((one) => one.id === lessonId)
-    if (lesson) return { floor, lesson }
+    for (const topic of floor.topics) {
+      const lesson = topic.lessons.find((one) => one.id === lessonId)
+      if (lesson) return { floor, topic, lesson }
+    }
   }
   return undefined
 }
+
+export function findTopic(topicId: string | undefined) {
+  for (const floor of floors) {
+    const topic = floor.topics.find((one) => one.id === topicId)
+    if (topic) return { floor, topic }
+  }
+  return undefined
+}
+
+// The three quizzes of the course, and the topics they ask about.
+export const courseQuizzes = [
+  {
+    number: 1,
+    title: { az: 'alqoritmlər, C# və OOP', en: 'algorithms, C# and OOP' },
+    topicIds: ['algorithms-and-data-structures', 'csharp-fundamentals', 'object-oriented-programming', 'csharp-advanced'],
+  },
+  {
+    number: 2,
+    title: { az: 'SQL, EF Core və ASP.NET Core', en: 'SQL, EF Core and ASP.NET Core' },
+    topicIds: ['sql-and-database-design', 'entity-framework-core', 'aspnet-core-fundamentals', 'mvc-and-razor'],
+  },
+  {
+    number: 3,
+    title: { az: 'API təhlükəsizliyi, AI funksiyaları və production', en: 'API security, AI features and production' },
+    topicIds: ['apis-and-web-security', 'rag-agents-and-evals', 'architecture-caching-and-real-time', 'production-readiness'],
+  },
+]

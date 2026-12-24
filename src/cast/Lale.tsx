@@ -8,7 +8,7 @@ const coatShade = '#eda212'
 const hair = '#6a3543'
 const hairShade = '#4f2531'
 
-const mouths: Record<Mood, string> = {
+const mouths: Partial<Record<Mood, string>> = {
   calm: 'M88 124 q12 8 24 0',
   happy: 'M82 120 q18 26 36 0 Z',
   smug: 'M90 126 q14 4 22 -6',

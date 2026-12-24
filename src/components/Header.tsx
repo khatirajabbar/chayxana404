@@ -20,6 +20,7 @@ export function Header() {
           <NavLink to="/" end>
             {uiText.teaHouse[locale]}
           </NavLink>
+          <NavLink to="/room">{uiText.myRoom[locale]}</NavLink>
           <NavLink to="/gallery">{uiText.gallery[locale]}</NavLink>
           <NavLink to="/settings">{uiText.settings[locale]}</NavLink>
         </nav>

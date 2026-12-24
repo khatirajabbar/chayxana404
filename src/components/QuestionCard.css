@@ -1,0 +1,71 @@
+.question {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.question h3 {
+  font-size: 1.1875rem;
+  line-height: 1.35;
+}
+
+.question code,
+.explanation code {
+  overflow-wrap: anywhere;
+}
+
+.options {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option {
+  justify-content: flex-start;
+  width: 100%;
+  font-weight: 700;
+  text-align: left;
+}
+
+.option[aria-pressed='true'] {
+  background: #ffe2a3;
+}
+
+/* A sign and a colour, so the colour is never the only hint. */
+.option-right,
+.option-right[aria-disabled='true'] {
+  background: #c4e8b8;
+  color: var(--ink);
+}
+
+.option-wrong,
+.option-wrong[aria-disabled='true'] {
+  background: #ffc9bb;
+  color: var(--ink);
+}
+
+.explanation {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.explanation-title {
+  font-weight: 800;
+}
+
+.explanation ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.explanation .receipt {
+  margin-bottom: var(--space-4);
+}

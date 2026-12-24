@@ -1,6 +1,5 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { shots as sugarShots } from '../content/csharp/operators-and-expressions/text'
 import { LocaleProvider } from '../locale'
 import { ScenePlayer, type Shot } from './ScenePlayer'
 
@@ -52,10 +51,4 @@ test('with reduced motion it waits for you', () => {
   expect(bubble()).toBe('bir')
   press(/davam/)
   expect(screen.getByText('shot 1')).toBeDefined()
-})
-
-test('the sugar scene is between 5 and 12 seconds long', () => {
-  const seconds = sugarShots.reduce((sum, shot) => sum + shot.seconds, 0)
-  expect(seconds).toBeGreaterThanOrEqual(5)
-  expect(seconds).toBeLessThanOrEqual(12)
 })

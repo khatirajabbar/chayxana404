@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
-import { floors, lessonsOf } from './course'
-import { lessons } from './lessons'
+import { courseQuizzes, findTopic, floors, lessonsOf, readyLessonIds } from './course'
+import { loadLesson, writtenIds } from './loadLesson'
+import { rewardOf } from './rewards'
 
 const topics = floors.flatMap((floor) => floor.topics)
 
@@ -18,7 +19,23 @@ test('every title exists in both languages', () => {
   }
 })
 
-test('a lesson has an id in the course list exactly when it is written', () => {
-  const ids = lessonsOf(topics).flatMap((lesson) => lesson.id ?? [])
-  expect(ids).toEqual(Object.keys(lessons))
+test('every lesson with an id in the course list is written', async () => {
+  const ids = readyLessonIds(topics)
+  expect(new Set(ids).size).toBe(ids.length)
+  for (const id of ids) {
+    expect(writtenIds).toContain(id)
+    await expect(loadLesson(id)).resolves.toBeDefined()
+  }
+})
+
+test('every topic has its own id, and the course quizzes use real ones', () => {
+  expect(new Set(topics.map((topic) => topic.id)).size).toBe(topics.length)
+  for (const id of courseQuizzes.flatMap((quiz) => quiz.topicIds)) {
+    expect(findTopic(id), id).toBeDefined()
+  }
+})
+
+test('every lesson brings a different thing', () => {
+  const things = lessonsOf(topics).map((_, place) => rewardOf(place))
+  expect(new Set(things.map(({ thing, color }) => thing + color)).size).toBe(129)
 })

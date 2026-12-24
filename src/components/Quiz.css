@@ -1,0 +1,56 @@
+.quiz {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.quiz-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  font-weight: 800;
+}
+
+/* One sugar cube for every question. */
+.quiz-cubes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.quiz-cubes span {
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--ink);
+  border-radius: 4px;
+  background: #d9c7a5;
+}
+
+.quiz-cubes .quiz-done {
+  background: #fff;
+}
+
+.quiz-cubes .quiz-now {
+  background: var(--yellow);
+}
+
+@media (min-width: 900px) {
+  .quiz-table {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: var(--space-6);
+    align-items: end;
+  }
+
+  .quiz-table .paper {
+    order: -1;
+  }
+
+  /* Stays in sight next to a long question. */
+  .quiz-table .reaction {
+    position: sticky;
+    bottom: 24px;
+  }
+}

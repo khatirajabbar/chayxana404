@@ -6,7 +6,7 @@ const fur = '#efcb87'
 const furShade = '#d9a95c'
 const furLight = '#fbe8bd'
 
-const mouths: Record<Mood, string> = {
+const mouths: Partial<Record<Mood, string>> = {
   calm: 'M88 131 q12 8 24 0',
   happy: 'M84 127 q16 22 32 0 Z',
   smug: 'M86 132 q18 8 28 -7',

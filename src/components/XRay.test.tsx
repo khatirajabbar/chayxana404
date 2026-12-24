@@ -19,7 +19,8 @@ function openXRay() {
   )
 }
 
-const next = () => fireEvent.click(screen.getByRole('button', { name: 'növbəti addım' }))
+const nextButton = () => screen.getByRole('button', { name: 'növbəti addım' })
+const next = () => fireEvent.click(nextButton())
 const text = (selector: string) => document.querySelector(selector)?.textContent
 const boxes = () => screen.queryAllByRole('listitem').map((box) => box.textContent)
 
@@ -55,13 +56,13 @@ test('shows printed lines only once they are printed', () => {
 
 test('arrow keys go forward and back, and stop at both ends', () => {
   openXRay()
-  fireEvent.keyDown(document.body, { key: 'ArrowLeft' })
+  fireEvent.keyDown(nextButton(), { key: 'ArrowLeft' })
   expect(text('.xray-position')).toContain('→') // still at the start
 
-  for (let press = 1; press <= 9; press++) fireEvent.keyDown(document.body, { key: 'ArrowRight' })
+  for (let press = 1; press <= 9; press++) fireEvent.keyDown(nextButton(), { key: 'ArrowRight' })
   expect(text('.xray-position')).toBe('addım 5 / 5')
 
-  fireEvent.keyDown(document.body, { key: 'ArrowLeft' })
+  fireEvent.keyDown(nextButton(), { key: 'ArrowLeft' })
   expect(text('.xray-position')).toBe('addım 4 / 5')
   expect(text('.xray-output')).toBe('')
 })
@@ -77,7 +78,7 @@ test('going back shows the change the other way round', () => {
 
 test('arrow keys with alt or cmd are left to the browser', () => {
   openXRay()
-  fireEvent.keyDown(document.body, { key: 'ArrowRight', altKey: true })
-  fireEvent.keyDown(document.body, { key: 'ArrowRight', metaKey: true })
+  fireEvent.keyDown(nextButton(), { key: 'ArrowRight', altKey: true })
+  fireEvent.keyDown(nextButton(), { key: 'ArrowRight', metaKey: true })
   expect(text('.xray-position')).toContain('→')
 })

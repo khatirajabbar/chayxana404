@@ -1,0 +1,57 @@
+/* A dark room with one lamp. */
+.interrogation {
+  display: grid;
+  grid-template-columns: minmax(0, 60rem);
+  justify-content: center;
+  align-content: start;
+  justify-items: center;
+  gap: var(--space-6);
+  padding: 60px var(--space-4) var(--space-16);
+  background: radial-gradient(circle at 50% 0, #6d5a8c, #2b2140 60%);
+}
+
+.interrogation .quiz-table {
+  width: 100%;
+}
+
+.interrogation-start {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+}
+
+.interrogation-start > svg {
+  height: 230px;
+}
+
+.interrogation-start .paper {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.stamp {
+  width: fit-content;
+  padding: var(--space-2) var(--space-6);
+  border: 6px double var(--red);
+  border-radius: 12px;
+  background: var(--paper);
+  color: #a51d10;
+  font-size: 1.75rem;
+  font-weight: 900;
+  transform: rotate(-8deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stamp {
+    animation: stamp-down 350ms ease-in;
+  }
+}
+
+@keyframes stamp-down {
+  from {
+    opacity: 0;
+    transform: rotate(-8deg) scale(3);
+  }
+}

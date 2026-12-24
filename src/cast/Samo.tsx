@@ -6,7 +6,7 @@ const brassShade = '#bf7a1f'
 const brassLight = '#ffdc82'
 
 // How far the eyelids hang down, from 0 (wide open) to 34 (shut).
-const lids: Record<Mood, number> = { calm: 17, happy: 11, smug: 21, shocked: 0, asleep: 34 }
+const lids: Partial<Record<Mood, number>> = { calm: 17, happy: 11, smug: 21, shocked: 0, asleep: 34 }
 
 // samo, an old samovar with a teapot on his head and a tap for a nose.
 export function Samo({ mood = 'calm', talking = false, ...svg }: CastProps) {
@@ -48,7 +48,7 @@ export function Samo({ mood = 'calm', talking = false, ...svg }: CastProps) {
               <g key={x}>
                 <circle cx={x} cy="158" r="17" fill="#fff" />
                 <circle cx={x} cy={mood === 'smug' ? 164 : 161} r={mood === 'shocked' ? 4 : 7} fill="var(--ink)" stroke="none" />
-                <Lid x={x} drop={lids[mood]} />
+                <Lid x={x} drop={lids[mood] ?? 17} />
               </g>
             ))}
           </g>

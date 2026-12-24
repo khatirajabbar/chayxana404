@@ -16,12 +16,12 @@ type TeaRoomProps = {
 export function TeaRoom({ behind, left, right, children }: TeaRoomProps) {
   return (
     <svg className="tea-room" viewBox="-960 0 1920 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <Window x={-318} y={120} width={176} height={209} />
-      <Window x={560} y={120} width={176} height={209} />
+      <Window x={-470} y={120} width={176} height={209} />
+      <Window x={660} y={120} width={176} height={209} />
 
       <g className="scenery-line">
         {/* lamps */}
-        {[-430, 440].map((x) => (
+        {[-560, 595].map((x) => (
           <g key={x} className="scenery-hanging">
             <path d={`M${x} 0 V110`} />
             <path d={`M${x - 40} 150 q6 -42 40 -42 t40 42 Z`} fill="var(--red)" />
@@ -30,7 +30,7 @@ export function TeaRoom({ behind, left, right, children }: TeaRoomProps) {
         ))}
 
         {/* a carpet on the wall */}
-        <g transform="translate(-590 150)">
+        <g transform="translate(-760 150)">
           <path d="M0 0 h112 v190 h-112 Z" fill="var(--red)" />
           <path d="M12 12 h88 v166 h-88 Z" fill="#33415f" />
           <path d="M56 26 l30 34 l-30 34 l-30 -34 Z M56 96 l30 34 l-30 34 l-30 -34 Z" fill="var(--yellow)" />
@@ -39,7 +39,7 @@ export function TeaRoom({ behind, left, right, children }: TeaRoomProps) {
         </g>
 
         {/* the shelf with the jars */}
-        <g transform="translate(118 0)">
+        <g transform="translate(250 0)">
           <path d="M0 236 h280 v14 h-280 Z" fill="var(--wood-light)" />
           <path d="M24 250 v18 l16 -18 M256 250 v18 l-16 -18" fill="var(--wood)" />
           <path d="M18 236 v-48 q0 -8 8 -8 h34 q8 0 8 8 v48 Z" fill="#e8745a" />
@@ -54,10 +54,10 @@ export function TeaRoom({ behind, left, right, children }: TeaRoomProps) {
         </g>
 
         {/* the door to the stairs, and a coat hook with nothing on it */}
-        <path d="M-860 430 V190 q0 -60 70 -60 t70 60 V430 Z" fill="var(--yellow)" />
-        <path d="M-840 430 V200 q0 -48 50 -48 t50 48 V430 Z" fill="var(--wood)" />
-        <circle cx="-756" cy="300" r="8" fill="var(--yellow)" />
-        <path d="M800 170 h110 M820 170 v24 M855 170 v24 M890 170 v24" strokeWidth="9" />
+        <path d="M-960 430 V190 q0 -60 70 -60 t70 60 V430 Z" fill="var(--yellow)" />
+        <path d="M-940 430 V200 q0 -48 50 -48 t50 48 V430 Z" fill="var(--wood)" />
+        <circle cx="-856" cy="300" r="8" fill="var(--yellow)" />
+        <path d="M870 170 h80 M885 170 v24 M910 170 v24 M935 170 v24" strokeWidth="9" />
       </g>
 
       {behind}

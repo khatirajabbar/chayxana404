@@ -1,0 +1,97 @@
+.xray-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.xray-position {
+  margin-left: var(--space-2);
+  color: var(--color-text-soft);
+}
+
+.xray-label {
+  margin: var(--space-4) 0 var(--space-1);
+  color: var(--color-text-soft);
+  font-size: var(--text-small);
+  font-weight: 400;
+}
+
+.xray-variables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  /* As tall as one row of boxes, so nothing jumps when the first one appears. */
+  min-height: 3.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.xray-variable {
+  display: grid;
+  min-width: 4rem;
+  height: 3.75rem;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  font-family: var(--font-code);
+}
+
+.xray-name {
+  color: var(--color-text-soft);
+  font-size: var(--text-small);
+}
+
+/* The old and the new value lie on top of each other while they fade. */
+.xray-value {
+  display: grid;
+}
+
+.xray-value > * {
+  grid-area: 1 / 1;
+}
+
+.xray-old {
+  animation: fade-out 300ms forwards;
+}
+
+.xray-new {
+  color: var(--color-accent);
+  font-weight: 600;
+  /* Starts when the old value is almost gone. */
+  animation: fade-in 300ms 200ms backwards;
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+/* No movement for people who asked their device for that: only the new value is shown. */
+@media (prefers-reduced-motion: reduce) {
+  .xray-old {
+    display: none;
+  }
+
+  .xray-new {
+    animation: none;
+  }
+}
+
+.xray-output {
+  min-height: 2.75rem;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+}

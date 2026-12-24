@@ -1,0 +1,68 @@
+/* The pages of an episode have more on them, so they start higher up. */
+.episode {
+  display: grid;
+  /* minmax(0, 1fr) keeps long code from making the page wider than the screen. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  padding-top: var(--space-8);
+}
+
+.episode h1 {
+  margin: 0;
+}
+
+/* The title is focused by our code, not with the Tab key, so it needs no outline. */
+.episode h1:focus {
+  outline: none;
+}
+
+.episode-count {
+  font-size: var(--text-small);
+}
+
+.episode-text {
+  color: var(--color-text);
+}
+
+.episode-text code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--color-accent-pale);
+  /* Keeps `10 / 4` together on one line. */
+  white-space: nowrap;
+}
+
+.episode-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* Without a back button, the main button still stays on the right. */
+.episode-buttons .button-main {
+  margin-left: auto;
+}
+
+.episode-answers {
+  border-collapse: collapse;
+}
+
+.episode-answers th {
+  color: var(--color-text-soft);
+  font-size: var(--text-small);
+  font-weight: 400;
+}
+
+.episode-answers th,
+.episode-answers td {
+  width: 50%;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+}
+
+.episode-answers td {
+  font-family: var(--font-code);
+  /* Even a very long answer stays inside its column. */
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,19 @@
+.episode-list {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.episode-list a {
+  display: block;
+  padding: var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.episode-list a:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}

@@ -1,12 +1,18 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import { afterEach, expect, test } from 'vitest'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { App } from './App'
 import { LocaleProvider } from './locale'
+
+beforeEach(() => {
+  // The pretend browser of the tests can't scroll.
+  vi.stubGlobal('scrollTo', () => {})
+})
 
 afterEach(() => {
   cleanup()
   localStorage.clear()
+  vi.unstubAllGlobals()
 })
 
 // MemoryRouter is a router for tests: it starts at the address we give it.
@@ -44,7 +50,8 @@ test('switches to english and remembers it', () => {
 
 test.each([
   ['/', 'epizodlar'],
-  ['/episode/operators', 'epizod'],
+  ['/episode/operators', 'bu kod nə çap edir?'],
+  ['/episode/no-such-episode', 'epizod'],
   ['/gallery', 'qalereya'],
   ['/settings', 'ayarlar'],
   ['/no-such-page', 'epizodlar'],

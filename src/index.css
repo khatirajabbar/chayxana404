@@ -45,3 +45,32 @@ p {
   margin: 0;
   color: var(--color-text-soft);
 }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-accent);
+  border-radius: 8px;
+  background: var(--color-background);
+  color: var(--color-accent);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* The one button that takes you further. */
+.button-main {
+  background: var(--color-accent);
+  color: var(--color-background);
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  border-color: var(--color-line);
+  background: var(--color-background);
+  color: var(--color-text-soft);
+  cursor: default;
+}

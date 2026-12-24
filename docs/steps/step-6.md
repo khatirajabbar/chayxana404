@@ -1,0 +1,42 @@
+# Step 6: practice, speaking, quiz, reactions
+
+I have approved the characters.
+
+## Reactions
+
+Build the corner character from "Reactions while you answer" in the plan. Use it in practice, speaking and the normal quiz. Keep space reserved for it so it never covers the code, answer boxes or buttons, also when the phone keyboard is open. Add the on/off switch in settings.
+
+## Practice
+
+Five generated puzzles that get harder. One box per printed line. Correct: move on. Wrong: show the likely mistake, open the X-ray at that step, then give a new puzzle on the same idea.
+
+## Say it out loud
+
+One question at a time. I answer aloud, press "show answer", then pick: knew it, almost, or didn't know. No microphone. Write these for operators, in az and en:
+
+1. what is an operator and what is an operand
+2. difference between `a++` and `++a`
+3. is there a difference when `a++;` or `++a;` stands alone on a line (no)
+4. difference between `=` and `==`
+5. what is `10 / 4` and why (2, both sides are `int`)
+6. what does `%` do
+7. what does `x += 3` mean
+8. when do `&&` and `||` skip the right side
+9. what is `2 + 3 * 4` and why (14)
+10. `int a = 5; a = a++;` what is `a` now (5)
+
+Questions 5, 9 and 10 have code answers that are typed by hand. Add a test that runs `10 / 4`, `2 + 3 * 4` and `a = a++` in `src/engine` and checks that the spoken answers say the same.
+
+## Quiz
+
+Ten questions: six generated "what does it print", four multiple choice. Wrong options are answers that a real wrong belief produces. Normal mode gives feedback after each question.
+
+**Class mode** is a switch before the quiz. 15 minutes, no hints, no characters, no feedback until the end. The timer continues after a refresh. At the end, show every question with the mistake explanation.
+
+## Comeback list
+
+Missed questions, and spoken ones marked "didn't know", return after 1 day, then 3, then 7. A miss starts again at 1. Show "n questions are waiting" on the episode list.
+
+After the quiz, go to a placeholder page that says "ending".
+
+**Done when:** the whole flow works in both languages, and the comeback dates and timer are tested with a fake clock. End with the Azerbaijani sentences for me to check.

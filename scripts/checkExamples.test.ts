@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import { expect, test } from 'vitest'
 import { loadLesson, writtenIds } from '../src/content/loadLesson'
 import type { Example, Language } from '../src/content/types'
+import { runTerminal } from './runTerminal'
 
 // Runs every example whose output is typed in a lesson, and compares it with what really comes out.
 // npm run check:examples                      all lessons
@@ -67,7 +68,7 @@ async function runJavaScript({ code, setup = '' }: Example): Promise<string> {
 }
 
 const runners: Partial<Record<Language, (example: Example) => Promise<string>>> = {
-  csharp: runCSharp, sql: runSql, javascript: runJavaScript,
+  csharp: runCSharp, sql: runSql, javascript: runJavaScript, bash: async (example) => runTerminal(example),
 }
 
 const tidy = (text: string) => text.split('\n').map((line) => line.trimEnd()).join('\n').trim()
@@ -85,6 +86,8 @@ for (const lessonId of wanted) {
       if (example.prints === undefined || example.prints === 'engine') continue
       const runExample = runners[example.language]
       if (!runExample) continue
+      // Without a setup, the output of a command depends on the computer, like `dotnet --version`.
+      if (example.language === 'bash' && example.setup === undefined) continue
       const key = createHash('md5').update(JSON.stringify(example)).digest('hex')
       if (memory.includes(key)) continue
 

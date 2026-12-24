@@ -50,6 +50,7 @@ export const uiText = {
 
   // questions
   whatDoesItPrint: { az: 'bu kod nə çap edir?', en: 'what does this code print?' },
+  whatDoCommandsPrint: { az: 'bu əmrlərdən sonra ekrana nə çıxır?', en: 'what do these commands print?' },
   line: { az: 'sətir', en: 'line' },
   check: { az: 'yoxla', en: 'check' },
   right: { az: 'düzdür', en: 'right' },

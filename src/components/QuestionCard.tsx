@@ -88,7 +88,7 @@ function Output({ question, answer, onAnswer, showResult }: QuestionCardProps<Ou
 
   return (
     <div className="question">
-      <h3>{uiText.whatDoesItPrint[locale]}</h3>
+      <h3>{(example.language === 'bash' ? uiText.whatDoCommandsPrint : uiText.whatDoesItPrint)[locale]}</h3>
       <Code code={example.code} />
       {typed && showResult ? (
         <OutputResult question={question} answer={typed} />

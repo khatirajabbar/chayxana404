@@ -162,9 +162,9 @@ export const floors: Floor[] = [
         id: 'html-and-css',
         title: { az: 'web-in təməli: HTML və CSS', en: 'web foundations: HTML & CSS' },
         lessons: [
-          { title: { az: 'internet, web və brauzer səhifəni necə çəkir', en: 'the internet, web and browser rendering' } },
-          { title: { az: 'backend və web serverlər', en: 'backend & web servers' } },
-          { title: { az: 'HTML əsasları', en: 'HTML basics' } },
+          { id: 'how-the-web-works', title: { az: 'internet, web və brauzer səhifəni necə çəkir', en: 'the internet, web and browser rendering' } },
+          { id: 'backend-and-web-servers', title: { az: 'backend və web serverlər', en: 'backend & web servers' } },
+          { id: 'html-basics', title: { az: 'HTML əsasları', en: 'HTML basics' } },
           { title: { az: 'semantik HTML', en: 'semantic HTML' } },
           { title: { az: 'formalar və validasiya', en: 'forms and validations' } },
           { title: { az: 'UX/UI prinsipləri və accessibility əsasları', en: 'UX/UI principles & accessibility basics' } },

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { Example } from '../content/types'
 import { useLocale } from '../locale'
 import { uiText } from '../uiText'
-import { pageOf } from './BrowserFrame'
+import { frameName, pageOf } from './BrowserFrame'
 import './BrowserFrame.css'
 import script from './livePageScript.js?raw'
 
@@ -47,7 +47,7 @@ export function LivePage({ example }: { example: Example }) {
       {title !== '' && <p className="browser-tab">{title}</p>}
       <iframe
         ref={frame}
-        title={uiText.browserShows[locale]}
+        title={frameName(title, locale)}
         sandbox="allow-scripts allow-forms"
         srcDoc={livePageOf(example)}
         style={{ height }}

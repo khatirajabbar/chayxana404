@@ -15,6 +15,11 @@ export function pageOf({ before = '', code, after = '', files = {} }: Example, s
   return '<!DOCTYPE html>\n<base href="about:srcdoc">\n' + script + html
 }
 
+// What a screen reader calls the frame.
+export function frameName(title: string, locale: 'az' | 'en') {
+  return title ? `${uiText.browserShows[locale]}: ${title}` : uiText.browserShows[locale]
+}
+
 // The small page has no other pages around it: only links to a place on the same page work.
 function stopOtherLinks(event: Event) {
   const link = (event.target as Element).closest('a')
@@ -44,6 +49,10 @@ export function BrowserFrame({ example }: { example: Example }) {
   function pageIsReady() {
     const page = frame.current?.contentDocument
     page?.addEventListener('click', stopOtherLinks)
+    // The middle button of the mouse.
+    page?.addEventListener('auxclick', stopOtherLinks)
+    // A form has no server to go to. The browser still checks its fields before this.
+    page?.addEventListener('submit', (event) => event.preventDefault())
     setTitle(page?.title ?? '')
     measure()
   }
@@ -54,7 +63,7 @@ export function BrowserFrame({ example }: { example: Example }) {
       {title !== '' && <p className="browser-tab">{title}</p>}
       <iframe
         ref={frame}
-        title={uiText.browserShows[locale]}
+        title={frameName(title, locale)}
         sandbox="allow-same-origin allow-forms"
         srcDoc={pageOf(example)}
         style={{ height }}

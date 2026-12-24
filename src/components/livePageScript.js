@@ -36,10 +36,14 @@
   }
 
   // The small page has no other pages around it: only links to a place on the same page work.
-  addEventListener('click', (event) => {
+  const stopOtherLinks = (event) => {
     const link = event.target.closest('a')
     if (link && !link.getAttribute('href')?.startsWith('#')) event.preventDefault()
-  })
+  }
+  addEventListener('click', stopOtherLinks)
+  addEventListener('auxclick', stopOtherLinks)
+  // A form has no server to go to.
+  addEventListener('submit', (event) => event.preventDefault())
 
   // Our site makes the frame as high as the page.
   new ResizeObserver(() => {

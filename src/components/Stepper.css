@@ -1,0 +1,38 @@
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  border: var(--outline);
+  border-radius: 20px;
+  background: var(--wood-light);
+}
+
+.stepper .button {
+  font-size: 1.625rem;
+}
+
+.stepper-value {
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.stepper-value output {
+  display: block;
+  font-size: 1.75rem;
+}
+
+/* On a phone the number sits above its two buttons. */
+@media (max-width: 480px) {
+  .stepper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stepper-value {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+}

@@ -42,7 +42,7 @@ export function ColdOpenAgain({ code, firstAnswer, onBack }: ColdOpenAgainProps)
           {uiText.back[locale]}
         </button>
         <Link to="/" className="button button-main">
-          {uiText.backToEpisodes[locale]}
+          {uiText.backToTeaHouse[locale]}
         </Link>
       </div>
     </main>

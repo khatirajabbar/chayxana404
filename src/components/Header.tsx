@@ -18,7 +18,7 @@ export function Header() {
         {/* NavLink marks the current page with aria-current, and Header.css styles that. */}
         <nav className="header-links" aria-label={uiText.mainMenu[locale]}>
           <NavLink to="/" end>
-            {uiText.episodes[locale]}
+            {uiText.teaHouse[locale]}
           </NavLink>
           <NavLink to="/gallery">{uiText.gallery[locale]}</NavLink>
           <NavLink to="/settings">{uiText.settings[locale]}</NavLink>

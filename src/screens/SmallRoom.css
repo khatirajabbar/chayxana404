@@ -1,0 +1,33 @@
+/* The gallery and the settings: small rooms with a wooden floor. */
+.small-room {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  overflow: hidden;
+  padding: 60px var(--space-4) 0;
+}
+
+.small-room .paper {
+  font-weight: 700;
+}
+
+.small-room-people {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 40px;
+  width: 100vw;
+  margin-top: auto;
+  padding-bottom: 40px;
+  background: linear-gradient(transparent calc(100% - 70px), var(--ink) 0 calc(100% - 65px), var(--wood) 0);
+}
+
+.small-room-people svg {
+  height: 230px;
+}
+
+.small-room-people svg:first-child {
+  height: 190px;
+  margin-bottom: 90px;
+}

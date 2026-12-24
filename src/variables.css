@@ -1,13 +1,23 @@
-/* Every colour, space and type size lives here. Other CSS files only use these names. */
+/* Colours, spaces and type sizes. The colours of the sky and of the floors are in scenery.css. */
 :root {
-  --color-background: #ffffff;
-  --color-text: #1f1b18;
-  --color-text-soft: #6b625b;
-  --color-line: #e8e3de;
-  --color-accent: #b5440c;
+  /* the thick dark brown outline of everything */
+  --ink: #3a1d12;
+  --paper: #fff8e7;
+  --wood: #a9683a;
+  --wood-light: #d99a5b;
+  --wood-dark: #7a4526;
+  --red: #d8432f;
+  --yellow: #ffc928;
+  --teal: #2f8f8a;
+
+  --color-background: var(--paper);
+  --color-text: var(--ink);
+  --color-text-soft: #6e4d3d;
+  --color-line: #dcc7a2;
+  --color-accent: #a93a16;
   /* Pale versions of the accent colour: the current line, and the part being calculated. */
-  --color-accent-pale: #fdf3ec;
-  --color-accent-soft: #f8d3bb;
+  --color-accent-pale: #fdebd3;
+  --color-accent-soft: #f9cfa4;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -17,14 +27,16 @@
   --space-8: 2rem;
   --space-16: 4rem;
 
-  --text-small: 0.8125rem;
-  --text-body: 0.9375rem;
-  --text-title: 1.25rem;
+  --text-small: 0.875rem;
+  --text-body: 1.0625rem;
+  --text-title: 1.5rem;
   /* iPhones zoom in on text boxes with smaller text than this. */
   --text-input: 1rem;
 
-  --font-body: system-ui, sans-serif;
+  /* Safari has a rounded system font. Other browsers use their normal one. */
+  --font-body: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
   --font-code: ui-monospace, Menlo, Consolas, monospace;
 
-  --page-width: 42rem;
+  --outline: 4px solid var(--ink);
+  --page-width: 70rem;
 }

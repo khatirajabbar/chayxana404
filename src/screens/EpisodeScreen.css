@@ -4,7 +4,8 @@
   /* minmax(0, 1fr) keeps long code from making the page wider than the screen. */
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
-  padding-top: var(--space-8);
+  padding: var(--space-8) max(var(--space-4), 50% - 21rem);
+  background: var(--paper);
 }
 
 .episode h1 {

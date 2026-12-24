@@ -2,7 +2,7 @@ import type { LocalizedText } from './content/types'
 
 // All interface text, typed in lowercase. Use it like this: uiText.gallery[locale]
 export const uiText = {
-  episodes: { az: 'epizodlar', en: 'episodes' },
+  teaHouse: { az: 'çayxana', en: 'tea house' },
   gallery: { az: 'qalereya', en: 'gallery' },
   settings: { az: 'ayarlar', en: 'settings' },
   episode: { az: 'epizod', en: 'episode' },
@@ -11,6 +11,35 @@ export const uiText = {
   episodeNotReady: { az: 'bu epizod hələ hazır deyil.', en: "this episode isn't ready yet." },
   noEndingsYet: { az: 'hələ heç bir sonluq açılmayıb.', en: 'no endings unlocked yet.' },
   noSettingsYet: { az: 'burada hələ heç nə yoxdur.', en: 'nothing here yet.' },
+
+  // the tea house and its floors
+  welcome: { az: 'xoş gəldin!', en: 'welcome!' },
+  aboutTheHouse: {
+    az: '404: heç kimin tapa bilmədiyi çayxana. sən isə tapdın. bir mərtəbəyə bas, içəri keç.',
+    en: '404: the tea house nobody can find. but you did. press a floor and step inside.',
+  },
+  floor: { az: 'mərtəbə', en: 'floor' },
+  lessons: { az: 'dərs', en: 'lessons' },
+  startHere: { az: 'buradan başla', en: 'start here' },
+  comingSoon: { az: 'hazırlanır', en: 'coming soon' },
+  ready: { az: 'hazırdır', en: 'ready' },
+  upstairs: { az: 'yuxarı', en: 'up' },
+  downstairs: { az: 'aşağı', en: 'down' },
+  backToTeaHouse: { az: 'çayxanaya qayıt', en: 'back to the tea house' },
+
+  // lesson page
+  skip: { az: 'keç', en: 'skip' },
+  watchAgain: { az: 'bir də bax', en: 'watch again' },
+  nextShot: { az: 'davam', en: 'next' },
+  mainIdea: { az: 'əsas fikir', en: 'the main idea' },
+  stepByStep: { az: 'addım-addım göstər', en: 'show me step by step' },
+  hideSteps: { az: 'addımları gizlət', en: 'hide the steps' },
+  restOfLesson: {
+    az: 'dərsin qalanı hazırlanır. samo hələ yatır.',
+    en: "the rest of the lesson isn't ready yet. samo is still asleep.",
+  },
+  less: { az: 'azalt', en: 'less' },
+  more: { az: 'artır', en: 'more' },
 
   // x-ray
   previousStep: { az: 'əvvəlki addım', en: 'previous step' },
@@ -42,5 +71,4 @@ export const uiText = {
   },
   yourFirstAnswer: { az: 'sənin ilk cavabın', en: 'your first answer' },
   whatCSharpPrints: { az: 'C# nə çap edir', en: 'what C# prints' },
-  backToEpisodes: { az: 'epizodlara qayıt', en: 'back to the episodes' },
 } satisfies Record<string, LocalizedText>

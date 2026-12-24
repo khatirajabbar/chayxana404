@@ -1,6 +1,8 @@
 # chayxana404
 
-A fun website for learning programming. Every topic is an "episode" you read and practise, original characters react while you answer, and every episode ends with a short silly cartoon scene.
+My whole course, SE501 AI Software Engineering, explained lesson by lesson inside a crooked tea house called 404. Original characters act out every idea, and every lesson ends with a reward and a short silly scene.
+
+Learning comes first. The fun carries the explanation and never replaces it.
 
 Read `docs/PLAN.md` before doing anything.
 
@@ -17,29 +19,31 @@ Read `docs/PLAN.md` before doing anything.
 
 ## Rules that never change
 
-1. Lessons are text and code. No videos, no video files, no AI-generated images, no paid services, no API keys.
-2. Characters are drawn in code as SVG and animated in the browser.
-3. Characters react and joke. They never explain programming.
-4. In practice, speaking and the normal quiz, one small character sits in the corner and reacts. It never covers the question, code, answer box or buttons.
-5. Class mode has no characters and no hints.
-6. Finishing an episode always unlocks an ending, whatever the score.
-7. The answer to every code question is calculated by `src/engine`, never typed by hand.
-8. All text exists in Azerbaijani and English. Azerbaijani is the default. Code and C# terms stay in English.
-9. Interface text is typed in lowercase. C# code keeps its real casing. Never use CSS `text-transform`, because it can break the letters i, ı, İ and I.
+1. Text, code and drawings. No videos, no video files, no AI-generated images, no paid services, no API keys.
+2. Characters and scenery are drawn in code as SVG and animated in the browser.
+3. The characters act out the idea, and the text next to them says what it means in real programming words. Always connect the two.
+4. No empty white pages. Every page is a place in the tea house. Text and code sit on light paper cards with strong contrast, and nothing ever covers them, the answer boxes or the buttons.
+5. Class mode has no characters, no hints and no feedback until the end.
+6. Finishing a lesson always gives a reward and an ending, whatever the score.
+7. Never write an output you have not seen. `src/engine` calculates the answer to every C# question it can run. Run every other C# example with `dotnet`, and SQL on PostgreSQL in Docker.
+8. All text exists in Azerbaijani and English. Azerbaijani is the default. Code and technical terms stay in English.
+9. Interface text is typed in lowercase. C# code and names like SQL keep their real casing. Never use CSS `text-transform`, because it can break the letters i, ı, İ and I.
 10. All characters are original. Never use or imitate characters from an anime, film or game. If there are screenshots in this folder, do not open, use or commit them.
 11. No streaks, leaderboards or guilt messages.
+12. Never ask about something the page has not explained yet.
+13. Write original text. If you are not sure about something, tell me instead of writing it.
+14. Everything works on a phone and a laptop, by keyboard, and with reduced motion.
 
 ## Steps
 
 - [x] 1 project setup
 - [x] 2 C# mini engine
 - [x] 3 mistake finder and puzzle generator
-- [ ] 4 lesson screen and the operators episode
-- [ ] 5 characters
-- [ ] 6 practice, speaking, quiz, reactions
-- [ ] 7 endings
+- [ ] 4 the new look and one real lesson (part A, then part B after my yes)
+- [ ] 5 the fun system
+- [ ] 6 endings
+- [ ] 7 write the lessons, one topic at a time (reused for every topic)
 - [ ] 8 sharing and going online
-- [ ] 9 new episode (reused after every lesson)
 
 ## Commands
 

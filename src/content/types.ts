@@ -1,7 +1,25 @@
-// The shapes every episode has to follow. No lessons in here, only types.
+import type { ComponentType } from 'react'
+
+// The shapes the course and its lessons have to follow. No lessons in here, only types.
 
 // Every piece of text a person reads exists in both languages.
 export type LocalizedText = { az: string; en: string }
+
+// The course list: a floor is a module, a floor has topics, and a topic has lessons.
+export type Floor = { number: number; title: LocalizedText; topics: Topic[] }
+export type Topic = { title: LocalizedText; lessons: ListedLesson[] }
+// The id is only there when the lesson is written.
+export type ListedLesson = { id?: string; title: LocalizedText }
+
+// What is on the page of a written lesson.
+export type Lesson = {
+  mainIdea: LocalizedText
+  OpeningScene: ComponentType
+  // The important parts, in order. Each one is a place in the tea house.
+  parts: ComponentType[]
+}
+
+// Everything below belongs to the old episode pages. Step 4 part B removes what is not reused.
 
 // The programming language an episode teaches. Add more here later, for example 'sql'.
 // (The language of the website itself is called "locale", so the two never get mixed up.)

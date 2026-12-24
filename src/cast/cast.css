@@ -1,0 +1,159 @@
+/* The thick dark brown outline that all three characters share. */
+.cast-line {
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* Every moving part turns around a point in its own middle, not around the corner of the drawing. */
+.cast-line g,
+.cast-line path,
+.cast-line ellipse,
+.cast-steam {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cast-mouth-open {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cast-breathe {
+    transform-origin: bottom;
+    animation: cast-breathe 3s ease-in-out infinite;
+  }
+
+  .cast-head {
+    transform-origin: bottom;
+    animation: cast-nod 4.5s ease-in-out infinite;
+  }
+
+  .cast-eyes {
+    animation: cast-blink 5s infinite;
+  }
+
+  .cast-ear {
+    transform-origin: right;
+    animation: cast-twitch 4s infinite;
+  }
+
+  .cast-tail {
+    transform-origin: left bottom;
+    animation: cast-wag 600ms ease-in-out infinite alternate;
+  }
+
+  .cast-bell {
+    transform-origin: top;
+    animation: cast-wag 1.4s ease-in-out infinite alternate;
+  }
+
+  .cast-lid {
+    animation: cast-rattle 3.5s infinite;
+  }
+
+  .cast-steam {
+    animation: cast-steam 2.6s ease-out infinite;
+  }
+
+  .cast-steam-late {
+    animation-delay: 1.3s;
+  }
+
+  .cast-steam-thick {
+    animation: cast-breathe 400ms ease-in-out infinite alternate;
+  }
+
+  /* While talking, the open mouth and the normal one take turns. */
+  .cast-mouth-open {
+    animation: cast-talk 260ms steps(1) infinite;
+  }
+
+  .cast-mouth-rest {
+    animation: cast-talk 260ms steps(1) infinite reverse;
+  }
+}
+
+@keyframes cast-breathe {
+  50% {
+    transform: scaleY(1.02);
+  }
+}
+
+@keyframes cast-nod {
+  50% {
+    transform: translateY(2px) rotate(1.5deg);
+  }
+}
+
+@keyframes cast-blink {
+  0%,
+  94%,
+  100% {
+    transform: none;
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes cast-twitch {
+  0%,
+  88%,
+  100% {
+    transform: none;
+  }
+  91%,
+  97% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes cast-wag {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes cast-rattle {
+  0%,
+  86%,
+  100% {
+    transform: none;
+  }
+  89%,
+  95% {
+    transform: rotate(-3deg);
+  }
+  92%,
+  98% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes cast-steam {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  40% {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes cast-talk {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}

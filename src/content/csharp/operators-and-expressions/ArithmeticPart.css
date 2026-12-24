@@ -1,0 +1,173 @@
+.sugar-cube {
+  transition:
+    transform 450ms ease-in-out,
+    opacity 200ms 350ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sugar-cube {
+    transition: none;
+  }
+}
+
+.sugar-scene {
+  position: relative;
+  align-self: end;
+}
+
+.sugar-scene svg {
+  display: block;
+  width: 100%;
+}
+
+/* noxud's bubble, above his head */
+.sugar-speech {
+  position: absolute;
+  top: 4%;
+  right: 0;
+  z-index: 1;
+  padding: var(--space-1) var(--space-3);
+  border: var(--outline);
+  border-radius: 16px;
+  background: #fff;
+  font-weight: 800;
+}
+
+.sugar-speech::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  right: 80px;
+  border: 10px solid transparent;
+  border-top-color: var(--ink);
+  border-bottom: 0;
+}
+
+.sugar-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-content: start;
+}
+
+/* A note taped to the counter. */
+.sugar-try {
+  grid-column: 1 / -1;
+  padding: var(--space-3) var(--space-4);
+  border: var(--outline);
+  border-radius: 6px;
+  background: var(--paper);
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  transform: rotate(0.5deg);
+}
+
+.sugar-plate {
+  display: grid;
+  justify-items: center;
+  padding: var(--space-3) var(--space-2);
+  border: var(--outline);
+  border-radius: 14px;
+  color: var(--ink);
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.sugar-plate code {
+  font-size: 0.9375rem;
+}
+
+.sugar-plate strong {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+/* The same colour for the same thing: on the plates and in the code. */
+.sugar-divide {
+  background: #a9dfd6;
+}
+
+.sugar-rest {
+  background: #ffd56b;
+}
+
+.sugar-code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.sugar-code pre {
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  font-size: 0.9375rem;
+  line-height: 1.9;
+}
+
+.sugar-code mark {
+  padding: 2px 0;
+  border-radius: 5px;
+  box-shadow: 0 0 0 2px var(--ink);
+  color: inherit;
+}
+
+.sugar-code b {
+  color: var(--color-accent);
+}
+
+/* What Console.WriteLine prints comes out like a receipt, torn off at the bottom. */
+.receipt {
+  position: relative;
+  width: min(100%, 20rem);
+  margin-bottom: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-2);
+  border: 3px solid var(--ink);
+  border-bottom: 0;
+  background: #fff;
+}
+
+.receipt::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  right: -3px;
+  left: -3px;
+  height: 12px;
+  background:
+    linear-gradient(135deg, #fff 0 5px, var(--ink) 5px 8px, transparent 8px) 0 0 / 16px 12px,
+    linear-gradient(225deg, #fff 0 5px, var(--ink) 5px 8px, transparent 8px) 0 0 / 16px 12px;
+}
+
+.receipt p:first-child {
+  color: var(--color-text-soft);
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+.receipt pre {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.receipt-error {
+  display: grid;
+  min-height: 3.5rem;
+  align-content: center;
+  color: #a51d10;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .sugar-code {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .sugar-code pre {
+    font-size: 0.8125rem;
+  }
+}

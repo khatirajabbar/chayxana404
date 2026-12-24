@@ -1,0 +1,244 @@
+.floor-room {
+  position: relative;
+  height: 236px;
+  overflow: hidden;
+  /* the floorboards, also left and right of the drawing */
+  background: linear-gradient(transparent 94%, var(--wall-shade) 94%);
+}
+
+.floor-drawing {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: min(100%, 80rem);
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+.floor-window {
+  position: absolute;
+  top: 30px;
+  left: max(16px, 50% - 37rem);
+  height: 170px;
+}
+
+.floor-sign {
+  position: absolute;
+  top: 60px;
+  left: max(176px, 50% - 27rem);
+  max-width: 330px;
+}
+
+.floor-sign p {
+  font-weight: 800;
+}
+
+.floor-sign h1 {
+  font-size: 1.75rem;
+}
+
+/* The floor of the room is also the way to the stairs. */
+.floor-stairs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-block: var(--outline);
+  background: var(--wood);
+}
+
+.floor-topics {
+  position: relative;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-4) 200px;
+}
+
+.floor-topics section + section {
+  margin-top: var(--space-8);
+}
+
+.floor-topic {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  margin: 0 0 -6px 14px;
+  padding: var(--space-2) var(--space-4);
+  border: var(--outline);
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--yellow);
+  font-size: 1.25rem;
+}
+
+/* The cupboard. All rows are equally tall, so the planks can be painted in the background. */
+.floor-shelf {
+  --row: 160px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-auto-rows: var(--row);
+  margin: 0;
+  padding: 0 8px;
+  border: 5px solid var(--ink);
+  border-radius: 12px;
+  background: repeating-linear-gradient(
+    var(--wood-dark) 0 calc(var(--row) - 20px),
+    var(--ink) 0 calc(var(--row) - 16px),
+    var(--wood-light) 0 calc(var(--row) - 4px),
+    var(--ink) 0 var(--row)
+  );
+  list-style: none;
+}
+
+.floor-shelf li {
+  display: flex;
+  align-items: flex-end;
+  padding: 0 6px 20px;
+}
+
+/* A tea tin with a lid and a paper label. */
+.tin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 92px;
+  padding: 5px 5px 4px;
+  border: 4px solid var(--ink);
+  border-radius: 6px 6px 10px 10px;
+  background: #c9b295;
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+}
+
+.tin::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 4px;
+  right: 4px;
+  height: 12px;
+  border: 4px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: #b39a7c;
+}
+
+.tin-label {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  padding: 3px 4px;
+  border-radius: 5px;
+  background: var(--paper);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.tin small {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.tin-ready {
+  background: var(--yellow);
+}
+
+.tin-ready::before {
+  background: var(--red);
+}
+
+.tin-ready:hover {
+  background: #ffe07a;
+}
+
+.floor-noxud {
+  position: absolute;
+  right: 6%;
+  bottom: 0;
+  width: 170px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tin-ready {
+    animation: tin-hop 3s infinite;
+  }
+}
+
+@keyframes tin-hop {
+  0%,
+  80%,
+  100% {
+    transform: none;
+  }
+  85% {
+    transform: translateY(-10px) rotate(-2deg);
+  }
+  90% {
+    transform: none;
+  }
+  94% {
+    transform: translateY(-4px) rotate(1deg);
+  }
+}
+
+@media (max-width: 700px) {
+  .floor-room {
+    height: 270px;
+  }
+
+  /* The furniture stands under the window and the sign. */
+  .floor-drawing {
+    height: 122px;
+  }
+
+  .floor-window {
+    top: 26px;
+    left: 10px;
+    height: 128px;
+  }
+
+  .floor-sign {
+    top: 40px;
+    right: 14px;
+    left: 132px;
+    max-width: none;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .floor-sign h1 {
+    font-size: 1.25rem;
+  }
+
+  .floor-stairs {
+    flex-wrap: nowrap;
+    gap: var(--space-2);
+  }
+
+  .floor-stairs .button {
+    padding-inline: var(--space-3);
+    white-space: nowrap;
+  }
+
+  .floor-topics {
+    padding-inline: 10px;
+  }
+
+  .floor-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0 4px;
+  }
+}
+
+/* Very narrow phones break the long names into more lines. */
+@media (max-width: 360px) {
+  .floor-shelf {
+    --row: 178px;
+  }
+}

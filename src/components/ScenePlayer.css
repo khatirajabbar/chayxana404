@@ -1,0 +1,103 @@
+/* 600 is the height of the drawing, so one --unit is one step in it. */
+.scene {
+  --scene-height: max(560px, 31.25vw);
+  --unit: calc(var(--scene-height) / 600);
+  position: relative;
+  height: var(--scene-height);
+  overflow: hidden;
+}
+
+.tea-room {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Everybody speaks above the heads, so a bubble never covers a face. */
+.scene-speech {
+  position: absolute;
+  top: calc(98 * var(--unit));
+  left: 50%;
+  width: min(344px, 100% - 28px);
+  transform: translateX(-50%);
+}
+
+.scene-bubble {
+  position: relative;
+  padding: var(--space-2) var(--space-4);
+  border: var(--outline);
+  border-radius: 20px;
+  background: #fff;
+  font-size: 1.1875rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+}
+
+/* The tail points at the speaker. */
+.scene-bubble::before,
+.scene-bubble::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: calc(50% + var(--speaker-x) * var(--unit));
+  border: 13px solid transparent;
+  border-bottom: 0;
+  transform: translateX(-50%);
+}
+
+.scene-bubble::before {
+  border-width: 17px 17px 0;
+  border-top-color: var(--ink);
+}
+
+.scene-bubble::after {
+  margin-top: -5px;
+  border-top-color: #fff;
+}
+
+/* On the front of the counter. */
+.scene-buttons {
+  position: absolute;
+  bottom: calc(18 * var(--unit));
+  left: 50%;
+  display: flex;
+  gap: var(--space-3);
+  transform: translateX(-50%);
+}
+
+.scene-buttons .button {
+  white-space: nowrap;
+}
+
+/* On a wide screen everybody has more space, and the bubble moves with its speaker. */
+@media (min-width: 900px) {
+  .tea-room-left {
+    transform: translateX(-64px);
+  }
+
+  .tea-room-right {
+    transform: translateX(64px);
+  }
+
+  .scene-bubble {
+    left: calc(var(--side) * 64 * var(--unit));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene-bubble {
+    animation: scene-pop 220ms ease-out;
+  }
+}
+
+@keyframes scene-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7) translateY(16px);
+  }
+  70% {
+    transform: scale(1.05);
+  }
+}

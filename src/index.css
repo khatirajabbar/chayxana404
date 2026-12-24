@@ -6,11 +6,11 @@
 
 body {
   margin: 0;
-  background: var(--color-background);
+  background: var(--ink);
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--text-body);
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
 /* Browsers give buttons their own font. This makes them use ours. */
@@ -23,54 +23,128 @@ pre {
   font-family: var(--font-code);
 }
 
-/* A clear outline when you move with the Tab key. */
+/* A clear outline when you move with the Tab key. Dark and light, so it shows on every colour. */
 :focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 2px;
+  outline: 4px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
 }
 
-main {
-  max-width: var(--page-width);
-  margin: 0 auto;
-  padding: var(--space-16) var(--space-4);
+/* Titles are focused by our code when a page opens, so they need no outline. */
+h1:focus {
+  outline: none;
+  box-shadow: none;
 }
 
-h1 {
-  margin: 0 0 var(--space-2);
-  font-size: var(--text-title);
-  font-weight: 600;
-}
-
+h1,
+h2,
+h3,
 p {
   margin: 0;
-  color: var(--color-text-soft);
 }
 
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* The whole page. The sky colour is behind everything. */
+.site {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: var(--sky);
+}
+
+.site > main {
+  flex: 1;
+}
+
+/* A chunky button that goes down when you press it. */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 var(--space-4);
-  border: 1px solid var(--color-accent);
-  border-radius: 8px;
-  background: var(--color-background);
-  color: var(--color-accent);
+  gap: var(--space-2);
+  min-width: 48px;
+  min-height: 48px;
+  padding: var(--space-2) var(--space-4);
+  border: var(--outline);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 0 5px 0 var(--ink);
+  color: var(--ink);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
 }
 
+.button:hover {
+  background: #ffe9b8;
+}
+
 /* The one button that takes you further. */
-.button-main {
-  background: var(--color-accent);
-  color: var(--color-background);
+.button-main,
+.button-main:hover {
+  background: var(--yellow);
+}
+
+.button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.button:focus-visible {
+  box-shadow:
+    0 0 0 3px #fff,
+    0 5px 0 3px var(--ink);
 }
 
 .button:disabled,
 .button[aria-disabled='true'] {
-  border-color: var(--color-line);
-  background: var(--color-background);
-  color: var(--color-text-soft);
+  background: #e9dcc0;
+  color: #8a6d5c;
   cursor: default;
+}
+
+/* A sheet of paper, for everything you have to read. */
+.paper {
+  padding: var(--space-6);
+  border: var(--outline);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 6px 0 rgb(58 29 18 / 0.35);
+}
+
+/* A wooden sign that hangs on two ropes. */
+.hanging-sign {
+  position: relative;
+  padding: var(--space-3) var(--space-6);
+  border: var(--outline);
+  border-radius: 14px;
+  background: var(--wood-light);
+  box-shadow: 0 5px 0 var(--ink);
+  text-align: center;
+}
+
+.hanging-sign::before,
+.hanging-sign::after {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  width: 6px;
+  height: 200px;
+  background: var(--ink);
+}
+
+.hanging-sign::before {
+  left: 14%;
+}
+
+.hanging-sign::after {
+  right: 14%;
 }

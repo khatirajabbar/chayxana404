@@ -19,13 +19,12 @@ afterEach(() => {
 
 function openEpisode() {
   render(
-    <MemoryRouter initialEntries={['/']}>
+    <MemoryRouter initialEntries={['/episode/operators']}>
       <LocaleProvider>
         <App />
       </LocaleProvider>
     </MemoryRouter>,
   )
-  fireEvent.click(screen.getByRole('link', { name: 'operatorlar' }))
 }
 
 const pageTitle = () => screen.getByRole('heading', { level: 1 }).textContent
@@ -59,8 +58,8 @@ test.each<Locale>(['az', 'en'])('the whole way from the cold open to the end, in
   const cells = screen.getAllByRole('cell').map((cell) => cell.textContent)
   expect(cells).toEqual(['5', '6', '15', '15'])
 
-  fireEvent.click(screen.getByRole('link', { name: uiText.backToEpisodes[locale] }))
-  expect(pageTitle()).toBe(uiText.episodes[locale])
+  fireEvent.click(screen.getByRole('link', { name: uiText.backToTeaHouse[locale] }))
+  expect(pageTitle()).toBe(uiText.welcome[locale])
 })
 
 test('the cold open needs an answer for every line', () => {

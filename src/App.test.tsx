@@ -32,29 +32,31 @@ function pageTitle() {
 
 test('starts in azerbaijani', () => {
   openSite('/')
-  expect(pageTitle()).toBe('epizodlar')
+  expect(pageTitle()).toBe('xoş gəldin!')
   expect(document.documentElement.lang).toBe('az')
 })
 
 test('switches to english and remembers it', () => {
   openSite('/')
   fireEvent.click(screen.getByRole('button', { name: 'en' }))
-  expect(pageTitle()).toBe('episodes')
+  expect(pageTitle()).toBe('welcome!')
   expect(document.documentElement.lang).toBe('en')
 
   // Close the site and open it again.
   cleanup()
   openSite('/')
-  expect(pageTitle()).toBe('episodes')
+  expect(pageTitle()).toBe('welcome!')
 })
 
 test.each([
-  ['/', 'epizodlar'],
-  ['/episode/operators', 'bu kod nə çap edir?'],
-  ['/episode/no-such-episode', 'epizod'],
+  ['/', 'xoş gəldin!'],
+  ['/floor/2', 'proqram arxitekturası'],
+  ['/floor/8', 'xoş gəldin!'],
+  ['/lesson/operators-and-expressions', 'operatorlar və ifadələr'],
+  ['/lesson/no-such-lesson', 'xoş gəldin!'],
   ['/gallery', 'qalereya'],
   ['/settings', 'ayarlar'],
-  ['/no-such-page', 'epizodlar'],
+  ['/no-such-page', 'xoş gəldin!'],
 ])('%s opens the page "%s"', (address, title) => {
   openSite(address)
   expect(pageTitle()).toBe(title)

@@ -1,26 +1,41 @@
-# Step 4: lesson screen and the operators episode
+# Step 4: the new look and one real lesson
 
-## X-ray component
+## Part A
 
-Shows code with next and back buttons and arrow keys. The current line is marked and the exact part being evaluated is highlighted. Each variable is a box; when it changes, the old value fades out and the new one comes in. A handed-over value appears above that part of the expression. Printed lines go in a small output area. All data comes from the engine trace.
+1. **Home page:** the crooked tea house with all seven floors, and every lesson from the plan. Click a floor and you see its topics and lessons. Lessons that are not written yet say "hazırlanır" / "coming soon".
+2. **Characters:** draw lalə, noxud and samo as React SVG components in `src/cast`. Their descriptions are in the plan.
+   - Simple rounded shapes, big heads, small bodies, thick dark brown outlines, flat colours with one shadow tone. Do not base any of them on an existing character.
+   - Moods, a mouth that can talk, and a small idle movement that is off with reduced motion.
+   - samo's steam shows his mood: thin when calm, thick when annoyed.
+3. **One lesson, only the beginning:** the opening scene and the first important part of "Operators and Expressions".
 
-## Cold open
+Take screenshots, look at them critically and improve them. If a page still looks like a normal document with a character added, it is not finished.
 
-Show program C from `step-2.md` and ask what it prints. Take the answer and go to the lesson without saying if it was right. After the lesson, show it again with the first answer next to the correct one.
+**Then stop and show me.** I have to like it before you continue.
 
-## Lesson cards
+## Part B, after my yes
 
-Text to read, one idea each, at most 50 words per language, each with an X-ray.
+Finish the "Operators and Expressions" lesson, all eight parts of the page.
 
-1. arithmetic: `+ - * / %`, and why `10 / 4` is 2
-2. assignment: `=` and `+= -= *= /= %=`
-3. `++` and `--`: changing the variable and handing over a value are two different things
-4. comparison: `==` is not `=`, and the result is a `bool`
-5. logical: `&&` `||` `!`, and when the right side is skipped
-6. precedence: what happens first, and why parentheses help
+- Reuse the good explanations from the six old cards in `src/content/csharp/operators.ts`.
+- Remove the cold open and the old episode pages.
+- The mini-game and the ending are simple first versions here. Steps 5 and 6 build the rest.
 
-The engine does not support `double`. If a card mentions `10.0 / 4`, show it as plain text.
+Before building the mini-game and the quiz, add two wrong beliefs to `src/engine`, with tests:
 
-Write original explanations and examples, not copies from other websites. The Azerbaijani should sound like a friend explaining, not like a translation.
+- `&&` is true when only one side is true
+- `&&` and `||` always run the right side
 
-**Done when:** I can go through the cold open and all six cards in both languages. End with a list of every Azerbaijani sentence so I can check it.
+Also add a `logical` puzzle topic to the generator, so these two beliefs are used. Its puzzles have lines like `bool c = a > 3 && b++ < 5;`.
+
+- Always print the `bool` and the variable that has `++` or `--` on the right side, so guessing `True` or `False` is not enough.
+- In some puzzles the right side runs, in others it is skipped.
+- Compare the generated puzzles with real C#, like in step 3.
+
+The quiz has 8 questions and every answer gets a short explanation. Wrong options are answers that a real wrong belief produces.
+
+- If the only difference is `true`/`True` or `false`/`False`, count the answer as correct and show a short note that C# prints a capital letter.
+- When several beliefs match, show at most two, the ones closest to the puzzle's topic first, then offer the X-ray.
+- Any answer that is typed by hand in the text, like `10 / 4`, `2 + 3 * 4` or `a = a++`, gets a test that compares it with `src/engine`.
+
+**Done when:** I can study the whole lesson in both languages, from the opening scene to the reward. End with the Azerbaijani sentences for me to check.

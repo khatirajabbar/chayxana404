@@ -1,0 +1,207 @@
+/* The colours of the sky and the sea change with the time of day. App.tsx sets data-time. */
+[data-time='morning'] {
+  --sky: #ffd3a5;
+  --sea: #5fb3b3;
+  --cloud: #fff3e0;
+  --far: #e9a583;
+  --sand: #ecc88a;
+}
+
+[data-time='day'] {
+  --sky: #9adcf0;
+  --sea: #3a9fb5;
+  --cloud: #ffffff;
+  --far: #7fbfd6;
+  --sand: #f0cf8e;
+}
+
+[data-time='evening'] {
+  --sky: #f59a6b;
+  --sea: #7a5c95;
+  --cloud: #ffd0a8;
+  --far: #c86a66;
+  --sand: #d9a26a;
+}
+
+[data-time='night'] {
+  --sky: #2b3a67;
+  --sea: #1f5673;
+  --cloud: #8794bf;
+  --far: #1e2a4f;
+  --sand: #8f7a62;
+}
+
+/* Every floor has its own colours. */
+[data-floor='1'] {
+  --wall: #f3a558;
+  --wall-shade: #c9742f;
+}
+
+[data-floor='2'] {
+  --wall: #45aaa3;
+  --wall-shade: #277d79;
+}
+
+[data-floor='3'] {
+  --wall: #f2c84b;
+  --wall-shade: #c8952a;
+}
+
+[data-floor='4'] {
+  --wall: #6aa5dc;
+  --wall-shade: #3d73ad;
+}
+
+[data-floor='5'] {
+  --wall: #e2715a;
+  --wall-shade: #b04835;
+}
+
+[data-floor='6'] {
+  --wall: #9b6bb5;
+  --wall-shade: #6f4489;
+}
+
+[data-floor='7'] {
+  --wall: #f29bab;
+  --wall-shade: #c8657a;
+}
+
+/* Striped wallpaper. */
+.wallpaper {
+  background-color: var(--wall);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0.13) 0 28px,
+    transparent 28px 56px
+  );
+}
+
+.scenery-line {
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.scenery-line-thin {
+  stroke-width: 3.5;
+}
+
+.scenery-text {
+  fill: var(--ink);
+  stroke: none;
+  font-family: var(--font-code);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scenery-cloud,
+  .scenery-curtain,
+  .scenery-pump,
+  .scenery-tree,
+  .scenery-spider,
+  .scenery-rain,
+  .scenery-waves {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: scenery-drift 14s ease-in-out infinite alternate;
+  }
+
+  .scenery-waves {
+    animation-duration: 3s;
+  }
+
+  .scenery-curtain {
+    transform-origin: top left;
+    animation: scenery-flutter 3s ease-in-out infinite alternate;
+  }
+
+  .scenery-hanging {
+    transform-box: fill-box;
+    transform-origin: top;
+    animation: scenery-swing 3.6s ease-in-out infinite alternate;
+  }
+
+  .scenery-pump {
+    animation: scenery-pump 3.4s ease-in-out infinite alternate;
+  }
+
+  .scenery-tree {
+    transform-origin: bottom right;
+    animation: scenery-flutter 2.4s ease-in-out infinite alternate;
+  }
+
+  .scenery-spider {
+    animation: scenery-bob 2.6s ease-in-out infinite alternate;
+  }
+
+  .scenery-rain {
+    animation: scenery-rain 500ms linear infinite;
+  }
+
+  .scenery-lamp-light,
+  .roof-flicker {
+    animation: scenery-flicker 6s infinite;
+  }
+}
+
+@keyframes scenery-drift {
+  to {
+    transform: translateX(-34px);
+  }
+}
+
+@keyframes scenery-flutter {
+  to {
+    transform: skewX(-7deg);
+  }
+}
+
+@keyframes scenery-swing {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes scenery-pump {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes scenery-bob {
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes scenery-rain {
+  from {
+    transform: translate(6px, -18px);
+  }
+  to {
+    transform: translate(-3px, 9px);
+  }
+}
+
+@keyframes scenery-flicker {
+  0%,
+  72%,
+  78%,
+  84%,
+  100% {
+    opacity: 1;
+  }
+  75%,
+  81% {
+    opacity: 0.3;
+  }
+}

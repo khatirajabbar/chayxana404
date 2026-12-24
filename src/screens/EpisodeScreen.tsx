@@ -17,7 +17,7 @@ export function EpisodeScreen() {
 
   if (!episode) {
     return (
-      <main>
+      <main className="episode">
         <h1>{uiText.episode[locale]}</h1>
         <p>{uiText.episodeNotReady[locale]}</p>
       </main>

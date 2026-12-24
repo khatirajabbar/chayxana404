@@ -1,0 +1,176 @@
+.lesson {
+  /* Long code can never make the page wider than the screen. */
+  min-width: 0;
+}
+
+.lesson-opening {
+  position: relative;
+}
+
+.lesson-sign {
+  position: absolute;
+  z-index: 2;
+  top: 30px;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 28px);
+  padding: var(--space-2) var(--space-6);
+  transform: translateX(-50%);
+}
+
+.lesson-sign h1 {
+  font-size: 1.375rem;
+}
+
+/* ---- the main idea, on the front of the counter ---- */
+
+.lesson-idea {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-8) var(--space-4) var(--space-8);
+  border-bottom: 5px solid var(--ink);
+  background: var(--wood-dark);
+}
+
+.lesson-idea .paper {
+  max-width: 50rem;
+  margin: 0 auto;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.lesson-idea h2 {
+  width: fit-content;
+  margin: calc(-1 * var(--space-6) - 20px) auto var(--space-3);
+  padding: var(--space-1) var(--space-4);
+  border: var(--outline);
+  border-radius: 12px;
+  background: var(--yellow);
+  font-size: 1.125rem;
+}
+
+.lesson-idea p {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* ---- one part: a wall with a sheet of paper, and a counter to try things on ---- */
+
+.part-wall,
+.part-counter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-4) 0;
+}
+
+/* The counter goes across the whole window, but what lies on it stays in the middle. */
+.part-counter {
+  position: relative;
+  padding-block: 3.25rem var(--space-8);
+}
+
+.part {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.part-counter::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -100vw;
+  border-top: 5px solid var(--ink);
+  background: linear-gradient(var(--wood-light) 0 18px, var(--ink) 18px 23px, var(--wood) 23px);
+}
+
+.part-text {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  align-self: start;
+  padding-top: 2.25rem;
+}
+
+/* The nail that holds the paper. */
+.part-text::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.part-text h2 {
+  font-size: var(--text-title);
+}
+
+.part-text code {
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: #ffe2a3;
+  font-size: 0.95em;
+  font-weight: 700;
+  /* Keeps `11 / 4` together on one line. */
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .part-xray {
+    padding: var(--space-3);
+  }
+}
+
+/* ---- the part that is not written yet ---- */
+
+.lesson-rest {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-4) var(--space-16);
+  border-top: 5px solid var(--ink);
+  background: #33294a;
+}
+
+.lesson-rest svg {
+  height: 220px;
+}
+
+.lesson-rest .paper {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  .part-wall,
+  .part-counter {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .part-text {
+    margin-bottom: var(--space-8);
+    transform: rotate(-0.6deg);
+  }
+
+  /* The buttons lie right under the drawing they change. */
+  .sugar-controls {
+    order: 1;
+  }
+
+  .part-xray {
+    order: 2;
+    grid-column: 1 / -1;
+  }
+}

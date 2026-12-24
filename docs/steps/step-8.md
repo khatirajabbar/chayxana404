@@ -5,7 +5,7 @@
 3. **Strings in the engine:** first add string support to the engine: text in quotes, string variables, and joining with `+`, including text + `int` and text + `bool`. Tests first, compared with real C#.
 4. **Paste from class:** paste C# code, get an X-ray and a "what does it print" question. If a line is not supported, show which one and why.
 5. **Backup:** export progress to a file and import it on another device. Check the file before using it.
-6. **Check everything:** 375px and 1280px, keyboard only, both languages. Fix what breaks.
+6. **Check everything:** 375px and 1280px, keyboard only, reduced motion, both languages. Fix what breaks.
 7. **README:** what it is, screenshots, how to run it, how the mistake finder works.
 8. **Online:** GitHub Actions that run the tests and deploy to GitHub Pages. Page links must still work after a refresh.
 

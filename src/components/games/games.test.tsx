@@ -38,7 +38,7 @@ test('bug: a line without the bug says so, the right one ends the game', () => {
   const example = { language: 'csharp', code: 'int a = 1;\nint b = "2";' } as const
   play({ kind: 'bug', task: both('tap'), example, bugLine: 2, explanation: both('izah'), fixed: example })
   press(/int a/)
-  expect(screen.getByText(/1\. sətirdə problem yoxdur/)).toBeDefined()
+  expect(screen.getByText(/^1 nömrəli sətirdə problem yoxdur/)).toBeDefined()
   press(/int b/)
   expect(onDone).toHaveBeenCalledOnce()
 })

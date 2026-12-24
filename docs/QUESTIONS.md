@@ -9,3 +9,5 @@ Each one has the question, what I chose, and why. Newest at the bottom.
 5. **What if a lesson's code can't run in the engine?** The output is typed in the lesson, and `npm run check:examples` runs the code for real and compares.
 6. **What happens when the tea gets cold in "serve the customer"?** Nothing bad: samo pours a new glass. With reduced motion the tea never gets cold.
 7. **Class mode of the course quizzes:** 15 questions in 15 minutes, only from lessons that are ready.
+8. **"Meeting" in the title "meeting, email and PC setups":** the lesson has no part about it, because I do not know what you did in class there. The title stays as it is in your list. Tell me what belongs there, or we shorten the title.
+9. **Which word for the net?** "web", like in the course titles, and not "veb".

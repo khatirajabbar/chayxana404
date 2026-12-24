@@ -119,7 +119,7 @@ export const uiText = {
   greenLinesFit: { az: 'yaşıl sətirlər yerindədir. qalanları dəyiş.', en: 'the green lines are in the right place. move the others.' },
   lineUp: { az: 'yuxarı apar', en: 'move up' },
   lineDown: { az: 'aşağı apar', en: 'move down' },
-  lineIsFine: { az: 'sətirdə problem yoxdur. başqasına bax.', en: 'is fine. look at another line.' },
+  lineIsFine: { az: '{line} nömrəli sətirdə problem yoxdur. başqasına bax.', en: 'line {line} is fine. look at another line.' },
   chooseLeft: { az: 'əvvəlcə soldan birini seç.', en: 'choose one on the left first.' },
   chooseRight: { az: 'indi sağdan ona uyğun olanı tap.', en: 'now find the one on the right that belongs to it.' },
   notAPair: { az: 'bu ikisi cüt deyil. sağdan başqasını yoxla.', en: "these two don't belong together. try another one on the right." },

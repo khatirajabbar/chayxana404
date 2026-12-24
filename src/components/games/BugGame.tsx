@@ -44,7 +44,7 @@ export function BugGame({ game, onDone }: GameProps<Extract<Game, { kind: 'bug' 
       </ol>
       <p className="game-hint" role="status">
         {isDone && <TextWithCode text={game.explanation[locale]} />}
-        {chosen !== undefined && !isDone && `${chosen}. ${uiText.lineIsFine[locale]}`}
+        {chosen !== undefined && !isDone && uiText.lineIsFine[locale].replace('{line}', String(chosen))}
       </p>
       {isDone && <ExampleCard example={game.fixed} />}
     </div>

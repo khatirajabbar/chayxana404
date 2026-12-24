@@ -13,6 +13,12 @@ Before building practice, add two wrong beliefs to `src/engine`, with tests:
 - `&&` is true when only one side is true
 - `&&` and `||` always run the right side
 
+Also add a `logical` puzzle topic to the generator, so these two beliefs are used. Its puzzles have lines like `bool c = a > 3 && b++ < 5;`.
+
+- Always print the `bool` and the variable that has `++` or `--` on the right side, so guessing `True` or `False` is not enough.
+- In some puzzles the right side runs, in others it is skipped.
+- Compare the generated puzzles with real C#, like in step 3.
+
 Five generated puzzles that get harder. One box per printed line. Correct: move on. Wrong: show the likely mistake, open the X-ray at that step, then give a new puzzle on the same idea.
 
 - If the only difference is `true`/`True` or `false`/`False`, count the answer as correct and show a short note that C# prints a capital letter.

@@ -235,7 +235,7 @@ const breakpoints: Part = {
   title: { az: 'breakpoint: zamanı dayandır', en: 'the breakpoint: stop the time' },
   paragraphs: [
     {
-      az: 'debugger proqramı dayandırıb içinə baxmağa imkan verən alətdir, Visual Studio-da hazır var, VS Code-da isə əvvəlcə C# Dev Kit extension-ını qurmaq lazımdır. sətrin nömrəsindən solda kliklə, ya da `F9` bas: qırmızı nöqtə yaranır. bu, breakpoint-dir.',
+      az: 'debugger proqramı dayandırıb içinə baxmağa imkan verən alətdir, Visual Studio-da hazır var, VS Code-da isə əvvəlcə C# Dev Kit extension-ını quraşdırmaq lazımdır. sətrin nömrəsindən solda kliklə, ya da `F9` bas: qırmızı nöqtə yaranır. bu, breakpoint-dir.',
       en: 'a debugger is a tool that can pause a program and let you look inside. Visual Studio has one built in. in VS Code, install the C# Dev Kit extension first. click to the left of a line number, or press `F9`: a red dot appears. that is a breakpoint.',
     },
     {

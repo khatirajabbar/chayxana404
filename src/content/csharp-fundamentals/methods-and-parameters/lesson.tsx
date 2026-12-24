@@ -248,7 +248,7 @@ const copies: Part = {
       example: csharp('bool ok = int.TryParse("7", out int age);\nConsole.WriteLine(ok);\nConsole.WriteLine(age);', 'True\n7'),
       meaning: {
         az: '`int.TryParse` mətni ədədə çevirməyə çalışır. alınıb-alınmadığını `return` ilə deyir, ədədin özünü `out` ilə verir. mətn ədəd deyilsə, `int.Parse` proqramı dayandırır, bu isə yox. `int age` yazılışı dəyişəni elə çağırışın içində yaradır, sonra onu adi dəyişən kimi oxuyursan.',
-        en: '`int.TryParse` tries to turn text into a number. it returns whether that worked, and gives you the number through `out`. when the text is no number, `int.Parse` stops the program, and this one does not. writing `int age` there creates the variable right in the call, and afterwards you read it like any other.',
+        en: '`int.TryParse` tries to turn text into a number. it returns whether that worked, and gives you the number through `out`. when the text is no number, `int.Parse` stops the program, and this one does not. writing `out int age` creates the variable right in the call, and afterwards you read it like any other.',
       },
       Picture: TwoAnswers,
     },
@@ -276,7 +276,7 @@ const defaults: Part = {
       en: 'a parameter can have a default value: `int glasses = 1`. when you leave it out of the call, C# takes 1. such a parameter is called optional, and it stands after the required ones.',
     },
     {
-      az: 'argumentin qabağında parametrin adını da yaza bilərsən: `glasses: 3`. onda kodu oxuyan 3-ün nə olduğunu görür, hamısını adı ilə yazanda isə sıranın əhəmiyyəti qalmır. adla yazanda aradakı optional parametri ötürmək də olar: o, hazır dəyərini alır.',
+      az: 'argumentin qabağında parametrin adını da yaza bilərsən: `glasses: 3`. onda kodu oxuyan 3-ün nə olduğunu görür, hamısını adı ilə yazanda isə sıranın əhəmiyyəti qalmır. adla yazanda aradakı optional parametri yazmamaq da olar: o, hazır dəyərini alır.',
       en: 'you can also put the name of the parameter in front of an argument: `glasses: 3`. then the reader sees what the 3 stands for, and when all of them have names, the order does not matter. with a name you can also skip an optional parameter in the middle: it takes its default.',
     },
   ],

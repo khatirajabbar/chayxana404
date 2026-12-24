@@ -223,8 +223,8 @@ const precedence: Part = {
       en: "C# doesn't simply go from left to right. the order is: `++` `--` `!`, then `*` `/` `%`, then `+` `-`, then comparisons, then `&&`, then `||`, and `=` at the very end.",
     },
     {
-      az: 'eyni gücdə olanlar soldan sağa gedir. mötərizə isə hamısını qabaqlayır. növbəni xatırlamırsan? mötərizə qoy, kodu oxumaq da asanlaşar.',
-      en: "operators of the same strength go from left to right. parentheses jump ahead of all of them. can't remember the order? use parentheses, it's easier to read too.",
+      az: 'eyni gücdə olanlar soldan sağa gedir. `=` isə sağdan sola gedir: `a = b = 3` əvvəl `b`-yə, sonra `a`-ya 3 qoyur. mötərizə hamısını qabaqlayır. növbəni xatırlamırsan? mötərizə qoy, kodu oxumaq da asanlaşar.',
+      en: "operators of the same strength go from left to right. but `=` goes from right to left: `a = b = 3` puts 3 into `b` first, and then into `a`. parentheses jump ahead of all of them. can't remember the order? use parentheses, it's easier to read too.",
     },
   ],
   who: 'samo',

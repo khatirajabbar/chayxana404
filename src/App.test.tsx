@@ -77,6 +77,8 @@ test.each([
   ['/no-such-page', 'xoş gəldin!'],
 ])('%s opens the page "%s"', async (address, title) => {
   await openSite(address)
+  // The course quiz downloads many lessons, so wait until there is a title.
+  await screen.findByRole('heading', { level: 1 })
   expect(pageTitle()).toBe(title)
 })
 

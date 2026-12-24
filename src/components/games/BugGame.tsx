@@ -5,6 +5,7 @@ import { uiText } from '../../uiText'
 import { ExampleCard } from '../ExampleCard'
 import { TextWithCode } from '../TextWithCode'
 import type { GameProps } from './MiniGame'
+import { CodeLine } from './CodeLine'
 
 // Every line of the code is a button. One of them has the bug.
 export function BugGame({ game, onDone }: GameProps<Extract<Game, { kind: 'bug' }>>) {
@@ -35,7 +36,7 @@ export function BugGame({ game, onDone }: GameProps<Extract<Game, { kind: 'bug' 
                 onClick={() => choose(line)}
               >
                 <span className="game-line-number">{line}</span>
-                <code>{text}</code>
+                <CodeLine line={text} />
               </button>
             </li>
           )

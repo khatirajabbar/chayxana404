@@ -5,6 +5,7 @@ import { useLocale } from '../../locale'
 import { uiText } from '../../uiText'
 import { TextWithCode } from '../TextWithCode'
 import type { GameProps } from './MiniGame'
+import { CodeLine } from './CodeLine'
 
 // A random order that is never the right one from the start.
 export function mixLines(lines: string[], seed: number): string[] {
@@ -48,7 +49,7 @@ export function OrderGame({ game, seed, onDone }: GameProps<Extract<Game, { kind
             <span className="game-line-number">
               {isChecked && isRight(index) ? <span aria-label={uiText.right[locale]}>✓</span> : index + 1}
             </span>
-            <code>{line}</code>
+            <CodeLine line={line} />
             <button
               type="button"
               className="button"

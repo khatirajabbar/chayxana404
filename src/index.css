@@ -23,6 +23,11 @@ pre {
   font-family: var(--font-code);
 }
 
+/* A long piece of code in a sentence may break, so it stays on its card. */
+:not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
 /* A clear outline when you move with the Tab key. Dark and light, so it shows on every colour. */
 :focus-visible {
   outline: 4px solid var(--ink);

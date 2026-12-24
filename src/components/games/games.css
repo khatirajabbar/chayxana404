@@ -185,7 +185,7 @@ button.game-line-right:hover {
 /* The two arrows leave little space for the code on a phone. */
 @media (max-width: 480px) {
   .game-line code {
-    padding: 0;
+    padding-block: 0;
     background: none;
     font-size: 0.8125rem;
   }

@@ -14,9 +14,9 @@ export const lastSugar: Ending = {
       Picture: () => (
         <>
           <Backdrop color="#ffd95e" table={table} />
-          <Actor name="lale" x={330} y={760} height={560} mood="calm" />
-          <Actor name="samo" x={1290} y={760} height={430} mood="calm" flip />
-          <Actor name="noxud" x={960} y={760} height={280} mood="calm" flip />
+          <Actor name="lale" x={330} y={760} scale={1.6} mood="calm" />
+          <Actor name="samo" x={1290} y={760} scale={1.6} mood="calm" flip />
+          <Actor name="noxud" x={960} y={760} scale={1.6} mood="calm" flip />
           <Plate x={680} y={790}>
             <SugarCube />
           </Plate>
@@ -24,7 +24,7 @@ export const lastSugar: Ending = {
       ),
       // The picture slowly comes closer. Nobody says anything.
       animate: (timeline, select) =>
-        timeline.fromTo(select('.shot'), { scale: 1 }, { scale: 1.08, duration: 3, ease: 'none' }),
+        timeline.fromTo(select('.shot'), { scale: 1, svgOrigin: '800 600' }, { scale: 1.08, svgOrigin: '800 600', duration: 3, ease: 'none' }),
     },
     {
       seconds: 1.8,
@@ -32,7 +32,7 @@ export const lastSugar: Ending = {
       Picture: () => (
         <>
           <Backdrop color="#8fd3c8" table={table} />
-          <Actor name="noxud" x={860} y={770} height={560} mood="happy" talking className="noxud" />
+          <Actor name="noxud" x={860} y={770} scale={3.3} mood="happy" talking className="noxud" />
           <Plate x={360} y={800}>
             <SugarCube />
           </Plate>
@@ -46,7 +46,7 @@ export const lastSugar: Ending = {
       Picture: () => (
         <>
           <Backdrop color="#f6a6b2" />
-          <Actor name="noxud" x={800} y={1000} height={960} mood="smug" fullCheeks className="noxud" />
+          <Actor name="noxud" x={800} y={1000} scale={5.6} mood="smug" fullCheeks className="noxud" />
         </>
       ),
       // Slow chewing, without looking away.
@@ -62,9 +62,9 @@ export const lastSugar: Ending = {
       Picture: () => (
         <>
           <Backdrop color="#ffd95e" table={table} />
-          <Actor name="lale" x={330} y={760} height={560} mood="shocked" />
-          <Actor name="samo" x={1290} y={760} height={430} mood="shocked" flip />
-          <Actor name="noxud" x={960} y={760} height={280} mood="smug" flip />
+          <Actor name="lale" x={330} y={760} scale={1.6} mood="shocked" />
+          <Actor name="samo" x={1290} y={760} scale={1.6} mood="shocked" flip />
+          <Actor name="noxud" x={960} y={760} scale={1.6} mood="smug" flip />
           <Plate x={680} y={790} />
         </>
       ),
@@ -74,7 +74,7 @@ export const lastSugar: Ending = {
       Picture: () => (
         <>
           <Backdrop color="#d8432f" />
-          <Actor name="samo" x={800} y={860} height={760} mood="furious" className="samo" />
+          <Actor name="samo" x={800} y={860} scale={2.5} mood="furious" className="samo" />
           {/* Without movement the steam would hide the picture, so it starts out invisible. */}
           <g opacity="0" className="steam">
             <SteamClouds />

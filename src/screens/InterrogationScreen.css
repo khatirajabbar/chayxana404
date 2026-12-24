@@ -21,7 +21,9 @@
 }
 
 .interrogation-start > svg {
-  height: 230px;
+  height: 270px;
+  /* The lamp shines on him. */
+  background: radial-gradient(closest-side, rgb(255 226 163 / 0.55), transparent);
 }
 
 .interrogation-start .paper {

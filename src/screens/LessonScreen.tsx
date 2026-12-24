@@ -8,7 +8,7 @@ import { PartSection } from '../components/PartSection'
 import { Quiz } from '../components/Quiz'
 import { SceneView } from '../components/SceneView'
 import { TextWithCode } from '../components/TextWithCode'
-import { findLesson } from '../content/course'
+import { findLesson, findTopic } from '../content/course'
 import { loadLesson, loadQuestions } from '../content/loadLesson'
 import type { Lesson } from '../content/types'
 import { useLocale } from '../locale'
@@ -23,6 +23,15 @@ export function LessonScreen() {
   if (!found) return <Navigate to="/" replace />
   // A new key for every lesson, so nothing of the last one stays.
   return <LessonPage key={lessonId} lessonId={lessonId!} {...found} />
+}
+
+// Only on the dev server: /preview/csharp-fundamentals/enums opens a lesson that is written but
+// not in the course list yet, so it can be checked first.
+export function PreviewScreen() {
+  const { topicId, lessonId } = useParams()
+  const found = findTopic(topicId)
+  if (!found || !lessonId) return <Navigate to="/" replace />
+  return <LessonPage key={lessonId} lessonId={lessonId} {...found} lesson={{ title: { az: lessonId, en: lessonId } }} />
 }
 
 type LessonPageProps = { lessonId: string } & NonNullable<ReturnType<typeof findLesson>>

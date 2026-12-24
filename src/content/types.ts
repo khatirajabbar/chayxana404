@@ -23,7 +23,8 @@ export type Example = {
   language: Language
   code: string
   // 'engine': src/engine calculates it. A text: copied from a real run, and `npm run check:examples`
-  // runs the code again to make sure. Nothing: the code is only a piece, or prints nothing.
+  // runs the code again to make sure. An empty
+  // text: the code runs and prints nothing. Without prints, the code is only a piece.
   prints?: 'engine' | string
   // Things the code needs before it runs, for example the tables of a SQL query. Not shown.
   setup?: string

@@ -10,7 +10,7 @@ import { FloorScreen } from './screens/FloorScreen'
 import { GalleryScreen } from './screens/GalleryScreen'
 import { HomeScreen } from './screens/HomeScreen'
 import { InterrogationScreen } from './screens/InterrogationScreen'
-import { LessonScreen } from './screens/LessonScreen'
+import { LessonScreen, PreviewScreen } from './screens/LessonScreen'
 import { LoadingScreen } from './screens/LoadingScreen'
 import { RewardScreen } from './screens/RewardScreen'
 import { RoomScreen } from './screens/RoomScreen'
@@ -38,6 +38,7 @@ export function App() {
         <Route path="/room" element={<RoomScreen />} />
         <Route path="/ending" element={<EndingScreen />} />
         <Route path="/ending/:endingId" element={<EndingScreen />} />
+        {import.meta.env.DEV && <Route path="/preview/:topicId/:lessonId" element={<PreviewScreen />} />}
         <Route path="/gallery" element={<GalleryScreen />} />
         <Route path="/settings" element={<SettingsScreen />} />
         {/* Any other address goes back to the tea house. */}

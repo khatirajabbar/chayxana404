@@ -9,7 +9,7 @@ export type Answer = number | string[]
 
 // What an example prints, one text per line. An empty list if it prints nothing.
 export function outputOf(example: Example): string[] {
-  if (example.prints === undefined) return []
+  if (!example.prints) return []
   return example.prints === 'engine' ? runCode(example.code).output : example.prints.split('\n')
 }
 

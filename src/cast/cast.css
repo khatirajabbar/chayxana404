@@ -1,33 +1,38 @@
-/* The thick dark brown outline that all three characters share. */
-.cast-line {
-  stroke: var(--ink);
-  stroke-width: 5;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
+/* The small movements of all characters.
+   transform-box belongs only on the parts that move: on every <g> it would pull the drawings apart. */
 
-/* Every moving part turns around a point in its own middle, not around the corner of the drawing. */
-.cast-line g,
-.cast-line path,
-.cast-line ellipse,
-.cast-steam {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
+/* The open mouth waits until its character talks. With reduced motion it never shows. */
 .cast-mouth-open {
   opacity: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .cast-breathe,
+  .cast-head,
+  .cast-eyes,
+  .cast-ear,
+  .cast-tail,
+  .cast-bell,
+  .cast-lid,
+  .cast-steam,
+  .cast-puff,
+  .cast-scarf,
+  .cast-hair,
+  .cast-phones,
+  .cast-moustache,
+  .cast-bubble {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
   .cast-breathe {
     transform-origin: bottom;
-    animation: cast-breathe 3s ease-in-out infinite;
+    animation: cast-breathe 3.2s ease-in-out infinite;
   }
 
   .cast-head {
     transform-origin: bottom;
-    animation: cast-nod 4.5s ease-in-out infinite;
+    animation: cast-nod 4.6s ease-in-out infinite;
   }
 
   .cast-eyes {
@@ -40,8 +45,8 @@
   }
 
   .cast-tail {
-    transform-origin: left bottom;
-    animation: cast-wag 600ms ease-in-out infinite alternate;
+    transform-origin: left;
+    animation: cast-wag 900ms ease-in-out infinite alternate;
   }
 
   .cast-bell {
@@ -50,6 +55,7 @@
   }
 
   .cast-lid {
+    transform-origin: bottom;
     animation: cast-rattle 3.5s infinite;
   }
 
@@ -57,33 +63,53 @@
     animation: cast-steam 2.6s ease-out infinite;
   }
 
-  .cast-steam-late {
-    animation-delay: 1.3s;
+  .cast-puff {
+    animation: cast-puff 900ms ease-in-out infinite alternate;
   }
 
-  .cast-steam-thick {
-    animation: cast-breathe 400ms ease-in-out infinite alternate;
+  /* The wind: the scarf and the hair move at different speeds. */
+  .cast-scarf {
+    transform-origin: left;
+    animation: cast-wave 1.7s ease-in-out infinite alternate;
+  }
+
+  .cast-hair {
+    transform-origin: left;
+    animation: cast-wave 1.1s ease-in-out infinite alternate;
+  }
+
+  .cast-phones {
+    animation: cast-nod 1.2s ease-in-out infinite;
+  }
+
+  .cast-moustache {
+    animation: cast-rattle 5s infinite;
+  }
+
+  .cast-bubble {
+    transform-origin: right top;
+    animation: cast-bubble 3.2s ease-in-out infinite;
   }
 
   /* While talking, the open mouth and the normal one take turns. */
   .cast-mouth-open {
-    animation: cast-talk 260ms steps(1) infinite;
+    animation: cast-talk 280ms steps(1) infinite;
   }
 
   .cast-mouth-rest {
-    animation: cast-talk 260ms steps(1) infinite reverse;
+    animation: cast-talk 280ms steps(1) infinite reverse;
   }
 }
 
 @keyframes cast-breathe {
   50% {
-    transform: scaleY(1.02);
+    transform: scaleY(1.015);
   }
 }
 
 @keyframes cast-nod {
   50% {
-    transform: translateY(2px) rotate(1.5deg);
+    transform: translateY(1.5px) rotate(1.2deg);
   }
 }
 
@@ -106,16 +132,16 @@
   }
   91%,
   97% {
-    transform: rotate(-14deg);
+    transform: rotate(10deg);
   }
 }
 
 @keyframes cast-wag {
   from {
-    transform: rotate(-8deg);
+    transform: rotate(-6deg);
   }
   to {
-    transform: rotate(8deg);
+    transform: rotate(6deg);
   }
 }
 
@@ -127,25 +153,46 @@
   }
   89%,
   95% {
-    transform: rotate(-3deg);
+    transform: rotate(-4deg);
   }
   92%,
   98% {
-    transform: rotate(3deg);
+    transform: rotate(4deg);
   }
 }
 
 @keyframes cast-steam {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(5px);
   }
   40% {
-    opacity: 0.9;
+    opacity: 1;
   }
   to {
     opacity: 0;
-    transform: translateY(-16px);
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes cast-puff {
+  to {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes cast-wave {
+  from {
+    transform: rotate(-2.5deg);
+  }
+  to {
+    transform: rotate(2.5deg) scaleX(1.02);
+  }
+}
+
+@keyframes cast-bubble {
+  50% {
+    transform: scale(0.7);
   }
 }
 

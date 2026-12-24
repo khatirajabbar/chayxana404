@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Character } from '../cast/Character'
+import { Actor } from '../cast/Actor'
+import { sizes } from '../cast/sizes'
 import type { Part } from '../content/types'
 import { useLocale } from '../locale'
 import { ExampleCard } from './ExampleCard'
@@ -33,7 +34,8 @@ export function PartSection({ part, number }: { part: Part; number: number }) {
           </p>
           <svg viewBox="0 0 540 250" aria-hidden="true">
             {Picture && <Picture />}
-            <Character name={part.who} mood={mood} x={350} y={10} width={190} height={240} />
+            {/* Alone in the picture, so small characters may be bigger than usual. */}
+            <Actor name={part.who} mood={mood} x={448} y={242} scale={230 / sizes[part.who].floor} />
           </svg>
         </div>
       </div>

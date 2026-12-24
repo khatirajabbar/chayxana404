@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Noxud } from '../../../cast/Noxud'
+import { Actor } from '../../../cast/Actor'
 import { Stepper } from '../../../components/Stepper'
 import { TextWithCode } from '../../../components/TextWithCode'
 import '../../../components/ExampleCard.css'
@@ -55,7 +55,7 @@ export function ArithmeticPart({ number }: { number: number }) {
           <p className="sugar-speech">{speech[locale]}</p>
           <svg viewBox="0 0 520 336" aria-hidden="true">
             <Window x={112} y={0} width={130} height={154} />
-            <Noxud x={326} y={98} width={194} height={234} mood={mood} />
+            <Actor name="noxud" x={430} y={330} scale={1.15} mood={mood} />
             {glassPlaces.map((x) => (
               <TeaGlass key={x} x={x} y={332} scale={1.2} />
             ))}

@@ -39,9 +39,9 @@ Read `docs/PLAN.md` before doing anything.
 - [x] 1 project setup
 - [x] 2 C# mini engine
 - [x] 3 mistake finder and puzzle generator
-- [ ] 4 the new look and one real lesson (part A, then part B after my yes)
-- [ ] 5 the fun system
-- [ ] 6 endings
+- [x] 4 the new look and one real lesson (part A, then part B after my yes)
+- [x] 5 the fun system
+- [x] 6 endings
 - [ ] 7 write the lessons, one topic at a time (reused for every topic)
 - [ ] 8 sharing and going online
 

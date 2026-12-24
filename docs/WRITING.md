@@ -37,7 +37,7 @@ For whoever writes the lessons, person or agent. Read `CLAUDE.md`, `docs/PLAN.md
 - Everything else: `prints` is the text that really came out. Run it first, then copy it. Compile errors look like `error CS0029: Cannot implicitly...`, exceptions like `Unhandled exception. System.DivideByZeroException: Attempted to divide by zero.`
 - `LESSON=<id> npm run check:examples` runs every typed output again: C# as a single file with `dotnet run`, SQL with `psql` in Docker (`setup` holds the tables), JavaScript with Node.
 - An example has at most about 12 lines, and lines of at most 44 letters, so it fits on a phone. It has no `using` lines that C# adds by itself.
-- Code that is only a piece, or prints nothing, has no `prints`.
+- Code that is only a piece has no `prints`. Code that runs but prints nothing has `prints: ''`.
 - Numbers print with a point here. On a computer with Azerbaijani settings C# prints `3,5`. Mention it once, where `double` is explained.
 
 ## What the checker found in the first lesson

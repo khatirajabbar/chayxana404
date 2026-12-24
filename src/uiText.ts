@@ -43,6 +43,7 @@ export const uiText = {
   step: { az: 'addım', en: 'step' },
   startXRay: { az: 'başlamaq üçün → bas.', en: 'press → to start.' },
   variables: { az: 'dəyişənlər', en: 'variables' },
+  printsNothing: { az: 'ekrana heç nə çıxmır', en: 'nothing is printed' },
   printed: { az: 'ekrana çıxan', en: 'printed' },
 
   compilerSays: { az: 'C# bu kodu işə salmır', en: "C# won't run this code" },

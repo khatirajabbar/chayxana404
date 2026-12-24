@@ -25,6 +25,11 @@ export function ExampleCard({ example }: { example: Example }) {
           <pre className={example.language === 'sql' ? undefined : 'receipt-wrap'}>{output.join('\n')}</pre>
         </div>
       )}
+      {example.prints === '' && (
+        <div className="receipt" aria-live="polite">
+          <p>{uiText.printsNothing[locale]}</p>
+        </div>
+      )}
       {example.prints === 'engine' && (
         <>
           <div>

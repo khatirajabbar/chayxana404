@@ -36,9 +36,9 @@
 .house-noxud {
   position: absolute;
   z-index: 4;
-  top: 14px;
-  left: 74px;
-  width: 78px;
+  top: 0;
+  left: 62px;
+  width: 112px;
   transform: rotate(-6deg);
 }
 
@@ -285,9 +285,9 @@
   }
 
   .house-noxud {
-    top: -2px;
-    left: 9%;
-    width: 72px;
+    top: -10px;
+    left: 7%;
+    width: 96px;
   }
 
   .house {

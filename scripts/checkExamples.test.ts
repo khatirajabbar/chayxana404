@@ -35,7 +35,9 @@ function run(program: string, args: string[], input = ''): Promise<Result> {
 async function runCSharp({ code }: Example): Promise<string> {
   const file = join(mkdtempSync(join(tmpdir(), 'chayxana-')), 'example.cs')
   writeFileSync(file, code)
-  const { stdout, stderr, failed } = await run('dotnet', ['run', file])
+  const { stdout: everything, stderr, failed } = await run('dotnet', ['run', file])
+  // `dotnet run` also prints the warnings of the compiler. They are not part of the output.
+  const stdout = everything.replace(/^.*: warning \w+: .*\n/gm, '')
   // A compile error: only its number and its message, without the path of the file.
   const compileErrors = (stdout + stderr).match(/error CS\d+: .*?(?= \[|$)/gm)
   if (failed && compileErrors) return [...new Set(compileErrors)].join('\n')

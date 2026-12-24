@@ -34,7 +34,7 @@ export const coldTea: Ending = {
       Picture: () => (
         <>
           <Backdrop color="#a9dfd6" table={table} />
-          <Actor name="noxud" x={840} y={780} height={520} mood="calm" talking />
+          <Actor name="noxud" x={840} y={780} scale={3.1} mood="calm" talking />
           <TeaGlass x={440} y={830} scale={3} />
         </>
       ),
@@ -46,13 +46,13 @@ export const coldTea: Ending = {
           <Backdrop color="#f0cf8e" />
           {/* Three pictures of samo. The movement shows one after the other. */}
           <g className="asleep" opacity="0">
-            <Actor name="samo" x={800} y={1060} height={1000} mood="asleep" />
+            <Actor name="samo" x={800} y={950} scale={2.9} mood="asleep" />
           </g>
           <g className="sleepy" opacity="0">
-            <Actor name="samo" x={800} y={1060} height={1000} mood="sleepy" />
+            <Actor name="samo" x={800} y={950} scale={2.9} mood="sleepy" />
           </g>
           <g className="awake">
-            <Actor name="samo" x={800} y={1060} height={1000} mood="calm" />
+            <Actor name="samo" x={800} y={950} scale={2.9} mood="calm" />
           </g>
         </>
       ),
@@ -74,7 +74,7 @@ export const coldTea: Ending = {
         <>
           <Backdrop color="#2b1220" />
           <Flames />
-          <Actor name="samo" x={800} y={870} height={780} mood="furious" talking className="samo" />
+          <Actor name="samo" x={800} y={870} scale={2.6} mood="furious" talking className="samo" />
         </>
       ),
       animate: (timeline, select) => {
@@ -92,7 +92,7 @@ export const coldTea: Ending = {
       Picture: () => (
         <>
           <Backdrop color="#c9ecff" table={table} />
-          <Actor name="noxud" x={840} y={780} height={560} mood="calm" />
+          <Actor name="noxud" x={840} y={780} scale={3.3} mood="calm" />
           {/* The same noxud in red. The movement uncovers it from the bottom to the top. */}
           <defs>
             <clipPath id="red-part">
@@ -104,7 +104,7 @@ export const coldTea: Ending = {
           </defs>
           <g clipPath="url(#red-part)">
             <g filter="url(#all-red)">
-              <Actor name="noxud" x={840} y={780} height={560} mood="shocked" />
+              <Actor name="noxud" x={840} y={780} scale={3.3} mood="calm" />
             </g>
           </g>
           <TeaGlass x={440} y={830} scale={3} />
@@ -125,7 +125,7 @@ export const coldTea: Ending = {
       Picture: () => (
         <>
           <Backdrop color="#c9ecff" table={table} />
-          <Actor name="noxud" x={840} y={780} height={560} mood="crying" className="noxud" />
+          <Actor name="noxud" x={840} y={780} scale={3.3} mood="crying" className="noxud" />
           <TeaGlass x={440} y={830} scale={3} />
         </>
       ),
@@ -137,8 +137,8 @@ export const coldTea: Ending = {
       Picture: () => (
         <>
           <Backdrop color="#ffd95e" table={table} />
-          <Actor name="samo" x={420} y={780} height={520} mood="happy" className="samo" />
-          <Actor name="noxud" x={1180} y={780} height={420} mood="shocked" />
+          <Actor name="samo" x={420} y={780} scale={2} mood="happy" className="samo" />
+          <Actor name="noxud" x={1180} y={780} scale={2} mood="shocked" />
           <TeaGlass x={790} y={830} scale={2.6} />
           <g className="new-tea">
             <TeaGlass x={930} y={850} scale={2.6} />

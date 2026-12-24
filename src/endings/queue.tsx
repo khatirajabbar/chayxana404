@@ -11,7 +11,7 @@ function Shop({ laleWorks }: { laleWorks: boolean }) {
     <>
       <Backdrop color={wall} table={floor} />
       <WallClock x={620} y={190} />
-      {laleWorks && <Actor name="lale" x={1360} y={760} height={560} mood="calm" flip className="lale" />}
+      {laleWorks && <Actor name="lale" x={1360} y={650} scale={1.5} mood="calm" flip className="lale" />}
       <g className="scenery-line">
         <path d="M1130 540 H2400 V800 H1130 Z" fill="#7a4526" strokeWidth="9" />
         <path d="M1100 505 H2400 V550 H1100 Z" fill="#d99a5b" strokeWidth="9" />
@@ -37,7 +37,7 @@ export const queue: Ending = {
       Picture: () => (
         <>
           <Shop laleWorks />
-          <Actor name="noxud" x={900} y={800} height={270} mood="calm" />
+          <Actor name="noxud" x={900} y={800} scale={1.5} mood="calm" />
         </>
       ),
       animate: (timeline, select) => tick(timeline, select('.clock-hand'), 2),
@@ -48,7 +48,7 @@ export const queue: Ending = {
       Picture: () => (
         <>
           <Backdrop color="#ffd95e" table="#d99a5b" />
-          <Actor name="lale" x={800} y={990} height={860} mood="happy" talking />
+          <Actor name="lale" x={800} y={990} scale={2.6} mood="happy" talking />
         </>
       ),
     },
@@ -60,10 +60,10 @@ export const queue: Ending = {
         <>
           <Backdrop color={wall} table={floor} />
           <g className="back-look" opacity="0">
-            <Actor name="noxud" x={800} y={800} height={560} mood="calm" flip />
+            <Actor name="noxud" x={800} y={800} scale={3.3} mood="calm" flip />
           </g>
           <g className="front-look">
-            <Actor name="noxud" x={800} y={800} height={560} mood="smug" />
+            <Actor name="noxud" x={800} y={800} scale={3.3} mood="smug" />
           </g>
         </>
       ),
@@ -81,9 +81,9 @@ export const queue: Ending = {
       Picture: () => (
         <>
           <Shop laleWorks />
-          <Actor name="noxud" x={900} y={800} height={270} mood="calm" />
+          <Actor name="noxud" x={900} y={800} scale={1.5} mood="calm" />
           <g className="samo">
-            <Actor name="samo" x={600} y={800} height={390} mood="calm" />
+            <Actor name="samo" x={600} y={800} scale={1.5} mood="calm" />
           </g>
         </>
       ),
@@ -100,10 +100,10 @@ export const queue: Ending = {
       Picture: () => (
         <>
           <Shop laleWorks={false} />
-          <Actor name="noxud" x={900} y={800} height={270} mood="calm" />
-          <Actor name="samo" x={600} y={800} height={390} mood="calm" />
+          <Actor name="noxud" x={900} y={800} scale={1.5} mood="calm" />
+          <Actor name="samo" x={600} y={800} scale={1.5} mood="calm" />
           <g className="walking">
-            <Actor name="lale" x={270} y={800} height={540} mood="calm" />
+            <Actor name="lale" x={270} y={800} scale={1.5} mood="calm" />
           </g>
         </>
       ),
@@ -118,9 +118,9 @@ export const queue: Ending = {
       Picture: () => (
         <g transform="translate(200 190) scale(0.75)">
           <Shop laleWorks={false} />
-          <Actor name="noxud" x={900} y={800} height={270} mood="smug" />
-          <Actor name="samo" x={600} y={800} height={390} mood="sleepy" />
-          <Actor name="lale" x={270} y={800} height={540} mood="calm" />
+          <Actor name="noxud" x={900} y={800} scale={1.5} mood="smug" />
+          <Actor name="samo" x={600} y={800} scale={1.5} mood="sleepy" />
+          <Actor name="lale" x={270} y={800} scale={1.5} mood="calm" />
         </g>
       ),
       animate: (timeline, select) => tick(timeline, select('.clock-hand'), 3),

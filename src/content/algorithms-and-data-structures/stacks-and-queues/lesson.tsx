@@ -204,8 +204,8 @@ const queueInside: Part = {
       en: 'a queue needs two numbers: `front` says who leaves next, and `back` where the new one goes. when somebody leaves we do not move everybody, we move `front` forward.',
     },
     {
-      az: 'onda əvvəldə boş yerlər qalır. onları işlətmək üçün axırıncı yerdən sonra yenə 0-a qayıdırıq. `%` bölmənin qalığını verir: `(2 + 1) % 3` 0-dır, çünki 3 ədədi 3-ə tam bölünür. `(1 + 1) % 3` isə 2-dir: 2 ədədi 3-dən kiçikdir, ona görə olduğu kimi qalır. buna circular queue deyilir.',
-      en: 'that leaves free places at the beginning. to use them we go back to 0 after the last place. `%` is what is left after a division: 3 divided by 3 leaves nothing, so `(2 + 1) % 3` is 0. and `(1 + 1) % 3` is 2: a 2 is smaller than 3, so it stays as it is. this is called a circular queue.',
+      az: 'onda əvvəldə boş yerlər qalır. onları işlətmək üçün axırıncı yerdən sonra yenə 0-a qayıdırıq: buna circular queue deyilir. `%` bölmənin qalığını verir: `(2 + 1) % 3` 0-dır, çünki 3 ədədi 3-ə tam bölünür. `(1 + 1) % 3` isə 2-dir: 2 ədədi 3-dən kiçikdir, ona görə olduğu kimi qalır.',
+      en: 'that leaves free places at the beginning. to use them we go back to 0 after the last place: this is called a circular queue. `%` is what is left after a division: 3 divided by 3 leaves nothing, so `(2 + 1) % 3` is 0. and `(1 + 1) % 3` is 2: a 2 is smaller than 3, so it stays as it is.',
     },
     {
       az: 'aşağıda iki köməkçi var: `string.Join(" ", line)` array-in dəyərlərini bir sətrə yığır, `for (int i = 0; i < 3; i++)` isə bloku 3 dəfə təkrarlayır.',
@@ -259,7 +259,7 @@ const uses: Part = {
   paragraphs: [
     {
       az: 'stack axırıncıya qayıtmaq lazım olan yerdədir: “geri al” düyməsi, mötərizələrin yoxlanması, funksiyaların çağırılması. queue növbə olan yerdədir: printer, sifarişlər, serverə gələn sorğular. bir funksiya başqasını çağıranda özü gözləyir, axırıncı çağırılan birinci bitir. gözləyən çağırışlar call stack-də durur.',
-      en: 'a stack is where you have to get back to the last thing: the “undo” button, checking parentheses, calling functions. a queue is where things wait for their turn: a printer, orders, requests to a server. when a function calls another one, it waits, and the last one called finishes first. the waiting calls are kept on the call stack.',
+      en: 'a stack is where you have to get back to the last thing: the “undo” button, checking parentheses, calling functions. a queue is where things wait for their turn: a printer, orders, requests to a server. when a function calls another one, the caller waits, and the last one called finishes first. the waiting calls are kept on the call stack.',
     },
     {
       az: 'mötərizələri belə yoxlayırıq: `(` gələndə push, əks halda (`else`) pop. axırda stack boşdursa, hamısı bağlanıb. `char` bir simvoldur, tək dırnaqda yazılır, `foreach` isə mətnin simvollarını bir-bir verir. `void MakeTea()` funksiyanı qurur, `MakeTea();` onu çağırır.',

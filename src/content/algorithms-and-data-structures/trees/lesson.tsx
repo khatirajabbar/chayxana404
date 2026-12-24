@@ -44,7 +44,7 @@ const words: Part = {
   title: { az: 'ağacın sözləri: root, child, leaf', en: 'the words of a tree: root, child, leaf' },
   paragraphs: [
     {
-      az: 'tree (ağac) node-lardan qurulur. linked list-dən fərqi budur ki, bir node-dan bir neçə ox çıxa bilər. kompüterdə ağac başıaşağı çəkilir: kökü yuxarıdadır.',
+      az: 'tree (ağac) node-lardan qurulur. linked list-dən fərqi budur ki, bir node-dan bir neçə ox çıxa bilər. kompüterdə ağac başıaşağı çəkilir: kökü (root) yuxarıdadır.',
       en: 'a tree is built from nodes. unlike in a linked list, several links can go out of one node. on a computer a tree is drawn upside down: its root is at the top.',
     },
     {
@@ -280,7 +280,7 @@ const balance: Part = {
     },
     {
       az: 'C#-da hazır `SortedSet` var, onun içində özü balanslaşan BST işləyir. `new SortedSet<int>()` tam ədədlər üçün boş çoxluq (set) yaradır, `var` yazanda C# tipi özü başa düşür, `Add` əlavə edir, `Count` sayını deyir, `foreach` dəyərləri kiçikdən böyüyə bir-bir verir. hər dəyəri yalnız bir dəfə saxlayır. `LinkedList` isə təkrarları da saxlayır, `AddLast` onun axırına əlavə edir.',
-      en: 'C# has a ready `SortedSet`, and inside it is a BST that balances itself. `new SortedSet<int>()` makes an empty set for whole numbers, with `var` C# finds out the type by itself, `Add` adds to it, `Count` says how many there are, and `foreach` gives you the values one by one from small to big. it keeps every value only once. a `LinkedList` keeps repeated values too, and its `AddLast` adds at the end.',
+      en: 'C# has a ready `SortedSet`, and inside it is a BST that balances itself. `new SortedSet<int>()` makes an empty set for whole numbers, and with `var` C# finds out the type by itself. `Add` adds to it, `Count` says how many there are, and `foreach` gives you the values one by one from small to big. it keeps every value only once. a `LinkedList` keeps repeated values too, and its `AddLast` adds at the end.',
     },
   ],
   who: 'xezri',

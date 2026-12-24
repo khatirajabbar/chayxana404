@@ -122,8 +122,9 @@
   background: #ffe2a3;
   font-size: 0.95em;
   font-weight: 700;
-  /* Keeps `11 / 4` together on one line. */
-  white-space: nowrap;
+  /* Short code like `11 / 4` stays on one line. Only code longer than the card breaks. */
+  display: inline-block;
+  max-width: 100%;
 }
 
 @media (max-width: 480px) {

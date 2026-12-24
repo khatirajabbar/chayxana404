@@ -32,15 +32,16 @@ Steps for every lesson: written, checked by somebody else, fixed, checked again,
 | introduction & daily AI | email-and-pc-setup, methodology-and-curriculum, how-ai-works, platforms-and-languages | | the topic is complete |
 | Git & AI-assisted coding | introduction-to-git, branching-and-merging, ai-pair-programming | | the topic is complete |
 | OOP | introduction-to-oop, classes-and-objects, constructors-and-object-lifetime, encapsulation | | inheritance, polymorphism, abstraction (being written) |
-| C# advanced | | | generics, linq, asynchronous-programming, dependency-injection (being written) |
+| C# advanced | | generics, linq, asynchronous-programming, dependency-injection | |
+| AI development tools | | | ai-coding-tools, ai-agents-mcp-and-local-models (being written) |
 
-After these topics: AI development tools, LLM fundamentals, SQL, EF Core, AI apps with .NET, floor 4 in the order of the list, DevOps, AI capstone, hiring.
+After these topics: LLM fundamentals, SQL, EF Core, AI apps with .NET, floor 4 in the order of the list, DevOps, AI capstone, hiring.
 
 ## Next
 
 A lesson gets its id in `course.ts` only after a checker that did not write it said yes to the last version.
 
-1. OOP and C# advanced: being written.
+1. C# advanced: with the checker. The last three OOP lessons and AI development tools: being written.
 2. Go on with the topics above in that order.
 
 ## Failed or left out

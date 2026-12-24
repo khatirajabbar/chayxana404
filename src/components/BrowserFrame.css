@@ -29,7 +29,31 @@
   border: 0;
 }
 
-.browser-frame .browser-tab + iframe {
+/* The place of the page. A narrow page leaves some of it empty, and a wide one is made smaller to fit. */
+.browser-space {
+  overflow: hidden;
+  background: #e9dcc0;
+}
+
+.browser-space iframe {
+  background: #fff;
+  transform-origin: top left;
+}
+
+.browser-widths {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 3px solid var(--ink);
+  font-size: var(--text-small);
+}
+
+.browser-frame .browser-tab + iframe,
+.browser-frame .browser-tab + .browser-space {
+  /* The line comes on top of the height of the page. */
+  box-sizing: content-box;
   border-top: 3px solid var(--ink);
 }
 

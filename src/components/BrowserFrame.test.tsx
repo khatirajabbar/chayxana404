@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, test } from 'vitest'
 import { LocaleProvider } from '../locale'
 import { ExampleCard } from './ExampleCard'
@@ -23,4 +23,12 @@ test('a picture is written into the page itself', () => {
   const files = { 'tea.svg': '<svg />' }
   render(<ExampleCard example={{ language: 'html', code: '<img src="tea.svg">', files, showsPage: true }} />, { wrapper: LocaleProvider })
   expect(screen.getByTitle('brauzer bunu göstərir').getAttribute('srcdoc')).toContain('src="data:image/svg+xml,%3Csvg%20%2F%3E"')
+})
+
+test('the page gets the width of the chosen button', () => {
+  render(<ExampleCard example={{ ...example, showsPage: true, widths: [320, 700] }} />, { wrapper: LocaleProvider })
+  const frame = screen.getByTitle('brauzer bunu göstərir')
+  expect(frame.style.width).toBe('320px')
+  fireEvent.click(screen.getByRole('button', { name: '700 px' }))
+  expect(frame.style.width).toBe('700px')
 })

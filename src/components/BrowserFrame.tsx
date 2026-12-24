@@ -32,19 +32,27 @@ function stopOtherLinks(event: Event) {
 export function BrowserFrame({ example }: { example: Example }) {
   const { locale } = useLocale()
   const frame = useRef<HTMLIFrameElement>(null)
+  const space = useRef<HTMLDivElement>(null)
   const [height, setHeight] = useState(120)
+  // With `widths` the reader chooses how wide the page is.
+  const [chosen, setChosen] = useState(0)
+  const width = example.widths?.[chosen]
+  // A page that is wider than our card is shown smaller, so that nothing is cut off.
+  const [scale, setScale] = useState(1)
   const [title, setTitle] = useState('')
 
   function measure() {
     const page = frame.current?.contentDocument
     if (page) setHeight(page.documentElement.offsetHeight + 2)
+    if (space.current) setScale(width ? Math.min(1, space.current.clientWidth / width) : 1)
   }
 
-  // On a narrower screen the text needs more lines.
+  // On a narrower screen, or in a narrower page, the text needs more lines.
   useEffect(() => {
+    measure()
     window.addEventListener('resize', measure)
     return () => window.removeEventListener('resize', measure)
-  }, [])
+  }, [width])
 
   function pageIsReady() {
     const page = frame.current?.contentDocument
@@ -60,15 +68,27 @@ export function BrowserFrame({ example }: { example: Example }) {
   return (
     <div className="browser-frame">
       <p>{uiText.browserShows[locale]}</p>
+      {example.widths && (
+        <div className="browser-widths" role="group" aria-label={uiText.pageWidth[locale]}>
+          {example.widths.map((one, index) => (
+            <button key={one} type="button" className="button" aria-pressed={index === chosen} onClick={() => setChosen(index)}>
+              {one} px
+            </button>
+          ))}
+          {scale < 1 && <span>{uiText.shownSmaller[locale]}</span>}
+        </div>
+      )}
       {title !== '' && <p className="browser-tab">{title}</p>}
-      <iframe
-        ref={frame}
-        title={frameName(title, locale)}
-        sandbox="allow-same-origin allow-forms"
-        srcDoc={pageOf(example)}
-        style={{ height }}
-        onLoad={pageIsReady}
-      />
+      <div ref={space} className="browser-space" style={{ height: height * scale }}>
+        <iframe
+          ref={frame}
+          title={frameName(title, locale)}
+          sandbox="allow-same-origin allow-forms"
+          srcDoc={pageOf(example)}
+          style={{ width, height, transform: `scale(${scale})` }}
+          onLoad={pageIsReady}
+        />
+      </div>
     </div>
   )
 }

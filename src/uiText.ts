@@ -33,6 +33,8 @@ export const uiText = {
   nextShot: { az: 'davam', en: 'next' },
   mainIdea: { az: 'əsas fikir', en: 'the main idea' },
   browserShows: { az: 'brauzer bunu göstərir', en: 'the browser shows this' },
+  pageWidth: { az: 'səhifənin eni', en: 'the width of the page' },
+  shownSmaller: { az: 'burada kiçildilib', en: 'shown smaller here' },
   console: { az: 'konsol', en: 'console' },
   wholeFile: { az: 'bütün fayl', en: 'the whole file' },
   stepByStep: { az: 'addım-addım göstər', en: 'show me step by step' },

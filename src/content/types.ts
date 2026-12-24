@@ -37,6 +37,8 @@ export type Example = {
   after?: string
   // HTML and CSS: the browser makes a real page from before + code + after and shows it below the code.
   showsPage?: true
+  // With showsPage: buttons that make the page this many pixels wide, like [320, 700].
+  widths?: number[]
   // The same, but the scripts of the page run too, and the page shows what they print in the console.
   runsPage?: true
   // The files of this page: pictures as SVG text, and with runsPage also what `fetch` gets.

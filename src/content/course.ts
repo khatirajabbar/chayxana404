@@ -93,10 +93,10 @@ export const floors: Floor[] = [
         id: 'csharp-advanced',
         title: { az: 'qabaqcıl C# və real tətbiqlər', en: 'C# advanced & real-world applications' },
         lessons: [
-          { title: { az: 'generics', en: 'generics' } },
-          { title: { az: 'LINQ', en: 'LINQ' } },
-          { title: { az: 'asinxron proqramlaşdırma', en: 'asynchronous programming' } },
-          { title: { az: 'dependency injection', en: 'dependency injection' } },
+          { id: 'generics', title: { az: 'generics', en: 'generics' } },
+          { id: 'linq', title: { az: 'LINQ', en: 'LINQ' } },
+          { id: 'asynchronous-programming', title: { az: 'asinxron proqramlaşdırma', en: 'asynchronous programming' } },
+          { id: 'dependency-injection', title: { az: 'dependency injection', en: 'dependency injection' } },
         ],
       },
       {

@@ -49,6 +49,17 @@ For whoever writes the lessons, person or agent. Read `CLAUDE.md`, `docs/PLAN.md
 - A rule that is only nearly true, like a list that leaves something out.
 - Azerbaijani: code needs an ending or a verb that works without one. "`11 / 4` 2 verir", not "`11 / 4` nəticəsi 2 olur".
 
+## What the checker found in the next sixteen
+
+- The quiz asks about something that only a choice explains. A reader can skip a choice, so the text of the part has to say it too.
+- New syntax without a sentence about it: `out int age`, several parameters, a skipped optional one.
+- An opening scene that contradicts the lesson.
+- "Only" and "always" that are not literally true: `break` also leaves a `switch`.
+- "Place 7" and "the 7th" are different when counting starts at 0.
+- Something the student has to install or import, and nobody says so.
+- Text in a picture smaller than 17 units. On a phone nobody can read it.
+- Azerbaijani: bookish forms ("var ikən"), "nə ... nə də" with the wrong verb, and quotes around hə and yox where they simply answer.
+
 ## Facts
 
 - Versions, commands, prices and AI tools change. Check them in the official documentation today, and put the page in `links`. Never write from memory.

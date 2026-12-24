@@ -49,13 +49,13 @@ export function Jar({ name, value, oldValue, color = 'yellow', ...place }: Place
 
 // A paper note with one or more lines of text.
 export function Note({ lines, color = 'cream', ...place }: Place & { lines: string[]; color?: ThingColor }) {
-  const half = Math.max(...lines.map((line) => line.length)) * 5 + 16
-  const height = lines.length * 24 + 18
+  const half = Math.max(...lines.map((line) => line.length)) * 5.5 + 14
+  const height = lines.length * 25 + 17
   return (
     <At {...place}>
       <path d={`M${-half} 0 V${-height} H${half} V0 Z`} fill={thingColors[color]} />
       {lines.map((line, index) => (
-        <Label key={index} y={-height + 28 + index * 24} size={16}>
+        <Label key={index} y={-height + 28 + index * 25} size={18}>
           {line}
         </Label>
       ))}

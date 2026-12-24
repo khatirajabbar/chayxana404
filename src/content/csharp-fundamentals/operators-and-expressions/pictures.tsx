@@ -69,11 +69,11 @@ export const AskedNo = () => (
 
 export const AskedLess = () => (
   <>
-    <Jar x={50} y={table} name="age" value="7" />
-    <Note x={150} y={150} lines={['age <= 7 ?']} />
-    <Sign x={150} y={table} ok />
-    <Note x={275} y={150} lines={['age < 7 ?']} />
-    <Sign x={275} y={table} ok={false} />
+    <Jar x={38} y={table} name="age" value="7" />
+    <Note x={138} y={128} lines={['age <= 7 ?']} />
+    <Sign x={138} y={table} ok />
+    <Note x={278} y={128} lines={['age < 7 ?']} />
+    <Sign x={278} y={table} ok={false} />
   </>
 )
 

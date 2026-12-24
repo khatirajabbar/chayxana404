@@ -9,12 +9,24 @@
 .acting svg {
   display: block;
   width: 100%;
+  /* A scarf or a braid may stick out a bit. */
+  overflow: visible;
+}
+
+/* On a phone the picture goes from edge to edge, so its text is big enough. */
+@media (max-width: 480px) {
+  .acting > svg {
+    width: calc(100% + 2 * var(--space-4));
+    margin-inline: calc(-1 * var(--space-4));
+  }
 }
 
 /* The bubble has its own row above the drawing, so it can never cover a face. */
 .acting-says {
   position: relative;
   width: fit-content;
+  /* Wide enough for the tail, also when somebody only says "b." */
+  min-width: 112px;
   max-width: 80%;
   margin: 0 0 14px auto;
   padding: var(--space-2) var(--space-4);

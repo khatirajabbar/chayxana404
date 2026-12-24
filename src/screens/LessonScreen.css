@@ -4,18 +4,21 @@
 }
 
 .lesson-opening {
-  position: relative;
+  overflow: hidden;
 }
 
 .lesson-sign {
-  position: absolute;
   z-index: 2;
-  top: 30px;
-  left: 50%;
   width: max-content;
   max-width: calc(100% - 28px);
+  margin: 30px auto 0;
   padding: var(--space-2) var(--space-6);
-  transform: translateX(-50%);
+}
+
+/* The scene slides up behind the sign, until the first bubble hangs right under it. So a long title
+   pushes the bubble down and never covers it. 98 is the top of the bubbles in ScenePlayer.css. */
+.lesson-opening .scene {
+  margin-top: calc(14px - 98 * var(--unit));
 }
 
 .lesson-sign h1 {
@@ -203,6 +206,18 @@
 .mistake-pair .code-line {
   padding-inline: var(--space-2);
   font-size: 0.875rem;
+}
+
+/* Two pairs of frames around the code leave little space on a phone. */
+@media (max-width: 480px) {
+  .mistake-pair > div {
+    padding: var(--space-2);
+  }
+
+  .mistake-pair .code-line {
+    padding-inline: 4px;
+    font-size: 0.75rem;
+  }
 }
 
 .mistake-wrong {

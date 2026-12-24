@@ -39,9 +39,9 @@
 .game-line code {
   flex: 1;
   min-width: 0;
-  overflow-x: auto;
   font-size: 0.9375rem;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .game-line .button {
@@ -89,6 +89,13 @@ button.game-line-right:hover {
   height: 100%;
   width: 100%;
   overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .pairs .button {
+    padding-inline: 6px;
+    font-size: 0.9375rem;
+  }
 }
 
 .pairs-column {
@@ -172,5 +179,14 @@ button.game-line-right:hover {
 
   .serve-order {
     margin-bottom: 40px;
+  }
+}
+
+/* The two arrows leave little space for the code on a phone. */
+@media (max-width: 480px) {
+  .game-line code {
+    padding: 0;
+    background: none;
+    font-size: 0.8125rem;
   }
 }

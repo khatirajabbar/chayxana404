@@ -14,9 +14,9 @@ function findAll<T>(value: unknown, isIt: (value: object) => boolean): T[] {
   return isIt(value) ? [value as T] : Object.values(value).flatMap((one) => findAll<T>(one, isIt))
 }
 
-// Without the code, and without words that have a capital letter on purpose, like JSON or DevOps.
+// Without the code, and without words that have a capital letter on purpose, like JSON, DevOps or ABŞ.
 const withoutNames = (text: string) =>
-  text.replace(/`[^`]*`/g, '').replace(/[A-Za-z.#]*[A-Z][A-Za-z.#0-9]*/g, '')
+  text.replace(/`[^`]*`/g, '').replace(/ABŞ|[A-Za-z.#]*[A-Z][A-Za-z.#0-9]*/g, '')
 
 describe.each(writtenIds)('%s', async (lessonId) => {
   const lesson = await loadLesson(lessonId)

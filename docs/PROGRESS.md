@@ -38,8 +38,8 @@ Steps for every lesson: written, checked by somebody else, fixed, checked again,
 | SQL & database design | databases-and-types, creating-databases-and-tables, altering-tables, constraints, querying-data, changing-data, joins, aggregating-data | | |
 | Entity Framework Core | introduction-to-orm, crud-operations, relationships, migrations, queries-and-performance | | |
 | AI apps with .NET | calling-an-ai-api, structured-output-and-tools, conversation-state-and-memory, streaming-responses, multimodal-input, building-an-mcp-server | | the topic is complete |
-| HTML & CSS | how-the-web-works, backend-and-web-servers, html-basics | semantic-html, forms-and-validation, ux-and-accessibility | css-basics, layouts-and-responsive-design, css-frameworks (being written) |
-| JavaScript | | | javascript-basics, dom-and-bom, fetch-api-and-ajax (being written) |
+| HTML & CSS | how-the-web-works, backend-and-web-servers, html-basics, semantic-html, forms-and-validation, ux-and-accessibility | | css-basics, layouts-and-responsive-design, css-frameworks (being written) |
+| JavaScript | | javascript-basics, dom-and-bom, fetch-api-and-ajax | |
 
 After these topics: floor 4 in the order of the list, DevOps, AI capstone, hiring.
 
@@ -47,7 +47,7 @@ After these topics: floor 4 in the order of the list, DevOps, AI capstone, hirin
 
 A lesson gets its id in `course.ts` only after a checker that did not write it said yes to the last version.
 
-1. HTML & CSS: the first three are live, the next three with the checker, the last three (CSS) being written. JavaScript: all three being written, with the new `runsPage` (a small page whose scripts run).
+1. HTML & CSS: the first six are live, the last three (CSS) being written. JavaScript: all three with the checker, with the new `runsPage` (a small page whose scripts run).
 2. Go on with the topics above in that order.
 
 ## Lines to change with the new drawings

@@ -88,6 +88,14 @@ A program with packages or many classes: `code` holds only the lines this exampl
 
 Plain JavaScript is `language: 'javascript'` with typed `prints`, and `check:examples` runs `before + code + after` with Node. For a real page use `runsPage: true`: the scripts run, buttons work, and everything from `console.log`, `console.warn`, `console.error` and uncaught errors appears in a console below the page, so nothing is typed. `before` holds the HTML and `<script>`, `after` closes it. `fetch('menu.json')` gets the text from `files`, a missing name gives a real 404 and an address with `://` fails, because there is no server: the lesson says so. The page is closed, so `alert`, `confirm`, `prompt`, `localStorage` and cookies don't work in it.
 
+## What the checker found in the first web lessons
+
+- A quiz, game or kamran question about something that only one choice button explains. Most readers don't press every button, so it has to be in the paragraphs.
+- "below" for a page or an output that stands beside the text on a laptop. Say "on the small page".
+- "the docs say" for more than they say, or one company's advice as a rule for everybody.
+- Too absolute: "nobody can read it", "only elements make a new line". Say what is really true.
+- A picture that breaks the rule its lesson teaches, like pale text in the lesson about contrast.
+
 ## Facts
 
 - Versions, commands, prices and AI tools change. Check them in the official documentation today, and put the page in `links`. Never write from memory.

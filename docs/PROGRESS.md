@@ -40,6 +40,7 @@ Steps for every lesson: written, checked by somebody else, fixed, checked again,
 | AI apps with .NET | calling-an-ai-api, structured-output-and-tools, conversation-state-and-memory, streaming-responses, multimodal-input, building-an-mcp-server | | the topic is complete |
 | HTML & CSS | how-the-web-works, backend-and-web-servers, html-basics, semantic-html, forms-and-validation, ux-and-accessibility | | css-basics, layouts-and-responsive-design, css-frameworks (being written) |
 | JavaScript | | javascript-basics, dom-and-bom, fetch-api-and-ajax | |
+| ASP.NET Core | | | introduction-to-aspnet-core, setting-up-a-project, service-container, middleware (being written), configuration-and-options, routing-and-model-binding, error-handling, entity-framework-core-in-aspnet-core |
 
 After these topics: floor 4 in the order of the list, DevOps, AI capstone, hiring.
 

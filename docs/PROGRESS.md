@@ -37,7 +37,7 @@ Steps for every lesson: written, checked by somebody else, fixed, checked again,
 | LLM fundamentals | how-llms-work, prompt-engineering, limitations-and-responsible-ai, prompt-injection-and-llm-security | | the topic is complete |
 | SQL & database design | databases-and-types, creating-databases-and-tables, altering-tables, constraints, querying-data, changing-data, joins, aggregating-data | | |
 | Entity Framework Core | introduction-to-orm, crud-operations, relationships | migrations, queries-and-performance | |
-| AI apps with .NET | | | calling-an-ai-api, structured-output-and-tools, conversation-state-and-memory (being written), streaming-responses, multimodal-input, building-an-mcp-server |
+| AI apps with .NET | | calling-an-ai-api, structured-output-and-tools, conversation-state-and-memory | streaming-responses, multimodal-input, building-an-mcp-server (being written) |
 | HTML & CSS | | | how-the-web-works, backend-and-web-servers, html-basics (being written), semantic-html, forms-and-validation, ux-and-accessibility, css-basics, layouts-and-responsive-design, css-frameworks |
 
 After these topics: floor 4 in the order of the list, DevOps, AI capstone, hiring.

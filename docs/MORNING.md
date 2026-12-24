@@ -48,7 +48,8 @@ The last corrections were made with its own words or the way it asked. A second 
 - Code on a phone is 12 px, so that a line fits.
 - The PowerShell commands follow Microsoft's pages. Nobody ran them on Windows.
 - The AI tools lesson was compared with the official pages in December 2026. It will get old first.
-- The examples with the dependency injection container need the internet the first time.
+- The examples with packages (dependency injection, Entity Framework Core, AI apps) need the internet the first time.
+- Update .NET before you go on: .NET 10 before 10.0.14 has a known security hole (https://github.com/advisories/GHSA-p3jp-9v83-76w9). The lessons are not affected.
 
 ## Decided for you
 

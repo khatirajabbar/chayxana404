@@ -144,9 +144,9 @@ export const floors: Floor[] = [
         id: 'ai-apps-with-dotnet',
         title: { az: '.NET ilə AI tətbiqləri qurmaq', en: 'building AI apps with .NET' },
         lessons: [
-          { title: { az: 'C#-dan Claude / OpenAI API çağırmaq', en: 'calling the Claude / OpenAI API from C#' } },
-          { title: { az: 'structured output və tool / function calling', en: 'structured output and tool / function calling' } },
-          { title: { az: 'söhbətin vəziyyəti və yaddaşı', en: 'managing conversation state and memory' } },
+          { id: 'calling-an-ai-api', title: { az: 'C#-dan Claude / OpenAI API çağırmaq', en: 'calling the Claude / OpenAI API from C#' } },
+          { id: 'structured-output-and-tools', title: { az: 'structured output və tool / function calling', en: 'structured output and tool / function calling' } },
+          { id: 'conversation-state-and-memory', title: { az: 'söhbətin vəziyyəti və yaddaşı', en: 'managing conversation state and memory' } },
           { title: { az: 'cavabları real vaxtda göstərmək (streaming)', en: 'streaming responses in real time' } },
           { title: { az: 'multimodal giriş: şəkillər, PDF-lər və sənədlər', en: 'multimodal input: images, PDFs and documents' } },
           { title: { az: 'C#-da öz MCP serverini qurmaq', en: 'building your own MCP server in C#' } },

@@ -9,7 +9,7 @@ Everything marked ready on the site is committed and pushed. The usage limit sto
 ## What is ready
 
 - Stages 1 to 5: the seven characters, the fun system, three endings and the gallery.
-- 61 of the 129 lessons, in ten complete topics. Floors 1 and 2 are full:
+- 64 of the 129 lessons, with ten complete topics. Floors 1 and 2 are full:
   - **Introduction & daily AI:** 4
   - **Git & AI-assisted coding:** 3
   - **Algorithms & data structures:** 11
@@ -20,11 +20,12 @@ Everything marked ready on the site is committed and pushed. The usage limit sto
   - **LLM fundamentals:** 4
   - **SQL & database design:** 8
   - **Entity Framework Core:** 5
+  - **AI apps with .NET:** the first 3 of 6. Nobody called a real AI service: the answers of the model are written by us, and the pages say so.
 - Course quizzes and kamran's interrogation, with questions from these lessons.
 
 ## What is not ready
 
-- **AI apps with .NET** (6) and **HTML & CSS** (9) are in work. If their folders are not in git, the lessons are not checked yet.
+- The last three **AI apps with .NET** lessons and **HTML & CSS** (9) are in work. If their folders are not in git, the lessons are not checked yet.
 - The rest of floor 3, all of floor 4, and the rest of the list. They say "hazırlanır". `docs/PROGRESS.md` says how to go on.
 - Step 7 in `CLAUDE.md` stays open until all the lessons are there.
 

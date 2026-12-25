@@ -177,9 +177,9 @@ export const floors: Floor[] = [
         id: 'javascript',
         title: { az: 'JavaScript', en: 'JavaScript' },
         lessons: [
-          { title: { az: 'JavaScript əsasları', en: 'JavaScript basics' } },
-          { title: { az: 'DOM və BOM ilə iş', en: 'DOM & BOM manipulation' } },
-          { title: { az: 'Fetch API və AJAX', en: 'Fetch API and AJAX' } },
+          { id: 'javascript-basics', title: { az: 'JavaScript əsasları', en: 'JavaScript basics' } },
+          { id: 'dom-and-bom', title: { az: 'DOM və BOM ilə iş', en: 'DOM & BOM manipulation' } },
+          { id: 'fetch-api-and-ajax', title: { az: 'Fetch API və AJAX', en: 'Fetch API and AJAX' } },
         ],
       },
       {

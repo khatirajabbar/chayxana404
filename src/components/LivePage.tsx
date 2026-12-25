@@ -21,8 +21,10 @@ function livePageOf(example: Example): string {
 export function LivePage({ example }: { example: Example }) {
   const { locale } = useLocale()
   const frame = useRef<HTMLIFrameElement>(null)
-  const [height, setHeight] = useState(120)
+  const [height, setHeight] = useState(80)
   const [title, setTitle] = useState('')
+  // A new number makes a new page, so everything starts again.
+  const [round, setRound] = useState(1)
   const [lines, setLines] = useState<ConsoleLine[]>([])
 
   useEffect(() => {
@@ -46,6 +48,7 @@ export function LivePage({ example }: { example: Example }) {
       <p>{uiText.browserShows[locale]}</p>
       {title !== '' && <p className="browser-tab">{title}</p>}
       <iframe
+        key={round}
         ref={frame}
         title={frameName(title, locale)}
         sandbox="allow-scripts allow-forms"
@@ -62,6 +65,9 @@ export function LivePage({ example }: { example: Example }) {
           </pre>
         </div>
       )}
+      <div className="browser-again">
+        <button type="button" className="button" onClick={() => setRound(round + 1)}>{uiText.runAgain[locale]}</button>
+      </div>
     </div>
   )
 }

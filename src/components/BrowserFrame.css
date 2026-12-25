@@ -57,6 +57,12 @@
   border-top: 3px solid var(--ink);
 }
 
+/* The button that starts a page with scripts again. */
+.browser-again {
+  padding: var(--space-3) var(--space-4);
+  border-top: 3px solid var(--ink);
+}
+
 /* What the scripts of the page print. */
 .browser-console {
   border-top: 3px solid var(--ink);

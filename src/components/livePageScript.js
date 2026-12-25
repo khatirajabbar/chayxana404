@@ -8,7 +8,9 @@
   const show = (value) => {
     if (value instanceof Element) return value.outerHTML
     if (value instanceof Error || typeof value !== 'object' || value === null) return String(value)
-    return JSON.stringify(value)
+    const inside = (one) => (typeof one === 'string' ? `'${one}'` : show(one))
+    if (Array.isArray(value)) return `[${value.map(inside).join(', ')}]`
+    return `{${Object.entries(value).map(([name, one]) => `${name}: ${inside(one)}`).join(', ')}}`
   }
 
   send({ kind: 'start' })
@@ -30,7 +32,7 @@
     await new Promise((done) => setTimeout(done, 400))
     const name = String(address).replace(/^\.?\//, '')
     if (name.includes('://')) throw new TypeError('Failed to fetch')
-    if (!(name in files)) return new Response('not found', { status: 404, statusText: 'Not Found' })
+    if (!Object.hasOwn(files, name)) return new Response('not found', { status: 404, statusText: 'Not Found' })
     const type = name.endsWith('.json') ? 'application/json' : 'text/plain'
     return new Response(files[name], { status: 200, statusText: 'OK', headers: { 'Content-Type': type } })
   }

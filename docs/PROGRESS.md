@@ -38,9 +38,10 @@ Steps for every lesson: written, checked by somebody else, fixed, checked again,
 | SQL & database design | databases-and-types, creating-databases-and-tables, altering-tables, constraints, querying-data, changing-data, joins, aggregating-data | | |
 | Entity Framework Core | introduction-to-orm, crud-operations, relationships, migrations, queries-and-performance | | |
 | AI apps with .NET | calling-an-ai-api, structured-output-and-tools, conversation-state-and-memory, streaming-responses, multimodal-input, building-an-mcp-server | | the topic is complete |
-| HTML & CSS | how-the-web-works, backend-and-web-servers, html-basics, semantic-html, forms-and-validation, ux-and-accessibility | | css-basics, layouts-and-responsive-design, css-frameworks (being written) |
+| HTML & CSS | how-the-web-works, backend-and-web-servers, html-basics, semantic-html, forms-and-validation, ux-and-accessibility | css-basics, layouts-and-responsive-design, css-frameworks | |
 | JavaScript | javascript-basics, dom-and-bom, fetch-api-and-ajax | | the topic is complete |
 | ASP.NET Core | | | introduction-to-aspnet-core, setting-up-a-project, service-container, middleware (being written), configuration-and-options, routing-and-model-binding, error-handling, entity-framework-core-in-aspnet-core |
+| RAG, agents & evals | | | vector-embeddings-and-semantic-search, vector-databases, building-a-rag-pipeline (being written), ai-agents-and-tool-use, evaluating-ai-features, llm-as-judge-and-regression-tests, prompt-caching-and-cost |
 
 After these topics: floor 4 in the order of the list, DevOps, AI capstone, hiring.
 
@@ -48,7 +49,7 @@ After these topics: floor 4 in the order of the list, DevOps, AI capstone, hirin
 
 A lesson gets its id in `course.ts` only after a checker that did not write it said yes to the last version.
 
-1. HTML & CSS: the first six are live, the last three (CSS) being written. ASP.NET Core: the first four of eight being written.
+1. HTML & CSS: the last three (CSS) with the checker. ASP.NET Core: the first four of eight being written. RAG, agents and evals: the first three of seven being written. It goes before MVC and APIs, because those two need the ASP.NET Core lessons.
 2. Go on with the topics above in that order.
 
 ## Lines to change with the new drawings

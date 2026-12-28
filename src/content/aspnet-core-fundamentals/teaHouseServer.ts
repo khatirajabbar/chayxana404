@@ -126,10 +126,19 @@ type LetterSettings = Omit<Settings, 'notes'> & { notes?: 'answers' | 'steps'; w
 const visitWithLetters = (port: number, notes: 'answers' | 'steps', whole: boolean) => `
 async Task Visit(params string[] requests)
 {
-    while (!IsOpen()) { await Task.Delay(50); }
+    for (int tries = 1; !IsOpen(); tries++)
+    {
+        if (tries == 200)
+        {
+            Console.WriteLine("the server did not open");
+            Environment.Exit(1);
+        }
+        await Task.Delay(50);
+    }
     foreach (string request in requests)
     {
-        await Ask(request);
+        try { await Ask(request); }
+        catch (Exception problem) { Console.WriteLine(problem.Message); }
     }
     Environment.Exit(0);
 }
@@ -164,7 +173,8 @@ async Task Ask(string request)
             message.Headers.Add(header[0], header[1]);
         }
     }
-${notes === 'steps' ? '    Console.WriteLine(request);\n' : ''}    var response = await new HttpClient().SendAsync(message);
+${notes === 'steps' ? '    Console.WriteLine(request);\n' : ''}    var client = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
+    var response = await client.SendAsync(message);
     string text = await response.Content.ReadAsStringAsync();
 ${whole ? `    // JSON with one property per line, without the traceId, which is always another one.
     if (text.StartsWith('{'))

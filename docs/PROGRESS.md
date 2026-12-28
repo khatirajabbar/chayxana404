@@ -49,7 +49,7 @@ After these topics: floor 4 in the order of the list, DevOps, AI capstone, hirin
 
 A lesson gets its id in `course.ts` only after a checker that did not write it said yes to the last version.
 
-1. Being written: MVC and APIs & web security (6 lessons), and architecture, caching & real-time (3 lessons). Then production readiness (5).
+1. With the checker: mvc-and-razor-views (topic mvc-and-razor), restful-apis-with-controllers and authentication-and-authorization-with-identity (topic apis-and-web-security). Being written: calling-your-api-from-the-browser, owasp-top-10, secrets-and-dependency-security, and architecture, caching & real-time (3 lessons). Then production readiness (5).
 2. Go on with the topics above in that order.
 
 ## Lines to change with the new drawings

@@ -218,9 +218,9 @@ export const floors: Floor[] = [
         id: 'rag-agents-and-evals',
         title: { az: 'RAG, agentlər, eval-lar və optimallaşdırma', en: 'RAG, agents, evals & optimization' },
         lessons: [
-          { title: { az: 'vector embedding və semantik axtarış', en: 'vector embeddings and semantic search' } },
-          { title: { az: 'vector database-lərlə iş', en: 'working with vector databases' } },
-          { title: { az: 'RAG pipeline qurmaq', en: 'building a RAG pipeline' } },
+          { id: 'vector-embeddings-and-semantic-search', title: { az: 'vector embedding və semantik axtarış', en: 'vector embeddings and semantic search' } },
+          { id: 'vector-databases', title: { az: 'vector database-lərlə iş', en: 'working with vector databases' } },
+          { id: 'building-a-rag-pipeline', title: { az: 'RAG pipeline qurmaq', en: 'building a RAG pipeline' } },
           { title: { az: 'AI agentlər, tool use və müstəqil qərarlar', en: 'AI agents, tool use, and autonomous decisions' } },
           { title: { az: 'AI funksiyalarını qiymətləndirmək: eval dataset və metrikalar', en: 'evaluating AI features: eval datasets and metrics' } },
           { title: { az: 'LLM-as-judge və prompt-lar üçün regression testləri', en: 'LLM-as-judge and regression testing for prompts' } },

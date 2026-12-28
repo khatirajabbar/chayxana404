@@ -41,7 +41,7 @@ Steps for every lesson: written, checked by somebody else, fixed, checked again,
 | HTML & CSS | how-the-web-works, backend-and-web-servers, html-basics, semantic-html, forms-and-validation, ux-and-accessibility, css-basics, layouts-and-responsive-design, css-frameworks | | the topic is complete |
 | JavaScript | javascript-basics, dom-and-bom, fetch-api-and-ajax | | the topic is complete |
 | ASP.NET Core | introduction-to-aspnet-core, setting-up-a-project, service-container, middleware | configuration-and-options, routing-and-model-binding, error-handling, entity-framework-core-in-aspnet-core | |
-| RAG, agents & evals | vector-embeddings-and-semantic-search, vector-databases, building-a-rag-pipeline | | ai-agents-and-tool-use, evaluating-ai-features, llm-as-judge-and-regression-tests, prompt-caching-and-cost (being written) |
+| RAG, agents & evals | vector-embeddings-and-semantic-search, vector-databases, building-a-rag-pipeline | ai-agents-and-tool-use, evaluating-ai-features, llm-as-judge-and-regression-tests, prompt-caching-and-cost | |
 
 After these topics: floor 4 in the order of the list, DevOps, AI capstone, hiring.
 
@@ -49,7 +49,7 @@ After these topics: floor 4 in the order of the list, DevOps, AI capstone, hirin
 
 A lesson gets its id in `course.ts` only after a checker that did not write it said yes to the last version.
 
-1. ASP.NET Core: the first four of eight are live, the last four with the checker. MVC and APIs & web security (6 lessons) being written. RAG, agents and evals: the first three of seven are live, the last four being written. It goes before MVC and APIs, because those two need the ASP.NET Core lessons.
+1. ASP.NET Core: the first four of eight are live, the last four with the checker. MVC and APIs & web security (6 lessons) being written. RAG, agents and evals: the first three of seven are live, the last four with the checker. Architecture, caching & real-time (3 lessons) being written. It goes before MVC and APIs, because those two need the ASP.NET Core lessons.
 2. Go on with the topics above in that order.
 
 ## Lines to change with the new drawings

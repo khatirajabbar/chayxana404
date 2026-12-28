@@ -198,11 +198,15 @@ button.game-line-right:hover {
   }
 }
 
+/* The yellow behind `code` is for sentences, not for whole lines of code. */
+.game .game-line code {
+  background: none;
+}
+
 /* Smaller code, so that more lines fit on a phone. */
 @media (max-width: 480px) {
   .game .game-line code {
     padding-block: 0;
-    background: none;
     font-size: 0.8125rem;
   }
 }

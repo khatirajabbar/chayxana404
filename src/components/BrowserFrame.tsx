@@ -43,7 +43,8 @@ export function BrowserFrame({ example }: { example: Example }) {
 
   function measure() {
     const page = frame.current?.contentDocument
-    if (page) setHeight(page.documentElement.offsetHeight + 2)
+    // While the page is loading, it can still be empty.
+    if (page?.documentElement) setHeight(page.documentElement.offsetHeight + 2)
     if (space.current) setScale(width ? Math.min(1, space.current.clientWidth / width) : 1)
   }
 

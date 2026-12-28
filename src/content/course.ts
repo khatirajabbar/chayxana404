@@ -168,9 +168,9 @@ export const floors: Floor[] = [
           { id: 'semantic-html', title: { az: 'semantik HTML', en: 'semantic HTML' } },
           { id: 'forms-and-validation', title: { az: 'formalar və validasiya', en: 'forms and validations' } },
           { id: 'ux-and-accessibility', title: { az: 'UX/UI prinsipləri və accessibility əsasları', en: 'UX/UI principles & accessibility basics' } },
-          { title: { az: 'CSS əsasları', en: 'CSS basics' } },
-          { title: { az: 'layout və responsive dizayn', en: 'layouts & responsive design' } },
-          { title: { az: 'CSS framework-lər (məsələn, Tailwind)', en: 'CSS frameworks (e.g., Tailwind)' } },
+          { id: 'css-basics', title: { az: 'CSS əsasları', en: 'CSS basics' } },
+          { id: 'layouts-and-responsive-design', title: { az: 'layout və responsive dizayn', en: 'layouts & responsive design' } },
+          { id: 'css-frameworks', title: { az: 'CSS framework-lər (məsələn, Tailwind)', en: 'CSS frameworks (e.g., Tailwind)' } },
         ],
       },
       {

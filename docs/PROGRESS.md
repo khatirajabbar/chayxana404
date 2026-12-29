@@ -44,7 +44,7 @@ Steps for every lesson: written, checked by somebody else, fixed, checked again,
 | RAG, agents & evals | vector-embeddings-and-semantic-search, vector-databases, building-a-rag-pipeline, ai-agents-and-tool-use, evaluating-ai-features, llm-as-judge-and-regression-tests, prompt-caching-and-cost | | the topic is complete |
 | MVC & Razor | mvc-and-razor-views | | the topic is complete |
 | APIs & web security | restful-apis-with-controllers, authentication-and-authorization-with-identity, calling-your-api-from-the-browser, owasp-top-10, secrets-and-dependency-security | | the topic is complete |
-| Production readiness | unit-testing-tdd-and-mocking, integration-testing-and-test-coverage, resilience | logging-and-health-checks, monitoring-ai-cost-tokens-and-latency | |
+| Production readiness | unit-testing-tdd-and-mocking, integration-testing-and-test-coverage, resilience, logging-and-health-checks, monitoring-ai-cost-tokens-and-latency | | the topic is complete |
 | architecture, caching & real-time | architecture-solid-and-design-patterns, caching, real-time-communication | | the topic is complete |
 
 After these topics: floor 4 in the order of the list, DevOps, AI capstone, hiring.
@@ -53,7 +53,7 @@ After these topics: floor 4 in the order of the list, DevOps, AI capstone, hirin
 
 A lesson gets its id in `course.ts` only after a checker that did not write it said yes to the last version.
 
-1. With the checker: logging-and-health-checks, monitoring-ai-cost-tokens-and-latency (topic production-readiness) and DevOps & deployment (4). Being written: the AI capstone project (lessons 1 to 4 of 12) and the hiring process (5). Then the rest of the capstone.
+1. With the checker: DevOps & deployment (4). Being written: the AI capstone project (lessons 1 to 4 of 12) and the hiring process (5). Then the rest of the capstone.
 2. Go on with the topics above in that order.
 
 ## Lines to change with the new drawings

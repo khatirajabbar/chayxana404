@@ -55,7 +55,7 @@ After these topics: floor 4 in the order of the list, DevOps, AI capstone, hirin
 
 A lesson gets its id in `course.ts` only after a checker that did not write it said yes to the last version.
 
-1. With the checker: the hiring process (5). Being written: capstone lessons 5 to 8. Then capstone lessons 9 to 12. All capstone lessons use one example project, `Doorman`: guests see the menu, ask an AI about it and book a table.
+1. With the checker: capstone lessons 5 to 8 (crud-and-business-logic, user-interface, ai-feature, validation-and-error-handling). Being corrected after the check: the hiring process (5). Being written: capstone lessons 9 to 12, the last ones. All capstone lessons use one example project, `Doorman`: guests see the menu, ask an AI about it and book a table.
 2. Go on with the topics above in that order.
 
 ## Lines to change with the new drawings

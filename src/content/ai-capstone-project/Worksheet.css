@@ -1,0 +1,58 @@
+.worksheet {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.worksheet > label {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.worksheet-question {
+  font-weight: 800;
+}
+
+.worksheet textarea {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  min-height: 56px;
+  resize: vertical;
+  /* the field grows with the answer, where the browser knows this */
+  field-sizing: content;
+}
+
+.worksheet-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.worksheet-checks {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.worksheet-checks label {
+  display: flex;
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-2) 0;
+}
+
+.worksheet-checks input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--ink);
+}

@@ -52,7 +52,7 @@ After these topics: floor 4 in the order of the list, DevOps, AI capstone, hirin
 
 A lesson gets its id in `course.ts` only after a checker that did not write it said yes to the last version.
 
-1. With the checker: calling-your-api-from-the-browser, owasp-top-10, secrets-and-dependency-security (topic apis-and-web-security). Being written: production readiness (5) and DevOps & deployment (4). Then the AI capstone project (12) and the hiring process (5).
+1. With the checker: calling-your-api-from-the-browser, owasp-top-10, secrets-and-dependency-security (topic apis-and-web-security), and unit-testing-tdd-and-mocking, integration-testing-and-test-coverage, resilience (topic production-readiness). Being written: logging-and-health-checks, monitoring-ai-cost-tokens-and-latency and DevOps & deployment (4). Then the AI capstone project (12) and the hiring process (5).
 2. Go on with the topics above in that order.
 
 ## Lines to change with the new drawings

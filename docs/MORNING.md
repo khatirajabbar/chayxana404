@@ -67,6 +67,10 @@ The questions and answers are in `docs/QUESTIONS.md`. The two newest: the word "
 
 One thing needs your decision: an old version of `docs/PLAN.md` in the public git history still has personal details. The files of today are clean. Removing it from the history needs a force push, which was not allowed.
 
+## Decimal numbers on your Mac
+
+Your region is Azerbaijan, so C# prints `2,5` where the pages show `2.5`. Both are right. The lesson on variables and data types explains it. Our examples run with neutral settings.
+
 ## Azerbaijani to check
 
 - **flowcharts:** "paraleloqram", "romb", "`end` ovalı"

@@ -87,8 +87,8 @@ const numbers: Part = {
       en: '`int` is for whole numbers: 3, 0, -12. when you count things, use `int`. it holds numbers up to about 2 billion, and `long` is there for bigger ones.',
     },
     {
-      az: '`double` kəsr ədədləri üçündür: 2.5 litr, 36.6 dərəcə. kodda kəsr həmişə nöqtə ilə yazılır, vergüllə yox. Azərbaycan dilində qurulmuş kompüterdə isə C# onu ekrana `2,5` kimi çıxarır, qorxma.',
-      en: '`double` is for numbers with a fraction: 2.5 litres, 36.6 degrees. in code you always write a point. on a computer with Azerbaijani settings C# prints `2,5` with a comma, and that is fine.',
+      az: '`double` kəsr ədədləri üçündür: 2.5 litr, 36.6 dərəcə. kodda kəsr həmişə nöqtə ilə yazılır, vergüllə yox. regionu Azərbaycan olan kompüterdə isə C# onu ekrana `2,5` kimi çıxarır, qorxma.',
+      en: '`double` is for numbers with a fraction: 2.5 litres, 36.6 degrees. in code you always write a point. on a computer whose region is Azerbaijan, C# prints `2,5` with a comma, and that is fine.',
     },
     {
       az: '`double` ədədi ikilik formada, yəni 0 və 1-lərlə saxlayır. 0.1 kimi ədədlər orada tam dəqiq alınmır, çox kiçik səhv qalır. ölçü üçün bu problem deyil, pul üçün problemdir.',

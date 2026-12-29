@@ -209,9 +209,9 @@ export const floors: Floor[] = [
         lessons: [
           { id: 'restful-apis-with-controllers', title: { az: 'controller-lərlə RESTful API qurmaq', en: 'building RESTful APIs with controllers' } },
           { id: 'authentication-and-authorization-with-identity', title: { az: 'ASP.NET Core Identity ilə authentication və authorization', en: 'authentication & authorization with ASP.NET Core Identity' } },
-          { title: { az: 'öz API-ni brauzerdən çağırmaq: fetch, CORS və auth', en: 'consuming your API from the browser: fetch, CORS and auth' } },
-          { title: { az: 'web təhlükəsizliyinin əsasları: OWASP Top 10', en: 'web security essentials: OWASP Top 10' } },
-          { title: { az: 'secret-lər, konfiqurasiya və dependency təhlükəsizliyi', en: 'secrets, configuration and dependency security' } },
+          { id: 'calling-your-api-from-the-browser', title: { az: 'öz API-ni brauzerdən çağırmaq: fetch, CORS və auth', en: 'consuming your API from the browser: fetch, CORS and auth' } },
+          { id: 'owasp-top-10', title: { az: 'web təhlükəsizliyinin əsasları: OWASP Top 10', en: 'web security essentials: OWASP Top 10' } },
+          { id: 'secrets-and-dependency-security', title: { az: 'secret-lər, konfiqurasiya və dependency təhlükəsizliyi', en: 'secrets, configuration and dependency security' } },
         ],
       },
       {

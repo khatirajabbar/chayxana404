@@ -9,7 +9,7 @@ Everything marked ready on the site is committed and pushed. The usage limit sto
 ## What is ready
 
 - Stages 1 to 5: the seven characters, the fun system, three endings and the gallery.
-- 116 of the 129 lessons, with twenty complete topics. Floors 1 to 5 are full:
+- 121 of the 129 lessons, with twenty-one complete topics. Floors 1 to 5 are full:
   - **Introduction & daily AI:** 4
   - **Git & AI-assisted coding:** 3
   - **Algorithms & data structures:** 11
@@ -30,12 +30,13 @@ Everything marked ready on the site is committed and pushed. The usage limit sto
   - **Production readiness:** 5. PostgreSQL in Testcontainers and Kubernetes were not run, and prices and token counts are made up. The pages say so.
   - **DevOps & deployment:** 4. The Docker commands were run by hand; the GitHub workflows were never run on GitHub. The pages say so.
   - **AI capstone project:** the first 4 of 12. One example project, `Doorman`, goes through all of them, and each has a worksheet for your own idea.
+  - **Hiring process:** 5. The wages and tax rules were compared with stat.gov.az and taxes.gov.az on 29 December 2026. They change, so look at them again every January. No reliable salary only for developers was found, and the page says so.
   - **Architecture, caching & real-time:** 3. Redis was not run, and the page says so.
 - Course quizzes and kamran's interrogation, with questions from these lessons.
 
 ## What is not ready
 
-- The last 8 lessons of the **AI capstone project** and the **hiring process** (5) are in work. If their folders are not in git, the lessons are not checked yet.
+- The last 8 lessons of the **AI capstone project** are in work. If their folders are not in git, the lessons are not checked yet.
 - Unfinished lessons say "hazırlanır". `docs/PROGRESS.md` says how to go on.
 - Step 7 in `CLAUDE.md` stays open until all the lessons are there.
 

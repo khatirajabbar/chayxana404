@@ -9,7 +9,7 @@ Everything marked ready on the site is committed and pushed. The usage limit sto
 ## What is ready
 
 - Stages 1 to 5: the seven characters, the fun system, three endings and the gallery.
-- 97 of the 129 lessons, with sixteen complete topics. Floors 1, 2 and 3 are full:
+- 100 of the 129 lessons, with seventeen complete topics. Floors 1, 2 and 3 are full:
   - **Introduction & daily AI:** 4
   - **Git & AI-assisted coding:** 3
   - **Algorithms & data structures:** 11
@@ -27,11 +27,12 @@ Everything marked ready on the site is committed and pushed. The usage limit sto
   - **RAG, agents & evals:** 7. The vector search really ran; the menu’s vectors and the model’s answers are made by hand, and the pages say so.
   - **MVC & Razor:** 1.
   - **APIs & web security:** the first 2 of 5.
+  - **Architecture, caching & real-time:** 3. Redis was not run, and the page says so.
 - Course quizzes and kamran's interrogation, with questions from these lessons.
 
 ## What is not ready
 
-- The last 3 of **APIs & web security**, **production readiness** and **architecture, caching & real-time** are in work. If their folders are not in git, the lessons are not checked yet.
+- The last 3 of **APIs & web security** and **production readiness** are in work. If their folders are not in git, the lessons are not checked yet.
 - The rest of floor 4 and the rest of the list. They say "hazırlanır". `docs/PROGRESS.md` says how to go on.
 - Step 7 in `CLAUDE.md` stays open until all the lessons are there.
 

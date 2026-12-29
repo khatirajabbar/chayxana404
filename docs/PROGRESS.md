@@ -44,6 +44,7 @@ Steps for every lesson: written, checked by somebody else, fixed, checked again,
 | RAG, agents & evals | vector-embeddings-and-semantic-search, vector-databases, building-a-rag-pipeline, ai-agents-and-tool-use, evaluating-ai-features, llm-as-judge-and-regression-tests, prompt-caching-and-cost | | the topic is complete |
 | MVC & Razor | mvc-and-razor-views | | the topic is complete |
 | APIs & web security | restful-apis-with-controllers, authentication-and-authorization-with-identity | | calling-your-api-from-the-browser, owasp-top-10, secrets-and-dependency-security (being written) |
+| architecture, caching & real-time | architecture-solid-and-design-patterns, caching, real-time-communication | | the topic is complete |
 
 After these topics: floor 4 in the order of the list, DevOps, AI capstone, hiring.
 
@@ -51,7 +52,7 @@ After these topics: floor 4 in the order of the list, DevOps, AI capstone, hirin
 
 A lesson gets its id in `course.ts` only after a checker that did not write it said yes to the last version.
 
-1. Checked and being corrected: architecture-solid-and-design-patterns, caching, real-time-communication (topic architecture-caching-and-real-time). Being written: calling-your-api-from-the-browser, owasp-top-10, secrets-and-dependency-security (topic apis-and-web-security), and production readiness (5).
+1. Being written: calling-your-api-from-the-browser, owasp-top-10, secrets-and-dependency-security (topic apis-and-web-security), and production readiness (5).
 2. Go on with the topics above in that order.
 
 ## Lines to change with the new drawings

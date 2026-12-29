@@ -231,9 +231,9 @@ export const floors: Floor[] = [
         id: 'architecture-caching-and-real-time',
         title: { az: 'arxitektura, caching və real vaxt', en: 'architecture, caching & real-time' },
         lessons: [
-          { title: { az: 'arxitektura, SOLID və design pattern-lər', en: 'architecture, SOLID and design patterns' } },
-          { title: { az: 'caching', en: 'caching' } },
-          { title: { az: 'real vaxtda əlaqə', en: 'real-time communication' } },
+          { id: 'architecture-solid-and-design-patterns', title: { az: 'arxitektura, SOLID və design pattern-lər', en: 'architecture, SOLID and design patterns' } },
+          { id: 'caching', title: { az: 'caching', en: 'caching' } },
+          { id: 'real-time-communication', title: { az: 'real vaxtda əlaqə', en: 'real-time communication' } },
         ],
       },
       {

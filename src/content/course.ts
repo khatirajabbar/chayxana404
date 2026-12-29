@@ -240,9 +240,9 @@ export const floors: Floor[] = [
         id: 'production-readiness',
         title: { az: 'production-a hazırlıq: testlər, dayanıqlıq və müşahidə', en: 'production readiness: testing, resilience & observability' },
         lessons: [
-          { title: { az: 'unit test, TDD və mocking', en: 'unit testing, TDD and mocking' } },
-          { title: { az: 'integration test və test coverage', en: 'integration testing and test coverage' } },
-          { title: { az: 'dayanıqlıq: retry, timeout və circuit breaker', en: 'resilience: retry, timeout and circuit breaker' } },
+          { id: 'unit-testing-tdd-and-mocking', title: { az: 'unit test, TDD və mocking', en: 'unit testing, TDD and mocking' } },
+          { id: 'integration-testing-and-test-coverage', title: { az: 'integration test və test coverage', en: 'integration testing and test coverage' } },
+          { id: 'resilience', title: { az: 'dayanıqlıq: retry, timeout və circuit breaker', en: 'resilience: retry, timeout and circuit breaker' } },
           { title: { az: 'müşahidə: structured logging və health check-lər', en: 'observability: structured logging and health checks' } },
           { title: { az: 'AI-ın xərcini, token-lərini və gecikməsini izləmək', en: 'monitoring AI cost, tokens and latency' } },
         ],

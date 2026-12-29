@@ -200,15 +200,15 @@ export const floors: Floor[] = [
         id: 'mvc-and-razor',
         title: { az: 'web tətbiqlər: MVC və Razor', en: 'web apps: MVC & Razor' },
         lessons: [
-          { title: { az: 'MVC və Razor Views', en: 'MVC & Razor Views' } },
+          { id: 'mvc-and-razor-views', title: { az: 'MVC və Razor Views', en: 'MVC & Razor Views' } },
         ],
       },
       {
         id: 'apis-and-web-security',
         title: { az: 'ASP.NET Core ilə API və web təhlükəsizliyi', en: 'APIs & web security with ASP.NET Core' },
         lessons: [
-          { title: { az: 'controller-lərlə RESTful API qurmaq', en: 'building RESTful APIs with controllers' } },
-          { title: { az: 'ASP.NET Core Identity ilə authentication və authorization', en: 'authentication & authorization with ASP.NET Core Identity' } },
+          { id: 'restful-apis-with-controllers', title: { az: 'controller-lərlə RESTful API qurmaq', en: 'building RESTful APIs with controllers' } },
+          { id: 'authentication-and-authorization-with-identity', title: { az: 'ASP.NET Core Identity ilə authentication və authorization', en: 'authentication & authorization with ASP.NET Core Identity' } },
           { title: { az: 'öz API-ni brauzerdən çağırmaq: fetch, CORS və auth', en: 'consuming your API from the browser: fetch, CORS and auth' } },
           { title: { az: 'web təhlükəsizliyinin əsasları: OWASP Top 10', en: 'web security essentials: OWASP Top 10' } },
           { title: { az: 'secret-lər, konfiqurasiya və dependency təhlükəsizliyi', en: 'secrets, configuration and dependency security' } },
